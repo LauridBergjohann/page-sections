@@ -47,7 +47,9 @@
 
 <style>
   .entry { position: absolute; height: 32px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--timeline-color) 70%, var(--ps-ink)); background: color-mix(in srgb, var(--timeline-color) 28%, var(--ps-section-standard)); color: var(--ps-ink); padding: 0; cursor: pointer; font: inherit; font-size: .8125rem; text-align: left; }
-  .entry::after { content: ''; position: absolute; inset: -6px min(0px, calc((100% - 44px) / 2)); border-radius: inherit; }
+  .entry:not(.compact) { border: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--timeline-color) 70%, var(--ps-ink)); }
+  .entry::after { content: ''; position: absolute; inset: -6px 0; border-radius: inherit; }
+  .entry.compact::after { inset-inline: min(0px, calc((100% - 44px) / 2)); }
   .entry:hover { background: color-mix(in srgb, var(--timeline-color) 45%, var(--ps-section-standard)); }
   .entry:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 3px; }
   .compact { display: grid; place-items: center; }
