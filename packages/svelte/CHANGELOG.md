@@ -1,5 +1,13 @@
 # @page-sections/svelte
 
+## 0.9.3
+
+### Patch Changes
+
+- Only highlight a card's border and shadow on hover when it has a valid primary link. Cards without a primary link retain their resting appearance.
+- Use actual temporal overlap for timeline period bars across all categories. Consecutive periods, including events with a shared end/start date, can share a track at every zoom level without artificial spacing. Preserve collision spacing for point markers and clusters.
+- @page-sections/core@0.9.3
+
 ## 0.9.2
 
 ### Patch Changes

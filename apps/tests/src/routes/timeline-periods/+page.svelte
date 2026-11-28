@@ -35,7 +35,14 @@
               type: 'period',
               start: '2020-01-01',
               end: '2020-02-03'
-            },
+            }
+          ]
+        },
+        {
+          id: 'career',
+          title: 'Career',
+          color: '#2f6ea6',
+          events: [
             {
               id: 'second',
               title: 'Second period',

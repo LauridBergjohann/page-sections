@@ -33,6 +33,26 @@ describe('horizontal timeline acceptance fixtures', () => {
     const adjacent = layoutTimeline(section([period('first', '2010', '2011'), period('second', '2011', '2012')]), reference);
     expect(adjacent.items.map(item => item.lane)).toEqual([0, 0]);
   });
+  it('keeps consecutive periods across categories on one track, including shared boundary dates', () => {
+    for (const start of ['2014-06-01', '2014-07-01']) {
+      const data = section([], { categories: [
+        { id: 'education', title: 'Education', color: '#8256b8', events: [period('master', '2012-02', '2014-06')] },
+        { id: 'career', title: 'Career', color: '#2f6ea6', events: [period('work', start, '2020-03-31')] },
+      ] });
+      for (const scale of [.001, .025, .2, .257, .6]) for (const direction of ['ascending', 'descending'] as const) for (const axisPosition of ['top', 'bottom'] as const) {
+        const result = layoutTimeline({ ...data, direction, axisPosition }, reference, scale);
+        expect(result.items.map(item => item.lane)).toEqual([0, 0]);
+        expect(result.items[0].top).toBe(result.items[1].top);
+        expect(result.items.every(item => !item.compact && !item.cluster)).toBe(true);
+        const [left, right] = [...result.items].sort((a, b) => a.x - b.x);
+        expect(left.x + left.width).toBeLessThanOrEqual(right.x + 1e-9);
+      }
+      data.categories[1].events = [period('overlap', '2014-05-31', '2020-03-31')];
+      for (const scale of [.001, .2, .6]) {
+        expect(layoutTimeline(data, reference, scale).items.map(item => item.lane)).toEqual([0, 1]);
+      }
+    }
+  });
   it('preserves proportional individual periods at extreme zoom while retaining optional clustering', () => {
     const events = [period('first', '2010', '2011'), period('second', '2011', '2012')];
     for (const scale of [.001, .01, .05]) for (const direction of ['ascending', 'descending'] as const) {

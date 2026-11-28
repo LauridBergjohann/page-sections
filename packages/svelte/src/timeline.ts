@@ -152,8 +152,9 @@ export function clusterTimeline(events: NormalizedEvent[], domain: TimelineDomai
 }
 export function collides(a: TimelineItem, b: TimelineItem, gap = 8) {
   const temporal = a.members.some(x => b.members.some(y => x.start < Math.max(y.end, y.start + (y.event.type === 'point' ? day : 0)) && y.start < Math.max(x.end, x.start + (x.event.type === 'point' ? day : 0))));
-  // Period bars in one category follow their dates, not an artificial minimum width.
-  if (a.category.id === b.category.id && !a.compact && !b.compact) return temporal;
+  // Period bars follow their dates across all categories, without artificial spacing.
+  // Touching end/start dates do not overlap.
+  if (!a.compact && !b.compact) return temporal;
   // Markers and clusters retain their 44px effective hit targets.
   const left = (item: TimelineItem) => item.x - Math.max(0, 44 - item.width) / 2;
   const right = (item: TimelineItem) => item.x + item.width + Math.max(0, 44 - item.width) / 2;

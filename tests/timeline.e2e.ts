@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const timeline = (page: Page) => page.locator('.ps-timeline').first();
 
-test('narrow consecutive periods share a row and keep separate click targets down to fit zoom', async ({ page }) => {
+test('narrow consecutive periods within and across categories share a row and keep separate click targets down to fit zoom', async ({ page }) => {
   test.setTimeout(60000);
   await ready(page, '/timeline-periods/');
   const root = timeline(page);
