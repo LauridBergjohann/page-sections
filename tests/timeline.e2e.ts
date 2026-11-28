@@ -1,6 +1,45 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const timeline = (page: Page) => page.locator('.ps-timeline').first();
+
+test('narrow consecutive periods share a row and keep separate click targets down to fit zoom', async ({ page }) => {
+  test.setTimeout(60000);
+  await ready(page, '/timeline-periods/');
+  const root = timeline(page);
+  for (const direction of ['ascending', 'descending']) for (const axis of ['top', 'bottom']) {
+    await page.getByRole('combobox', { name: 'Direction', exact: true }).selectOption(direction);
+    await page.getByRole('combobox', { name: 'Axis', exact: true }).selectOption(axis);
+    const first = root.locator('[data-event="first"]');
+    const second = root.locator('[data-event="second"]');
+    const short = root.locator('[data-event="short"]');
+    await first.scrollIntoViewIfNeeded();
+    const a = (await first.boundingBox())!, b = (await second.boundingBox())!, c = (await short.boundingBox())!;
+    expect(a.y).toBe(b.y); expect(b.y).toBe(c.y);
+    expect(a.width).toBeCloseTo(33, 0); expect(c.width).toBeCloseTo(13, 0);
+    for (const [entry, title] of [[first, 'First period'], [second, 'Second period'], [short, 'Short period']] as const) {
+      // Probe both edges: neighboring hit areas must never steal the click.
+      const box = (await entry.boundingBox())!;
+      for (const x of [1, box.width - 1]) {
+        await entry.click({ position: { x, y: 16 } });
+        await expect(page.getByRole('dialog').locator('.ps-popup-title')).toHaveText(title);
+        await page.keyboard.press('Escape');
+      }
+    }
+  }
+  await root.screenshot({ path: test.info().outputPath('consecutive-periods.png') });
+  await root.getByRole('slider').fill('0');
+  const bars = root.locator('.entry');
+  await expect(bars).toHaveCount(3);
+  for (const bar of await bars.all()) await expect(bar).toHaveAttribute('data-lane', '0');
+  const boxes = await bars.evaluateAll(nodes => nodes.map(node => {
+    const box = node.getBoundingClientRect(); return { x: box.x, width: box.width, y: box.y };
+  }).sort((a, b) => a.x - b.x));
+  expect(boxes[0].width).toBeLessThan(2);
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].y).toBe(boxes[0].y);
+    expect(boxes[i - 1].x + boxes[i - 1].width).toBeLessThanOrEqual(boxes[i].x + .02);
+  }
+});
 const publicationCluster = (page: Page) => timeline(page).locator('.cluster[data-category="publications"]').filter({ hasText: '7' }).first();
 async function ready(page: Page, path = '/timeline/') {
   await page.goto(path);

@@ -1,5 +1,12 @@
 # @page-sections/svelte
 
+## 0.9.2
+
+### Patch Changes
+
+- Keep consecutive timeline periods in the same category on a shared track at every zoom level. Render ungrouped short periods at their actual date width and constrain their horizontal hit areas so adjacent bars remain independently clickable. Preserve optional short-event clustering and separate genuinely overlapping periods.
+- @page-sections/core@0.9.2
+
 ## 0.9.1
 
 ### Patch Changes

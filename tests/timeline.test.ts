@@ -20,6 +20,43 @@ function fixture(id: string): TimelineSectionData {
 const ids = (result: ReturnType<typeof layoutTimeline>) => result.items.flatMap(item => item.members.map(member => member.key)).sort();
 
 describe('horizontal timeline acceptance fixtures', () => {
+  it('keeps consecutive periods in one category on the same track at narrow visual gaps', () => {
+    const data = section([
+      period('electrical-engineering', '2007-08', '2012-01'),
+      period('media-informatics', '2012-02', '2014-06'),
+    ]);
+    for (const scale of [.025, .04, .1, .2, .6]) for (const direction of ['ascending', 'descending'] as const) for (const axisPosition of ['top', 'bottom'] as const) {
+      const result = layoutTimeline({ ...data, direction, axisPosition }, reference, scale);
+      expect(result.items.map(item => item.lane)).toEqual([0, 0]);
+      expect(result.items[0].top).toBe(result.items[1].top);
+    }
+    const adjacent = layoutTimeline(section([period('first', '2010', '2011'), period('second', '2011', '2012')]), reference);
+    expect(adjacent.items.map(item => item.lane)).toEqual([0, 0]);
+  });
+  it('preserves proportional individual periods at extreme zoom while retaining optional clustering', () => {
+    const events = [period('first', '2010', '2011'), period('second', '2011', '2012')];
+    for (const scale of [.001, .01, .05]) for (const direction of ['ascending', 'descending'] as const) {
+      const ungrouped = layoutTimeline(section(events, { clustering: false, direction }), reference, scale);
+      expect(ungrouped.items.map(item => item.lane)).toEqual([0, 0]);
+      for (const item of ungrouped.items) {
+        expect(item.compact).toBe(false);
+        expect(item.width).toBeCloseTo(item.duration / DAY * scale);
+      }
+      const [left, right] = [...ungrouped.items].sort((a, b) => a.x - b.x);
+      expect(left.x + left.width).toBeCloseTo(right.x);
+      const grouped = layoutTimeline(section(events, { direction }), reference, scale);
+      expect(grouped.items).toHaveLength(1);
+      expect(grouped.items[0].cluster).toBe(true);
+      expect(grouped.items[0].members).toHaveLength(2);
+    }
+  });
+  it('separates overlapping periods but keeps narrow consecutive bars on one track', () => {
+    const overlap = layoutTimeline(section([period('first', '2010', '2012'), period('second', '2011', '2013')]), reference);
+    expect(overlap.items.map(item => item.lane)).toEqual([0, 1]);
+    const narrow = layoutTimeline(section([period('first', '2024-01-01', '2024-02-03'), period('second', '2024-02-06', '2024-03-10')]), reference, 1);
+    expect(narrow.items.every(item => !item.compact)).toBe(true);
+    expect(narrow.items.map(item => item.lane)).toEqual([0, 0]);
+  });
   it('strict-priority-chain: obeys every overlapping precedence edge, even across an otherwise free track', () => {
     const result = layoutTimeline(fixture('strict-priority-chain'), reference);
     expect(result.items.map(item => [item.event!.id, item.lane])).toEqual([['a', 0], ['b', 1], ['c', 2]]);

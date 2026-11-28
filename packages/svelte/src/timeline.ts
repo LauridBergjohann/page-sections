@@ -114,7 +114,15 @@ export function clusterTimeline(events: NormalizedEvent[], domain: TimelineDomai
     const compact = item.event.type === 'point' || item.duration / day * scale < MARKER * (previousGroup.has(item.key) ? 1.2 : 1);
     return { ...item, members: [item], x: compact ? (a + b) / 2 - MARKER / 2 : Math.min(a, b), width: compact ? MARKER : width, compact, cluster: false };
   });
-  if (!enabled) return projected;
+  // A short period is eligible for grouping, but if it remains individual its
+  // actual interval must fit beside the preceding/following period at every zoom.
+  const individualPeriod = (item: TimelineItem): TimelineItem => {
+    if (item.cluster || !item.compact || item.event?.type !== 'period' || item.duration === 0) return item;
+    const a = projectTime(Math.max(domain.start, item.start), domain, scale, descending);
+    const b = projectTime(Math.min(domain.end, item.end), domain, scale, descending);
+    return { ...item, x: Math.min(a, b), width: Math.abs(b - a), compact: false };
+  };
+  if (!enabled) return projected.map(individualPeriod);
   const result = projected.filter(item => !item.compact);
   const candidates = projected.filter(item => item.compact).sort((a, b) => a.priority - b.priority || a.x - b.x || compareKey(a.key, b.key));
   let group: TimelineItem[] = [];
@@ -140,11 +148,13 @@ export function clusterTimeline(events: NormalizedEvent[], domain: TimelineDomai
     group.push(item);
   }
   flush();
-  return result;
+  return result.map(individualPeriod);
 }
 export function collides(a: TimelineItem, b: TimelineItem, gap = 8) {
   const temporal = a.members.some(x => b.members.some(y => x.start < Math.max(y.end, y.start + (y.event.type === 'point' ? day : 0)) && y.start < Math.max(x.end, x.start + (x.event.type === 'point' ? day : 0))));
-  // 44px effective hit targets are part of the collision model.
+  // Period bars in one category follow their dates, not an artificial minimum width.
+  if (a.category.id === b.category.id && !a.compact && !b.compact) return temporal;
+  // Markers and clusters retain their 44px effective hit targets.
   const left = (item: TimelineItem) => item.x - Math.max(0, 44 - item.width) / 2;
   const right = (item: TimelineItem) => item.x + item.width + Math.max(0, 44 - item.width) / 2;
   return temporal || (left(a) < right(b) + gap && left(b) < right(a) + gap);

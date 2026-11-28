@@ -739,7 +739,7 @@ for (const width of [320, 600, 840, 1200, 1400, 1600, 1700, 2300]) {
 test('minimal demo renders a complete page without documentation infrastructure', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4173/');
+  await page.goto('http://127.0.0.1:' + (process.env.PAGE_SECTIONS_DEMO_TEST_PORT ?? 4173) + '/');
   await expect(page.getByRole('heading', { name: 'Field notes', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'A community garden', exact: true })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Documentation chapters' })).toHaveCount(0);

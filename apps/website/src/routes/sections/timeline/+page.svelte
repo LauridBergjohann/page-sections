@@ -159,10 +159,11 @@
       </p>
       <p>
         Bars use true proportional start/end positions. Their icon and ellipsized label follow the
-        intersection of the bar and viewport, shrinking and disappearing near the end. Points and
-        very short periods use compact circles with 44px hit targets; they do not imply a longer
-        duration. Full names are available on keyboard focus and selection. Optional point labels
-        are omitted to preserve density.
+        intersection of the bar and viewport, shrinking and disappearing near the end. Consecutive
+        periods in the same category share a track regardless of zoom; their horizontal click areas
+        stay inside their bars. Ungrouped short periods retain their proportional width. Points and
+        zero-duration periods use compact circles with 44px hit targets. Full names are available on
+        keyboard focus and selection. Optional point labels are omitted to preserve density.
       </p>
       <p>
         <code>initialScale</code> defaults to 0.6 CSS pixels per day. The logarithmic zoom slider preserves

@@ -39,57 +39,55 @@ test('docked satellite controls keep selection, keyboard focus and tooltips usab
   await expect(light).toHaveAttribute('aria-pressed', 'true');
 });
 
-for (const javaScriptEnabled of [false, true]) {
-  test(`fixed header and satellites dock independently with JavaScript ${javaScriptEnabled}`, async ({ browser, baseURL }) => {
+for (const javaScriptEnabled of [false, true]) for (const width of [1600, 1920, 2560]) {
+  test(`fixed header and satellites dock independently at ${width}px with JavaScript ${javaScriptEnabled}`, async ({ browser, baseURL }) => {
     test.setTimeout(60000);
     const context = await browser.newContext({ baseURL, javaScriptEnabled });
     const page = await context.newPage();
-    for (const width of [1600, 1920, 2560]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto('/header-scroll/');
-      const header = page.locator('.ps-header .header');
-      const satellites = page.locator('.ps-header .satellite');
-      const panels = page.locator('.ps-left-sidebar .sidebar-panel, .ps-content-menu-slot .desktop');
-      const initialPanels = await panels.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
-      const contentTop = (await page.locator('main').boundingBox())!.y;
-      expect(contentTop).toBe(80);
-      for (const y of [0, 8, 16, 28, 48, 60, 80, 92, 300, 48, 8, 0]) {
-        await scrollTo(page, y);
-        await expect.poll(async () => (await header.boundingBox())!.y).toBe(Math.max(0, 16 - y));
-        await expect.poll(() => satellites.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top))).toEqual([Math.max(0, 28 - y), Math.max(0, 28 - y)]);
-        const headerRadius = `${Math.max(0, Math.min(12, 12 * (80 - y) / 64))}px`;
-        const satelliteRadius = `${Math.max(0, Math.min(12, 12 * (92 - y) / 64))}px`;
-        await expect(header).toHaveCSS('border-top-left-radius', headerRadius);
-        await expect(header).toHaveCSS('border-top-right-radius', headerRadius);
-        await expect(header).toHaveCSS('border-bottom-left-radius', '12px');
-        for (const satellite of await satellites.all()) {
-          await expect(satellite).toHaveCSS('border-top-left-radius', satelliteRadius);
-          await expect(satellite).toHaveCSS('border-bottom-left-radius', '12px');
-        }
-        const group = page.locator('.satellite.right .ps-button-group');
-        await expect(group).toHaveCSS('border-top-left-radius', satelliteRadius);
-        await expect(group).toHaveCSS('border-top-right-radius', satelliteRadius);
-        await expect(group).toHaveCSS('border-bottom-right-radius', '12px');
-        await expect(group).toHaveCSS('overflow', 'clip');
-        // Inner hover/selected surfaces use the group's animated contour, not a
-        // second static radius (including the hydrated moving selection layer).
-        await expect(group.locator('button').first()).toHaveCSS('border-top-left-radius', '0px');
-        await expect(group.locator('button').last()).toHaveCSS('border-top-right-radius', '0px');
-        expect(await group.evaluate(node => getComputedStyle(node, '::before').borderTopLeftRadius)).toBe('0px');
-        await expect.poll(() => panels.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top))).toEqual(initialPanels.map(top => Math.max(80, top - y)));
-        expect((await page.locator('main').boundingBox())!.y + y).toBe(contentTop);
-        for (const panel of await panels.all()) {
-          const bounds = (await panel.boundingBox())!;
-          expect(bounds.y + bounds.height).toBeLessThanOrEqual(884.1);
-        }
-        if (javaScriptEnabled && width === 1920 && [0, 48, 300].includes(y)) {
-          await page.screenshot({ path: test.info().outputPath(`header-${y}.png`) });
-        }
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/header-scroll/');
+    const header = page.locator('.ps-header .header');
+    const satellites = page.locator('.ps-header .satellite');
+    const panels = page.locator('.ps-left-sidebar .sidebar-panel, .ps-content-menu-slot .desktop');
+    const initialPanels = await panels.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
+    const contentTop = (await page.locator('main').boundingBox())!.y;
+    expect(contentTop).toBe(80);
+    for (const y of [0, 8, 16, 28, 48, 60, 80, 92, 300, 48, 8, 0]) {
+      await scrollTo(page, y);
+      await expect.poll(async () => (await header.boundingBox())!.y).toBe(Math.max(0, 16 - y));
+      await expect.poll(() => satellites.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top))).toEqual([Math.max(0, 28 - y), Math.max(0, 28 - y)]);
+      const headerRadius = `${Math.max(0, Math.min(12, 12 * (80 - y) / 64))}px`;
+      const satelliteRadius = `${Math.max(0, Math.min(12, 12 * (92 - y) / 64))}px`;
+      await expect(header).toHaveCSS('border-top-left-radius', headerRadius);
+      await expect(header).toHaveCSS('border-top-right-radius', headerRadius);
+      await expect(header).toHaveCSS('border-bottom-left-radius', '12px');
+      for (const satellite of await satellites.all()) {
+        await expect(satellite).toHaveCSS('border-top-left-radius', satelliteRadius);
+        await expect(satellite).toHaveCSS('border-bottom-left-radius', '12px');
       }
-      // The extra sticky track must not cover links in the breadcrumb row.
-      await page.getByRole('navigation', { name: 'Breadcrumb', exact: true }).getByRole('link', { name: 'Home', exact: true }).click();
-      await expect(page).toHaveURL(baseURL + '/');
+      const group = page.locator('.satellite.right .ps-button-group');
+      await expect(group).toHaveCSS('border-top-left-radius', satelliteRadius);
+      await expect(group).toHaveCSS('border-top-right-radius', satelliteRadius);
+      await expect(group).toHaveCSS('border-bottom-right-radius', '12px');
+      await expect(group).toHaveCSS('overflow', 'clip');
+      // Inner hover/selected surfaces use the group's animated contour, not a
+      // second static radius (including the hydrated moving selection layer).
+      await expect(group.locator('button').first()).toHaveCSS('border-top-left-radius', '0px');
+      await expect(group.locator('button').last()).toHaveCSS('border-top-right-radius', '0px');
+      expect(await group.evaluate(node => getComputedStyle(node, '::before').borderTopLeftRadius)).toBe('0px');
+      await expect.poll(() => panels.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top))).toEqual(initialPanels.map(top => Math.max(80, top - y)));
+      expect((await page.locator('main').boundingBox())!.y + y).toBe(contentTop);
+      for (const panel of await panels.all()) {
+        const bounds = (await panel.boundingBox())!;
+        expect(bounds.y + bounds.height).toBeLessThanOrEqual(884.1);
+      }
+      if (javaScriptEnabled && width === 1920 && [0, 48, 300].includes(y)) {
+        await page.screenshot({ path: test.info().outputPath(`header-${y}.png`) });
+      }
     }
+    // The extra sticky track must not cover links in the breadcrumb row.
+    await page.getByRole('navigation', { name: 'Breadcrumb', exact: true }).getByRole('link', { name: 'Home', exact: true }).click();
+    await expect(page).toHaveURL(baseURL + '/');
     await context.close();
   });
 }
