@@ -98,13 +98,14 @@
       </p>
       <p>
         On pointer hover, interactive cards enlarge only their image. The card background, text and
-        layout keep their original size and position; the border and shadow still highlight the
-        card. With <code>mediaFit="contain"</code>, the image expands through its reserved padding
-        to the edges of the media area, preserving its proportions and the complete image. With
+        layout keep their original size and position; cards with a valid primary link also highlight
+        their border and shadow. With <code>mediaFit="contain"</code>, the image expands through its
+        reserved padding to the edges of the media area, preserving its proportions and the complete
+        image. With
         <code>mediaFit="cover"</code>, a stronger zoom stays clipped to the media frame and cannot
         cover the text. Set <code>mediaHoverZoom=&#123;false&#125;</code> to disable image enlargement
-        while retaining border and shadow feedback. This option also works on CardGridSection and CarouselSection.
-        Reduced motion disables image enlargement.
+        while retaining border and shadow feedback for linked cards. This option also works on CardGridSection
+        and CarouselSection. Reduced motion disables image enlargement.
       </p>
       <CodeBlock {...examples[0]} highlighted={data.highlights[0]} />
       <p>
@@ -259,10 +260,11 @@
   >
     <div class="prose">
       <p>
-        Enable <code>shadow</code> for a subtle resting shadow. Hover animates the border to the accent
-        color and strengthens the shadow; cards without a resting shadow gain a light one. Leaving restores
-        the original appearance. Keyboard focus is highlighted too, and reduced-motion preferences disable
-        the transition.
+        Enable <code>shadow</code> for a subtle resting shadow. For cards with a valid primary link, hover
+        animates the border to the accent color and strengthens the shadow; cards without a resting shadow
+        gain a light one. Cards without a primary link keep their resting border and shadow on hover.
+        Leaving restores the original appearance. Keyboard focus is highlighted too, and reduced-motion
+        preferences disable the transition.
       </p>
       <p>
         Use meaningful alt text, avoid repeating a decorative card cover in speech, and supply

@@ -31,7 +31,7 @@
     }
   });
 </script>
-<article {...rest} bind:this={root} aria-labelledby={titleId} class={['ps-card', className]} data-card-id={item.itemKey ?? item.id}
+<article {...rest} bind:this={root} aria-labelledby={titleId} class={['ps-card', className]} data-card-id={item.itemKey ?? item.id} data-linked={Boolean(href)}
   data-ps-card-size={cardSize} data-tone={tone} data-shadow={shadow} data-media-fit={contentPlacement === 'overlay' ? 'cover' : mediaFit} data-media-hover-zoom={mediaHoverZoom} data-content-placement={contentPlacement} data-text-tone={textTone} style:text-align={textAlign} style:--ps-card-media-aspect={mediaAspect}>
   <div class="surface ps-shadow-surface" bind:this={surfaceElement} data-ps-card-part="surface" aria-hidden="true">{@render surface?.(item)}</div>
   <div class="media-frame" class:no-media={!media && !item.image} data-ps-card-part="media-frame">
@@ -74,9 +74,9 @@
     .ps-card[data-media-hover-zoom='true'][data-media-fit='cover']:has(a, button):hover .media { transform: scale(1.06); }
   }
   @media (hover: hover) {
-    .ps-card:hover > .surface { border-color: var(--ps-accent); box-shadow: var(--ps-surface-shadow, var(--ps-default-surface-shadow)); }
-    .ps-card:hover::after { border-color: var(--ps-accent); }
-    .ps-card[data-shadow='true']:hover > .surface { box-shadow: var(--ps-card-hover-shadow, var(--ps-default-card-hover-shadow)); }
+    .ps-card[data-linked='true']:hover > .surface { border-color: var(--ps-accent); box-shadow: var(--ps-surface-shadow, var(--ps-default-surface-shadow)); }
+    .ps-card[data-linked='true']:hover::after { border-color: var(--ps-accent); }
+    .ps-card[data-linked='true'][data-shadow='true']:hover > .surface { box-shadow: var(--ps-card-hover-shadow, var(--ps-default-card-hover-shadow)); }
   }
   .media, .text { min-width: 0; min-height: 0; }
   .media-frame { position: relative; width: 100%; aspect-ratio: var(--ps-card-media-aspect); align-self: start; border-radius: var(--ps-radius) var(--ps-radius) 0 0; }
