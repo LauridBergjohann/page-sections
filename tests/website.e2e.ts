@@ -1,5 +1,25 @@
 import { expect, test, type Locator } from '@playwright/test';
 
+test('panel backgrounds are independent of section surfaces in light and dark mode', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  await page.goto('/docs/');
+  const panels = page.locator('.website-header .header, .website-header .satellite, .sidebar-panel, .ps-content-menu-slot .desktop');
+  for (const mode of ['light', 'dark']) {
+    await page.locator('.ps-shell').first().evaluate((node, mode) => node.setAttribute('data-ps-theme', mode), mode);
+    const standard = await page.locator('.website-header .header').evaluate(node => getComputedStyle(node).backgroundColor);
+    const sheet = await page.addStyleTag({ content: '.ps-shell[data-ps-theme] { --ps-panel-background: rgb(227, 235, 240); }' });
+    const fill = await panelColor(page.locator('.ps-shell'), 'rgb(227, 235, 240)');
+    for (const panel of await panels.all()) await expect(panel).toHaveCSS('background-color', fill);
+    expect(await page.locator('.ps-section-surface').first().evaluate(node => getComputedStyle(node).backgroundColor)).not.toBe('rgb(227, 235, 240)');
+    await page.mouse.move(0, 0);
+    await page.locator('.desktop-menu a[aria-expanded]').first().hover();
+    await expect(page.locator('.ps-submenu:popover-open')).toHaveCSS('background-color', fill);
+    await page.keyboard.press('Escape');
+    await sheet.evaluate(node => node.remove());
+    await expect(page.locator('.website-header .header')).toHaveCSS('background-color', standard);
+  }
+});
+
 test('control and panel edges are independent and preserve header geometry', async ({ page }) => {
   await page.goto('/docs/');
   await page.addStyleTag({ content: ':root, .ps-shell { --ps-border: rgb(200, 50, 30) !important; --ps-panel-border: rgb(30, 60, 200) !important; }' });
@@ -195,6 +215,20 @@ async function themeColor(shell: Locator, token: `--ps-${string}`) {
   }, token);
 }
 
+// Panels have their own background and tint opacity, independent of section surfaces.
+async function panelColor(shell: Locator, background = 'var(--ps-panel-background, var(--ps-section-standard))') {
+  return shell.evaluate((element, background) => {
+    const probe = document.createElement('span');
+    probe.style.background = getComputedStyle(element).getPropertyValue('--ps-panel-tint-opacity').trim()
+      ? `color-mix(in srgb, ${background} calc(clamp(0, var(--ps-panel-tint-opacity), 1) * 100%), transparent)`
+      : background;
+    element.append(probe);
+    const color = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return color;
+  }, background);
+}
+
 test('headings, compact code tools and nested routes use the website design system', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1000 });
   await page.goto('/docs/foundations/installation/');
@@ -305,7 +339,7 @@ test('navigation surfaces, hover geometry and sidebar state stay consistent acro
   await expect(sidebar.locator('[aria-current="page"]')).toHaveText('Using sections');
   await sidebar.getByRole('button', { name: 'Show pages in Page layout', exact: true }).click();
   await sidebar.getByRole('link', { name: 'ContentPage and sidebars', exact: true }).click();
-  await expect(page.locator('.ps-content-menu-slot .desktop')).toHaveCSS('background-color', colors.standard);
+  await expect(page.locator('.ps-content-menu-slot .desktop')).toHaveCSS('background-color', await panelColor(page.locator('.ps-shell')));
   const sections = page.locator('.sections > [data-ps-section]');
   expect(await sections.count()).toBeGreaterThan(0);
   for (const section of await sections.all()) {
@@ -618,26 +652,30 @@ test('home uses themed hero artwork, illustrated next steps and local technology
 });
 
 for (const javaScriptEnabled of [false, true]) {
-  test(`section examples keep one outer surface run and highlighted source with JavaScript ${javaScriptEnabled}`, async ({ browser }) => {
+  test(`section examples use full-width surfaces and highlighted source with JavaScript ${javaScriptEnabled}`, async ({ browser }) => {
     const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, javaScriptEnabled, viewport: { width: 1920, height: 1000 } });
     const page = await context.newPage();
     await page.goto('/sections/');
-    const corners = page.locator('#examples-heading > .ps-section-surface');
+    // The contained page heading keeps its outline; the full-width examples do not.
+    const corners = page.locator('#page-heading > .ps-section-surface');
     const radius = await page.locator('.ps-shell').evaluate(element => getComputedStyle(element).getPropertyValue('--ps-radius').trim());
-    await expect(corners).toHaveCSS('border-top-left-radius', radius);
-    await expect(corners).toHaveCSS('border-bottom-left-radius', '0px');
-    await expect(corners).toHaveCSS('border-top-width', '1px');
-    await expect(corners).toHaveCSS('border-bottom-width', '0px');
+    await expect(corners).toHaveCSS('border-radius', radius);
+    await expect(corners).toHaveCSS('border-width', '1px');
     for (const [index, slug] of sectionSlugs.entries()) {
       await expect(page.locator(`#${slug}`)).toHaveAttribute('data-background-color', index % 2 ? 'standard' : 'muted');
-      const surface = page.locator(`#${slug} > .ps-section-surface`);
-      await expect(surface).toHaveCSS('border-top-left-radius', '0px');
-      await expect(surface).toHaveCSS('border-top-width', '0px');
-      await expect(surface).toHaveCSS('border-bottom-width', index === sectionSlugs.length - 1 ? '1px' : '0px');
-      await expect(surface).toHaveCSS('border-left-width', '1px');
-      await expect(surface).toHaveCSS('border-right-width', '1px');
-      await expect(surface).toHaveCSS('border-bottom-left-radius', index === sectionSlugs.length - 1 ? radius : '0px');
     }
+    for (const id of ['examples-heading', ...sectionSlugs]) {
+      const section = page.locator(`#${id}`);
+      await expect(section).toHaveAttribute('data-background-size', 'full');
+      const surface = section.locator(':scope > .ps-section-surface');
+      await expect(surface).toHaveCSS('border-radius', '0px');
+      await expect(surface).toHaveCSS('border-width', '0px');
+      await expect(surface).toHaveCSS('box-shadow', 'none');
+      const bounds = (await surface.boundingBox())!;
+      expect(bounds.x).toBeLessThanOrEqual(0);
+      expect(bounds.x + bounds.width).toBeGreaterThanOrEqual(1920);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1920);
     const tokens = page.locator('#code-example .code-line > span[style*="--ps-code-light"]');
     expect(await tokens.count()).toBeGreaterThan(5);
     const colors = await tokens.evaluateAll(tokens => [...new Set(tokens.map(token => getComputedStyle(token).color))]);
