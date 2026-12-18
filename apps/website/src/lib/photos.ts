@@ -44,6 +44,7 @@ export const stories: CardItem[] = [
   id,
   title,
   description,
+  eyebrow: id === 'cycle' ? 'Field notes' : id === 'sail' ? 'From above' : undefined,
   image: photo(
     id as keyof typeof subjects,
     '(max-width: 599px) 100vw, (max-width: 1199px) 50vw, 480px'
