@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { base } from '#lib/paths.js';
+  import { stories } from './photos.js';
   import {
     CardGridSection,
     CarouselSection,
@@ -27,40 +27,7 @@
   onMount(() => {
     ready = true;
   });
-  const cards = [
-    {
-      id: 'coast',
-      title: 'Notes from the coast',
-      eyebrow: 'Field notes',
-      description: 'Make space for stories, observations and a slower way of seeing.',
-      href: '#playground',
-      image: { src: base + '/coast.svg', alt: 'Sandstone cliffs beside the sea' }
-    },
-    {
-      id: 'hills',
-      title: 'A different perspective',
-      description: 'Cards without an eyebrow still align with their neighbours.',
-      href: '#playground',
-      image: { src: base + '/landscape.svg', alt: 'Layers of green hills' }
-    },
-    {
-      id: 'journey',
-      title: 'Small beginnings, longer journeys',
-      eyebrow: 'Experiments',
-      description: 'Try a different image ratio and notice that the text keeps its own space.',
-      href: '#playground',
-      image: { src: base + '/coast.svg', alt: 'A sunlit coastline' }
-    },
-    {
-      id: 'more',
-      title: 'Room to grow',
-      eyebrow: 'Ideas',
-      description:
-        'Explore equal heights and responsive columns with content of different lengths.',
-      href: '#playground',
-      image: { src: base + '/landscape.svg', alt: 'A landscape of hills' }
-    }
-  ];
+  const cards = $derived(kind === 'grid' ? stories.slice(0, 4) : stories.slice(3));
   const list = $derived(
     cards.map((item) => ({ ...item, description: descriptions ? item.description : undefined }))
   );

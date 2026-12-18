@@ -16,6 +16,7 @@
     Sections
   } from '@page-sections/svelte';
 
+  import { photo } from '#lib/photos.js';
   import { base } from '#lib/paths.js';
   import ContentPage from '#lib/WebsitePage.svelte';
 
@@ -49,7 +50,7 @@
       introduction:
         'A headline, a landscape and a clear next step. The medium hero leaves room for the story below.',
       background: { color: 'standard' },
-      image: coast,
+      image: landscape,
       size: 'm',
       actions: [{ label: 'Jump to the grid', href: '#layout' }]
     }}
@@ -70,9 +71,9 @@
       title: 'Images',
       headline: 'ImageSection: image on the left',
       background: { color: 'muted' },
-      image: { ...landscape, aspect: '16/9' },
+      image: { ...photo('clay'), aspect: '16/9' },
       description:
-        'A wide landscape on the left. Explicit dimensions reserve space while the image loads.'
+        'A wide studio portrait on the left. Explicit dimensions reserve space while the image loads.'
     }}
   />
   <ImageSection
@@ -81,7 +82,7 @@
       title: 'Image on the right',
       headline: 'ImageSection: image on the right',
       background: { color: 'muted' },
-      image: { ...coast, aspect: 'square' },
+      image: { ...photo('plane'), aspect: 'square' },
       imageSide: 'right',
       description:
         'A square crop on the right. The media and text stack when the section becomes narrow.'
@@ -95,11 +96,12 @@
       background: { color: 'standard' },
       video: {
         provider: 'html5',
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-        poster: '/coast.svg'
+        src: base + '/media/sections-demo.webm',
+        poster: base + '/media/sections-demo.webp',
+        captions: [{ src: base + '/media/sections-demo.vtt', language: 'en', label: 'English' }]
       },
       description:
-        'A short, silent flower clip with native video controls. Playback requires access to the external MDN media host; no application JavaScript is needed.'
+        'A silent animation of a page taking shape. Native controls and captions work before hydration.'
     }}
   />
   <CardGridSection
@@ -121,7 +123,7 @@
       background: { color: 'standard' },
       spacing: 'loose'
     }}
-    list={cards}
+    list={cards.slice(3)}
     cardSize="l"
   />
   <Section
