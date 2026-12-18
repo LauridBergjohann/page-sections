@@ -184,7 +184,8 @@ test('all card sizes keep descriptions close, scale their text and fill each gri
 
 test('section and homepage illustrations use tightly cropped art without application windows', async ({page,request}) => {
   await page.goto('/sections/');
-  const sources = await page.locator('#section-catalog img').evaluateAll(images => images.map(image => image.getAttribute('src')!));
+  await expect(page.locator('#section-catalog img[src$=".webp"]')).toHaveCount(2);
+  const sources = await page.locator('#section-catalog img[src$=".svg"]').evaluateAll(images => images.map(image => image.getAttribute('src')!));
   await page.goto('/');
   sources.push(...await page.locator('#features img, #explore img').evaluateAll(images => images.map(image => image.getAttribute('src')!)));
   expect(sources.length).toBe(14);
@@ -347,7 +348,7 @@ test('visual guides and ready-made catalog remain useful without JavaScript', as
   await expect(page.getByRole('figure',{name:'Seven viewport sizes from phone to wide desktop'})).toContainText('Wide desktop');
   await expect(page.locator('#every-screen svg')).toHaveCount(7);
   await page.goto('/docs/building-blocks/section/');
-  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(11);
+  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(13);
   await page.goto('/docs/page-layout/header/');
   await expect(page.getByRole('figure',{name:'Page anatomy'})).toBeVisible();
   await expect(page.getByLabel('Preview viewport')).toBeDisabled();
