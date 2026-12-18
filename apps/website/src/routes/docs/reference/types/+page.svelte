@@ -93,6 +93,13 @@
           <li><a href={base + '/docs/reference/types/#code-data'}>CodeData</a></li>
           <li><a href={base + '/docs/reference/types/#code-section-data'}>CodeSectionData</a></li>
           <li><a href={base + '/docs/reference/types/#code-token'}>CodeToken</a></li>
+          <li><a href={base + '/docs/reference/types/#comparison-data'}>ComparisonData</a></li>
+          <li>
+            <a href={base + '/docs/reference/types/#comparison-section-data'}>
+              ComparisonSectionData
+            </a>
+          </li>
+          <li><a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a></li>
           <li><a href={base + '/docs/reference/types/#content-action'}>ContentAction</a></li>
           <li><a href={base + '/docs/reference/types/#content-grid-size'}>ContentGridSize</a></li>
           <li><a href={base + '/docs/reference/types/#content-page-data'}>ContentPageData</a></li>
@@ -127,6 +134,12 @@
           <li><a href={base + '/docs/reference/types/#layout-card-size'}>LayoutCardSize</a></li>
           <li><a href={base + '/docs/reference/types/#layout-insets'}>LayoutInsets</a></li>
           <li><a href={base + '/docs/reference/types/#layout-rect'}>LayoutRect</a></li>
+          <li><a href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a></li>
+          <li>
+            <a href={base + '/docs/reference/types/#media-text-section-data'}>
+              MediaTextSectionData
+            </a>
+          </li>
           <li><a href={base + '/docs/reference/types/#menu-item'}>MenuItem</a></li>
           <li>
             <a href={base + '/docs/reference/types/#navigation-location'}>NavigationLocation</a>
@@ -174,6 +187,7 @@
           <li>
             <a href={base + '/docs/reference/types/#section-definition'}>SectionDefinition</a>
           </li>
+          <li><a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a></li>
           <li>
             <a href={base + '/docs/reference/types/#section-navigation-item'}>
               SectionNavigationItem
@@ -198,6 +212,7 @@
           </li>
           <li><a href={base + '/docs/reference/types/#video-data'}>VideoData</a></li>
           <li><a href={base + '/docs/reference/types/#video-section-data'}>VideoSectionData</a></li>
+          <li><a href={base + '/docs/reference/types/#video-source'}>VideoSource</a></li>
           <li>
             <a href={base + '/docs/reference/types/#viewport-layout-size'}>ViewportLayoutSize</a>
           </li>
@@ -1101,6 +1116,204 @@
   </Section>
   <Section
     section={{
+      id: 'comparison-data',
+      title: 'ComparisonData',
+      headline: 'ComparisonData',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        ComparisonData is a public object shape. Follow linked field types to inspect nested values.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#comparison-data'}>ComparisonData</a
+            > &#123;
+  a: <a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a>;
+  b: <a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a>;
+  description: string;
+  unavailable: string;
+  mode?: 'slider' | 'toggle';
+  position?: number;
+  objectFit?: <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>;
+  objectPosition?: string;
+  caption?: string;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>a</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>b</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>description</code></td><td><code>string</code></td><td>Required</td><td>
+                Optional accompanying text.
+              </td>
+            </tr>
+            <tr>
+              <td><code>unavailable</code></td><td><code>string</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>mode</code></td><td><code>'slider' | 'toggle'</code></td><td>
+                Optional
+              </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>position</code></td><td><code>number</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>objectFit</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>
+                </code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>objectPosition</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>caption</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'comparison-section-data',
+      title: 'ComparisonSectionData',
+      headline: 'ComparisonSectionData',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        ComparisonSectionData is a public object shape. Follow linked field types to inspect nested
+        values.
+      </p>
+      <p>
+        Also includes the fields of <code>
+          <a href={base + '/docs/reference/types/#section-definition'}>SectionDefinition</a>
+        </code>. Follow these links for inherited fields.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#comparison-section-data'}
+              >ComparisonSectionData</a
+            > extends <a href={base + '/docs/reference/types/#section-definition'}
+              >SectionDefinition</a
+            > &#123;
+  type: 'comparison';
+  comparison: <a href={base + '/docs/reference/types/#comparison-data'}>ComparisonData</a>;
+  actions?: <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[];
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>type</code></td><td><code>'comparison'</code></td><td>Required</td><td>
+                Discriminator selecting this content variant.
+              </td>
+            </tr>
+            <tr>
+              <td><code>comparison</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-data'}>ComparisonData</a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>actions</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[]
+                </code>
+              </td><td>Optional</td><td>Link actions in display order.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'comparison-view',
+      title: 'ComparisonView',
+      headline: 'ComparisonView',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        ComparisonView is a public object shape. Follow linked field types to inspect nested values.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a
+            > &#123; label: string; image: <a href={base + '/docs/reference/types/#image-data'}
+              >ImageData</a
+            > &#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>label</code></td><td><code>string</code></td><td>Required</td><td>
+                Visible label.
+              </td>
+            </tr>
+            <tr>
+              <td><code>image</code></td><td>
+                <code><a href={base + '/docs/reference/types/#image-data'}>ImageData</a></code>
+              </td><td>Required</td><td>Image content; follow ImageData for all fields.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
       id: 'content-action',
       title: 'ContentAction',
       headline: 'ContentAction',
@@ -1823,28 +2036,20 @@
     }}
   >
     <div class="prose">
-      <p>
-        HeroSectionData is a public object shape. Follow linked field types to inspect nested
-        values.
-      </p>
-      <p>
-        Also includes the fields of <code>
-          <a href={base + '/docs/reference/types/#section-definition'}>SectionDefinition</a>
-        </code>. Follow these links for inherited fields.
-      </p>
+      <p>HeroSectionData is a public type. Follow linked field types to inspect nested values.</p>
       <details>
         <summary>Type declaration</summary>
         <pre><code
-            >interface <a href={base + '/docs/reference/types/#hero-section-data'}
-              >HeroSectionData</a
-            > extends <a href={base + '/docs/reference/types/#section-definition'}
-              >SectionDefinition</a
-            > &#123; type: 'hero'; image?: <a href={base + '/docs/reference/types/#image-data'}
-              >ImageData</a
-            >; size?: <a href={base + '/docs/reference/types/#card-size'}>CardSize</a
+            ><a href={base + '/docs/reference/types/#section-definition'}>SectionDefinition</a
+            > &amp; &#123; type: 'hero'; size?: <a href={base + '/docs/reference/types/#card-size'}
+              >CardSize</a
             >; textBackground?: boolean; actions?: <a
               href={base + '/docs/reference/types/#content-action'}>ContentAction</a
-            >[]; composition?: 'overlay' | 'artwork'; imageSide?: 'left' | 'right' &#125;</code
+            >[]; composition?: 'overlay' | 'artwork'; imageSide?: 'left' | 'right' &#125; &amp; (&#123; image?: <a
+              href={base + '/docs/reference/types/#image-data'}>ImageData</a
+            >; video?: never &#125; | &#123; image?: never; video: <a
+              href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a
+            > &#125;)</code
           ></pre>
       </details>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
@@ -1854,14 +2059,99 @@
             <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
           </thead><tbody>
             <tr>
-              <td><code>type</code></td><td><code>'hero'</code></td><td>Required</td><td>
-                Discriminator selecting this content variant.
+              <td><code>id</code></td><td><code>string</code></td><td>Required</td><td>
+                Stable, page-unique anchor matching ^[a-z][a-z0-9-]*$.
               </td>
             </tr>
             <tr>
-              <td><code>image</code></td><td>
-                <code><a href={base + '/docs/reference/types/#image-data'}>ImageData</a></code>
-              </td><td>Optional</td><td>Image content; follow ImageData for all fields.</td>
+              <td><code>title</code></td><td><code>string</code></td><td>Required</td><td>
+                Short navigation and accessibility label; does not by itself show a base Section
+                heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>headline</code></td><td><code>string</code></td><td>Optional</td><td>
+                Visible heading. Omit it for a region without a displayed heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>eyebrow</code></td><td><code>string</code></td><td>Optional</td><td>
+                Short text displayed above the heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>introduction</code></td><td><code>string</code></td><td>Optional</td><td>
+                Supporting text beneath the heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>headingLevel</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#heading-level'}>HeadingLevel</a>
+                </code>
+              </td><td>Optional</td><td>
+                HTML heading level; inherits the surrounding context when omitted.
+              </td>
+            </tr>
+            <tr>
+              <td><code>headingSize</code></td><td>
+                <code><a href={base + '/docs/reference/types/#heading-size'}>HeadingSize</a></code>
+              </td><td>Optional</td><td>Visual heading size, independent of the HTML level.</td>
+            </tr>
+            <tr>
+              <td><code>headingAlign</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#heading-align'}>HeadingAlign</a>
+                </code>
+              </td><td>Optional</td><td>
+                Left (default), center or right alignment for the headline, eyebrow and
+                introduction. Does not change body content; ignored by HeroSection.
+              </td>
+            </tr>
+            <tr>
+              <td><code>background</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#section-background'}>SectionBackground</a>
+                </code>
+              </td><td>Optional</td><td>
+                Surface color and width; follow the linked type for its fields.
+              </td>
+            </tr>
+            <tr>
+              <td><code>layout</code></td><td>
+                <code>'full' | 'wide' | 'narrow' | 'inherit'</code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>spacing</code></td><td>
+                <code>'none' | 'tight' | 'normal' | 'loose' | 'spacious'</code>
+              </td><td>Optional</td><td>
+                Vertical spacing: normal for top-level sections and none for nested sections by
+                default.
+              </td>
+            </tr>
+            <tr>
+              <td><code>divider</code></td><td>
+                <code>'none' | 'top' | 'bottom' | 'both'</code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>variant</code></td><td>
+                <code>'default' | 'content' | 'feature'</code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>style</code></td><td>
+                <code>&#123; width?: string; color?: string &#125;</code>
+              </td><td>Optional</td><td>
+                Optional width and text color as CSS strings. Other layout settings have dedicated
+                fields.
+              </td>
+            </tr>
+            <tr>
+              <td><code>type</code></td><td><code>'hero'</code></td><td>Required</td><td>
+                Discriminator selecting this content variant.
+              </td>
             </tr>
             <tr>
               <td><code>size</code></td><td>
@@ -1889,6 +2179,16 @@
               <td><code>imageSide</code></td><td><code>'left' | 'right'</code></td><td>
                 Optional
               </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>image</code></td><td>
+                <code><a href={base + '/docs/reference/types/#image-data'}>ImageData</a></code>
+              </td><td>Optional</td><td>Image content; follow ImageData for all fields.</td>
+            </tr>
+            <tr>
+              <td><code>video</code></td><td><code>never</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
             </tr>
           </tbody>
         </table>
@@ -1989,7 +2289,7 @@
             >interface <a href={base + '/docs/reference/types/#image-data'}>ImageData</a
             > &#123; src: string; srcDark?: string; alt: string; width?: number; height?: number; aspect?: <a
               href={base + '/docs/reference/types/#image-aspect'}>ImageAspect</a
-            >; objectFit?: 'cover' | 'contain'; srcset?: string; sizes?: string &#125;</code
+            >; objectPosition?: string; objectFit?: 'cover' | 'contain'; srcset?: string; sizes?: string &#125;</code
           ></pre>
       </details>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
@@ -2028,6 +2328,11 @@
               <td><code>aspect</code></td><td>
                 <code><a href={base + '/docs/reference/types/#image-aspect'}>ImageAspect</a></code>
               </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>objectPosition</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
             </tr>
             <tr>
               <td><code>objectFit</code></td><td><code>'cover' | 'contain'</code></td><td>
@@ -2354,6 +2659,177 @@
               <td><code>height</code></td><td><code>number</code></td><td>Required</td><td>
                 See the declared value shape and the linked types.
               </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'loop-video-data',
+      title: 'LoopVideoData',
+      headline: 'LoopVideoData',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        LoopVideoData is a public object shape. Follow linked field types to inspect nested values.
+      </p>
+      <p>
+        Also includes the fields of <code>
+          <a href={base + '/docs/reference/types/#video-source'}>VideoSource</a>
+        </code>. Follow these links for inherited fields.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a
+            > extends <a href={base + '/docs/reference/types/#video-source'}>VideoSource</a> &#123;
+  mode: 'loop';
+  provider: 'html5';
+  poster: string;
+  label: string;
+  controls: &#123; play: string; pause: string; open: string; error: string &#125;;
+  corner?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>mode</code></td><td><code>'loop'</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>provider</code></td><td><code>'html5'</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>poster</code></td><td><code>string</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>label</code></td><td><code>string</code></td><td>Required</td><td>
+                Visible label.
+              </td>
+            </tr>
+            <tr>
+              <td><code>controls</code></td><td>
+                <code>&#123; play: string; pause: string; open: string; error: string &#125;</code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>corner</code></td><td>
+                <code>'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'</code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'media-text-section-data',
+      title: 'MediaTextSectionData',
+      headline: 'MediaTextSectionData',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        MediaTextSectionData is a public object shape. Follow linked field types to inspect nested
+        values.
+      </p>
+      <p>
+        Also includes the fields of <code>
+          <a href={base + '/docs/reference/types/#section-definition'}>SectionDefinition</a>
+        </code>. Follow these links for inherited fields.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#media-text-section-data'}
+              >MediaTextSectionData</a
+            > extends <a href={base + '/docs/reference/types/#section-definition'}
+              >SectionDefinition</a
+            > &#123;
+  type: 'mediaText';
+  media: <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>;
+  mediaSide?: 'left' | 'right';
+  mediaWidth?: 40 | 50 | 60;
+  align?: 'top' | 'center' | 'bottom';
+  bleed?: boolean;
+  content?: <a href={base + '/docs/reference/types/#rich-text-content-data'}>RichTextContentData</a
+            >;
+  actions?: <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[];
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>type</code></td><td><code>'mediaText'</code></td><td>Required</td><td>
+                Discriminator selecting this content variant.
+              </td>
+            </tr>
+            <tr>
+              <td><code>media</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>mediaSide</code></td><td><code>'left' | 'right'</code></td><td>
+                Optional
+              </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>mediaWidth</code></td><td><code>40 | 50 | 60</code></td><td>
+                Optional
+              </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>align</code></td><td><code>'top' | 'center' | 'bottom'</code></td><td>
+                Optional
+              </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>bleed</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>content</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#rich-text-content-data'}>
+                    RichTextContentData
+                  </a>
+                </code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>actions</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[]
+                </code>
+              </td><td>Optional</td><td>Link actions in display order.</td>
             </tr>
           </tbody>
         </table>
@@ -3652,6 +4128,69 @@
   </Section>
   <Section
     section={{
+      id: 'section-media',
+      title: 'SectionMedia',
+      headline: 'SectionMedia',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>SectionMedia is a public type. Follow linked field types to inspect nested values.</p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >&#123; kind: 'image'; image: <a href={base + '/docs/reference/types/#image-data'}
+              >ImageData</a
+            > &#125; | &#123; kind: 'video'; video: <a
+              href={base + '/docs/reference/types/#video-data'}>VideoData</a
+            > &#125;</code
+          ></pre>
+      </details>
+      <h3>Alternative 1</h3>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>kind</code></td><td><code>'image'</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>image</code></td><td>
+                <code><a href={base + '/docs/reference/types/#image-data'}>ImageData</a></code>
+              </td><td>Required</td><td>Image content; follow ImageData for all fields.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Alternative 2</h3>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>kind</code></td><td><code>'video'</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>video</code></td><td>
+                <code><a href={base + '/docs/reference/types/#video-data'}>VideoData</a></code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
       id: 'section-navigation-item',
       title: 'SectionNavigationItem',
       headline: 'SectionNavigationItem',
@@ -3732,6 +4271,10 @@
               >ImageSectionData</a
             >; video: <a href={base + '/docs/reference/types/#video-section-data'}
               >VideoSectionData</a
+            >; mediaText: <a href={base + '/docs/reference/types/#media-text-section-data'}
+              >MediaTextSectionData</a
+            >; comparison: <a href={base + '/docs/reference/types/#comparison-section-data'}
+              >ComparisonSectionData</a
             >; features: <a href={base + '/docs/reference/types/#feature-section-data'}
               >FeatureSectionData</a
             >; cardGrid: <a href={base + '/docs/reference/types/#card-grid-section-data'}
@@ -3794,6 +4337,24 @@
               <td><code>video</code></td><td>
                 <code>
                   <a href={base + '/docs/reference/types/#video-section-data'}>VideoSectionData</a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>mediaText</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#media-text-section-data'}>
+                    MediaTextSectionData
+                  </a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>comparison</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-section-data'}>
+                    ComparisonSectionData
+                  </a>
                 </code>
               </td><td>Required</td><td>See the declared value shape and the linked types.</td>
             </tr>
@@ -4539,10 +5100,85 @@
       <details>
         <summary>Type declaration</summary>
         <pre><code
-            >interface <a href={base + '/docs/reference/types/#video-data'}>VideoData</a
-            > &#123; src: string; provider: 'html5' | 'youtube'; poster?: string; captions?: &#123; src: string; language: string; label: string &#125;[] &#125;</code
+            >(<a href={base + '/docs/reference/types/#video-source'}>VideoSource</a
+            > &amp; &#123; provider: 'html5' | 'youtube'; mode?: 'player' &#125;) | <a
+              href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a
+            ></code
           ></pre>
       </details>
+      <h3>Alternative 1</h3>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>mode</code></td><td><code>'loop'</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>provider</code></td><td><code>'html5'</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>poster</code></td><td><code>string</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>label</code></td><td><code>string</code></td><td>Required</td><td>
+                Visible label.
+              </td>
+            </tr>
+            <tr>
+              <td><code>controls</code></td><td>
+                <code>&#123; play: string; pause: string; open: string; error: string &#125;</code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>corner</code></td><td>
+                <code>'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'</code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>src</code></td><td><code>string</code></td><td>Required</td><td>
+                Media source URL.
+              </td>
+            </tr>
+            <tr>
+              <td><code>captions</code></td><td>
+                <code>&#123; src: string; language: string; label: string &#125;[]</code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>width</code></td><td><code>number</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>height</code></td><td><code>number</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>objectFit</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>
+                </code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>objectPosition</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Alternative 2</h3>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
       <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
         <table>
@@ -4555,11 +5191,6 @@
               </td>
             </tr>
             <tr>
-              <td><code>provider</code></td><td><code>'html5' | 'youtube'</code></td><td>
-                Required
-              </td><td>See the declared value shape and the linked types.</td>
-            </tr>
-            <tr>
               <td><code>poster</code></td><td><code>string</code></td><td>Optional</td><td>
                 See the declared value shape and the linked types.
               </td>
@@ -4567,9 +5198,43 @@
             <tr>
               <td><code>captions</code></td><td>
                 <code>&#123; src: string; language: string; label: string &#125;[]</code>
-              </td><td>Optional</td><td>
-                Each caption needs src, language and label. Supply a browser-supported text track
-                such as WebVTT.
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>label</code></td><td><code>string</code></td><td>Optional</td><td>
+                Visible label.
+              </td>
+            </tr>
+            <tr>
+              <td><code>width</code></td><td><code>number</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>height</code></td><td><code>number</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>objectFit</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>
+                </code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>objectPosition</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>provider</code></td><td><code>'html5' | 'youtube'</code></td><td>
+                Required
+              </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>mode</code></td><td><code>'player'</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
               </td>
             </tr>
           </tbody>
@@ -4633,6 +5298,87 @@
               <td><code>videoSide</code></td><td><code>'left' | 'right'</code></td><td>
                 Optional
               </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'video-source',
+      title: 'VideoSource',
+      headline: 'VideoSource',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        VideoSource is a public object shape. Follow linked field types to inspect nested values.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#video-source'}>VideoSource</a> &#123;
+  src: string;
+  poster?: string;
+  captions?: &#123; src: string; language: string; label: string &#125;[];
+  label?: string;
+  width?: number;
+  height?: number;
+  objectFit?: <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>;
+  objectPosition?: string;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>src</code></td><td><code>string</code></td><td>Required</td><td>
+                Media source URL.
+              </td>
+            </tr>
+            <tr>
+              <td><code>poster</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>captions</code></td><td>
+                <code>&#123; src: string; language: string; label: string &#125;[]</code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>label</code></td><td><code>string</code></td><td>Optional</td><td>
+                Visible label.
+              </td>
+            </tr>
+            <tr>
+              <td><code>width</code></td><td><code>number</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>height</code></td><td><code>number</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>objectFit</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>
+                </code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>objectPosition</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
             </tr>
           </tbody>
         </table>

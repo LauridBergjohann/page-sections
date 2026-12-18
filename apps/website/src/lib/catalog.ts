@@ -273,7 +273,7 @@ export const documents = [
     title: 'Hero',
     href: '/sections/hero/',
     description:
-      'Use HeroSection for a prominent introduction or call to action. It combines an optional image with a readable copy area; omit the image for a text-led hero.',
+      'Use HeroSection for a prominent introduction or call to action. It combines an optional image or silent loop with a readable copy area.',
     group: 'Sections',
     category: 'Introduction'
   },
@@ -303,6 +303,20 @@ export const documents = [
     href: '/sections/image/',
     description:
       'Use ImageSection for an image on its own or paired with explanatory text. Children provide richer accompanying content without storing markup in the image data.',
+    group: 'Sections',
+    category: 'Media'
+  },
+  {
+    title: 'Comparison',
+    href: '/sections/comparison/',
+    description: 'Reveal changes between two photographs with a slider or toggle.',
+    group: 'Sections',
+    category: 'Media'
+  },
+  {
+    title: 'MediaText',
+    href: '/sections/media-text/',
+    description: 'Pair a film or photograph with a heading, body copy and links.',
     group: 'Sections',
     category: 'Media'
   },

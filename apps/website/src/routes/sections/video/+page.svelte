@@ -74,6 +74,11 @@
       <p>
         Use VideoSection for a native video player or YouTube embed, optionally paired with text.
       </p>
+      <p>
+        <a href={base + '/sections/media-text/#playback'}>
+          Use a silent loop in Video, HeroSection or MediaTextSection
+        </a>. See the <a href={base + '/examples/media/'}>combined example</a>.
+      </p>
       <CodeBlock {...examples[0]} highlighted={data.highlights[0]} />
     </div>
   </Section>

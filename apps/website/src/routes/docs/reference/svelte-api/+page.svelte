@@ -168,6 +168,22 @@
               <td><a href={base + '/sections/image/'}>ImageSection</a></td>
             </tr>
             <tr>
+              <td><code>Video</code></td><td>
+                Single video, accessible label and native or loop playback
+              </td><td><a href={base + '/sections/media-text/'}>Video</a></td>
+            </tr><tr>
+              <td><code>Comparison</code></td><td>
+                Standalone image pair with slider or toggle
+              </td><td><a href={base + '/sections/comparison/'}>Comparison</a></td>
+            </tr><tr>
+              <td><code>MediaTextSection</code></td><td>
+                Section with a medium, copy, children and actions
+              </td><td><a href={base + '/sections/media-text/'}>MediaTextSection</a></td>
+            </tr><tr>
+              <td><code>ComparisonSection</code></td><td>
+                Section with two labeled images and actions
+              </td><td><a href={base + '/sections/comparison/'}>ComparisonSection</a></td>
+            </tr><tr>
               <td><code>VideoSection</code></td>
               <td>HTML5/YouTube with optional text; section</td>
               <td><a href={base + '/sections/video/'}>VideoSection</a></td>
@@ -272,7 +288,7 @@
         media(item)/itemContent(item). CardGridSection also has surface(item) and a complete
         card(item, configuration) replacement. Generic item subtypes are preserved. Section,
         ContentPage, PageShell, ContentGrid, ContentBlock, SectionSurfaceGroup, HeroSection,
-        ImageSection and VideoSection accept ordinary children snippets.
+        ImageSection, MediaTextSection and VideoSection accept ordinary children snippets.
       </p>
       <p>
         RichTextSection and Sections have no children prop. Section forwards ordinary HTMLElement

@@ -47,6 +47,7 @@
         <li><a href={base + '/docs/components/chip/'}>Chip</a></li>
         <li><a href={base + '/docs/page-layout/headings-and-anchors/'}>Heading</a></li>
         <li><a href={base + '/docs/components/image/'}>Image</a></li>
+        <li><a href={base + '/sections/media-text/'}>Video</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>InlineTextContent</a></li>
       </ul>
     </div>
@@ -62,6 +63,7 @@
       <ul>
         <li><a href={base + '/docs/components/button-group/'}>ButtonGroup</a></li>
         <li><a href={base + '/docs/components/card/'}>Card</a></li>
+        <li><a href={base + '/sections/comparison/'}>Comparison</a></li>
         <li><a href={base + '/docs/components/popup/'}>Popup</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>Actions</a></li>
         <li><a href={base + '/docs/page-layout/breadcrumbs/'}>Breadcrumbs</a></li>
@@ -95,7 +97,9 @@
         <li><a href={base + '/sections/'}>RichTextSection</a></li>
         <li><a href={base + '/sections/'}>PanelSection</a></li>
         <li><a href={base + '/sections/'}>ImageSection</a></li>
+        <li><a href={base + '/sections/media-text/'}>MediaTextSection</a></li>
         <li><a href={base + '/sections/'}>VideoSection</a></li>
+        <li><a href={base + '/sections/comparison/'}>ComparisonSection</a></li>
         <li><a href={base + '/sections/'}>CardGridSection</a></li>
         <li><a href={base + '/sections/'}>CarouselSection</a></li>
         <li><a href={base + '/sections/'}>CodeSection</a></li>

@@ -266,6 +266,32 @@ declare module '@page-sections/core' {
                 Required video: <a href={base + '/docs/reference/types/#video-data'}>VideoData</a>;
                 optional description: string, videoSide: left/right
               </td>
+            </tr><tr>
+              <td>
+                <code>
+                  <a href={base + '/docs/reference/types/#media-text-section-data'}>
+                    MediaTextSectionData
+                  </a>
+                </code>
+                / <code>mediaText</code>
+              </td><td>
+                Required media from <code>
+                  <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
+                </code>, optional content and actions.
+              </td>
+            </tr><tr>
+              <td>
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-section-data'}>
+                    ComparisonSectionData
+                  </a>
+                </code>
+                / <code>comparison</code>
+              </td><td>
+                Required comparison from <code>
+                  <a href={base + '/docs/reference/types/#comparison-data'}>ComparisonData</a>
+                </code>, optional actions.
+              </td>
             </tr>
             <tr>
               <td>

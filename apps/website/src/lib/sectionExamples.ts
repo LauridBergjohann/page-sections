@@ -2,7 +2,8 @@ import { timelineExampleFor } from './timelineExample.js';
 import { featureExample } from './featureExample.js';
 import { base } from '#lib/paths.js';
 import type { SectionData } from '@page-sections/core';
-import { sectionCards } from './sectionCatalog';
+import { photo, stories } from './photos.js';
+import { daylight } from './mediaExamples.js';
 
 export function sectionExample(slug: string): SectionData {
   const shared = {
@@ -12,15 +13,22 @@ export function sectionExample(slug: string): SectionData {
     background: { color: 'transparent' as const },
     spacing: 'tight' as const
   };
-  const image = {
-    src: base + '/landscape.svg',
-    alt: 'Layers of green hills beneath a pale sky',
-    aspect: '16/9' as const
-  };
+  const image = photo(slug === 'hero' ? 'lake' : 'clay');
   const actions = [
     { label: 'Explore the details', href: base + `/sections/${slug}/`, variant: 'primary' as const }
   ];
   switch (slug) {
+    case 'comparison':
+      return { ...shared, type: 'comparison', comparison: daylight };
+    case 'media-text':
+      return {
+        ...shared,
+        type: 'mediaText',
+        headline: 'Along the grain',
+        media: { kind: 'image', image: photo('plane') },
+        introduction: 'A sharp blade lifts a ribbon of oak with every pass.',
+        actions
+      };
     case 'features':
       return {
         ...shared,
@@ -40,7 +48,7 @@ export function sectionExample(slug: string): SectionData {
       return {
         ...shared,
         type: 'cardGrid',
-        list: sectionCards.slice(0, 3),
+        list: stories.slice(0, 3),
         cardSize: 'm',
         cardTone: 'muted'
       };
@@ -48,7 +56,7 @@ export function sectionExample(slug: string): SectionData {
       return {
         ...shared,
         type: 'carousel',
-        list: sectionCards.slice(3, 8),
+        list: [stories[3], stories[5], stories[4], stories[6]],
         cardSize: 'm',
         cardTone: 'muted',
         controls: true
@@ -118,7 +126,7 @@ export function sectionExample(slug: string): SectionData {
         video: {
           src: base + '/media/sections-demo.webm',
           provider: 'html5',
-          poster: base + '/illustrations/video.svg',
+          poster: base + '/media/sections-demo.webp',
           captions: [
             {
               src: base + '/media/sections-demo.vtt',

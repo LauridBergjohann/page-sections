@@ -1,6 +1,19 @@
+import { photo } from './photos.js';
 import { base } from '#lib/paths.js';
 import { illustrationSizes } from './illustrationSizes.js';
 export const sectionCatalog = [
+  {
+    slug: 'comparison',
+    title: 'Comparison',
+    icon: 'image',
+    description: 'Reveal changes between two photographs with a slider or toggle.'
+  },
+  {
+    slug: 'media-text',
+    title: 'MediaText',
+    icon: 'layout-template',
+    description: 'Pair a film or photograph with a heading, body copy and links.'
+  },
   {
     slug: 'features',
     title: 'Features',
@@ -74,18 +87,23 @@ export const sectionCatalog = [
     ...item,
     id: item.slug,
     href: `/sections/${item.slug}/`,
-    image: {
-      src: base + `/illustrations/${item.slug}.svg`,
-      alt: `${item.title} section layout`,
-      ...illustrationSizes[item.slug]
-    }
+    image:
+      item.slug === 'comparison'
+        ? photo('pavilion', '420px')
+        : item.slug === 'media-text'
+          ? photo('plane', '420px')
+          : {
+              src: base + `/illustrations/${item.slug}.svg`,
+              alt: `${item.title} section layout`,
+              ...illustrationSizes[item.slug]
+            }
   }));
 export const sectionCards = sectionCatalog.map((item) => ({ ...item, href: base + item.href }));
 export const nextStepCards = [
   {
     id: 'add-sections',
     title: 'Add Sections',
-    description: 'Choose from eleven composable section types.',
+    description: 'Choose from thirteen composable section types.',
     href: '/sections/'
   },
   {

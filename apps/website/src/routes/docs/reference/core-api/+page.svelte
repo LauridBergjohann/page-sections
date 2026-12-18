@@ -683,6 +683,29 @@ console.log(background.cssBackground);`
             </tr>
             <tr>
               <td>
+                <code>
+                  <a href={base + '/docs/reference/types/#media-text-section-data'}>
+                    MediaTextSectionData
+                  </a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-section-data'}>
+                    ComparisonSectionData
+                  </a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-data'}>ComparisonData</a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a>
+                </code>,
+                <code><a href={base + '/docs/reference/types/#video-source'}>VideoSource</a></code>,
                 <code><a href={base + '/docs/reference/types/#video-data'}>VideoData</a></code>
               </td>
               <td><a href={base + '/sections/video/'}>VideoSection</a></td>
