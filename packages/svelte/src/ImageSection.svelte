@@ -4,5 +4,10 @@
   import Section from './Section.svelte';
   import Image from './Image.svelte';
   let { section, children }: { section: Omit<ImageSectionData, 'type'>; children?: Snippet } = $props();
+  import MediaPair from './MediaPair.svelte';
 </script>
-<Section {section}>{#if section.description || children}<div class="ps-media-pair" data-side={section.imageSide}><Image image={section.image} /><div>{#if section.description}<p>{section.description}</p>{/if}{@render children?.()}</div></div>{:else}<Image image={section.image} />{/if}</Section>
+<Section {section}>
+  <MediaPair side={section.imageSide} description={section.description} {children}>
+    {#snippet medium()}<Image image={section.image} />{/snippet}
+  </MediaPair>
+</Section>

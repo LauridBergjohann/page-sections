@@ -1,0 +1,83 @@
+import { expect, it } from 'vitest';
+import { render } from 'svelte/server';
+import { Video, Sections, HeroSection } from '../packages/svelte/src/index.js';
+import type { LoopVideoData, SectionData } from '@page-sections/core';
+
+const video: LoopVideoData = {
+  provider: 'html5',
+  mode: 'loop',
+  label: 'Film',
+  src: '/film.webm',
+  poster: '/film.webp',
+  controls: { play: 'Start', pause: 'Stop', open: 'Open', error: 'Error' }
+};
+const image = { src: '/photo.webp', alt: 'Photo' };
+it('keeps player defaults and validates YouTube and loop combinations offline', () => {
+  const player = render(Video, {
+    props: {
+      video: {
+        provider: 'html5',
+        src: '/demo',
+        captions: [{ src: '/demo.vtt', language: 'en', label: 'English' }]
+      },
+      label: 'Tour'
+    }
+  }).body;
+  for (const token of [
+    'controls',
+    'playsinline',
+    'preload="metadata"',
+    '/demo.vtt',
+    'aria-label="Tour"'
+  ])
+    expect(player).toContain(token);
+  expect(player).not.toMatch(/muted|autoplay/);
+  const youtube = (src: string) =>
+    render(Video, { props: { video: { provider: 'youtube', src }, label: 'Film' } }).body;
+  expect(youtube('https://youtu.be/aqz-KE-bpKQ')).toContain(
+    'youtube-nocookie.com/embed/aqz-KE-bpKQ'
+  );
+  expect(youtube('https://invalid.example/aqz-KE-bpKQ')).toContain('Invalid YouTube');
+  expect(
+    render(Video, {
+      props: { video: JSON.parse(JSON.stringify({ ...video, provider: 'youtube' })) }
+    }).body
+  ).toContain('Invalid loop');
+  expect(
+    render(HeroSection, {
+      props: { section: JSON.parse(JSON.stringify({ id: 'hero', title: 'Hero', image, video })) }
+    }).body
+  ).not.toContain('<video');
+});
+it('renders serializable media without scripting or duplicate headings', () => {
+  const sections: SectionData[] = [
+    { type: 'hero', id: 'intro', title: 'Intro', video },
+    {
+      type: 'mediaText',
+      id: 'row',
+      title: 'Row',
+      headline: 'Study',
+      headingLevel: 3,
+      media: { kind: 'video', video },
+      actions: [{ href: '/read', label: 'Read' }]
+    },
+    {
+      type: 'comparison',
+      id: 'pair',
+      title: 'Compare',
+      comparison: {
+        a: { label: 'One', image },
+        b: { label: 'Two', image },
+        description: 'Change',
+        unavailable: 'Unavailable'
+      }
+    }
+  ];
+  const html = render(Sections, { props: { sections: JSON.parse(JSON.stringify(sections)) } }).body;
+  expect(html.match(/id="row-title"/g)).toHaveLength(1);
+  expect(html).toContain('<h3');
+  expect(html).toContain('href="/read"');
+  expect(html.match(/href="\/film.webm"/g)).toHaveLength(2);
+  expect(html.match(/<img /g)).toHaveLength(2);
+  expect(html).not.toMatch(/autoplay|<button|type="range"|src="\/film.webm"/);
+});

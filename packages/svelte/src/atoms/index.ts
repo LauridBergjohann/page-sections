@@ -6,4 +6,5 @@ export { tooltip } from '../tooltip.js';
 export { default as IconButton } from '../IconButton.svelte';
 export { default as Heading } from '../Heading.svelte';
 export { default as Image } from '../Image.svelte';
+export { default as Video } from '../Video.svelte';
 export { default as InlineTextContent } from '../InlineText.svelte';

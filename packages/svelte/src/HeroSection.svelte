@@ -5,14 +5,20 @@
   import Section from './Section.svelte';
   import Heading from './Heading.svelte';
   import Image from './Image.svelte';
+  import Video from './Video.svelte';
   import Actions from './Actions.svelte';
-  let { section, children }: { section: Omit<HeroSectionData, 'type'>; children?: Snippet } = $props();
+  let { section, children }: { section: Omit<HeroSectionData, 'type' | 'image' | 'video'> & ({ image?: HeroSectionData['image']; video?: never } | { video: NonNullable<HeroSectionData['video']>; image?: never }); children?: Snippet } = $props();
   const readContext = getContext<ReadSectionContext | undefined>(SECTION_CONTEXT);
   const level = $derived(section.headingLevel ?? readContext?.().headingLevel ?? defaultSectionContext.headingLevel);
 </script>
 <Section section={{ ...section, headline: section.headline ?? section.title, spacing: section.spacing ?? 'none' }} renderHeader={false} class="ps-hero-section">
-  <div class="hero" data-size={section.size ?? 'm'} data-composition={section.composition ?? 'overlay'} data-image-side={section.imageSide ?? 'right'}>
-    {#if section.image}<div class="image"><Image image={section.image} eager /></div>{/if}
+  <div class="hero" class:film={!!section.video && !section.image} data-size={section.size ?? 'm'} data-composition={section.composition ?? 'overlay'} data-image-side={section.imageSide ?? 'right'}>
+    {#if section.image}<div class="image"><Image image={section.image} eager /></div>
+    {:else if section.video}
+      {#if section.video.mode === 'loop'}
+        <div class="image"><Video video={{...section.video, objectFit: section.composition === 'artwork' ? section.video.objectFit : 'cover'}} /></div>
+      {:else}<p role="alert">Hero video requires loop mode.</p>{/if}
+    {/if}
     <div class="copy" class:panel={section.textBackground !== false}>
       <Heading text={section.headline ?? section.title} level={level} size={section.headingSize ?? 'xl'} id={section.id + '-title'} eyebrow={section.eyebrow} introduction={section.introduction} />
       <Actions actions={section.actions} />
@@ -35,5 +41,19 @@
     [data-composition='artwork'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     [data-composition='artwork'] .copy { grid-column: 1; } [data-composition='artwork'] .image { grid-column: 2; grid-row: 1; }
     [data-composition='artwork'][data-image-side='left'] .copy { grid-column: 2; } [data-composition='artwork'][data-image-side='left'] .image { grid-column: 1; }
+  }
+
+  .film { overflow-wrap: anywhere; }
+  .film[data-composition='overlay'] .image :global(.ps-loop) { height: 100%; width: 100%; aspect-ratio: auto; }
+  .film[data-composition='overlay'] .copy { max-width: min(45%, 40rem); margin-block: 5rem; box-sizing: border-box; }
+  @container ps-content (min-width: 840px) {
+    .film[data-composition='overlay'][data-size='l'] { min-height: max(36rem, min(62.5cqw, 60rem)); }
+  }
+  @container ps-content (max-width: 839px) {
+    .film[data-composition='overlay'] { min-height: 0; }
+    .film[data-composition='overlay'] .image { position: relative; }
+    .film[data-composition='overlay'] .image :global(.ps-loop) { height: auto; aspect-ratio: var(--video-ratio); }
+    .film[data-composition='overlay'] .image :global(video) { object-fit: contain !important; }
+    .film[data-composition='overlay'] .copy { max-width: none; margin: 0; padding: var(--ps-grid-gap); }
   }
 </style>
