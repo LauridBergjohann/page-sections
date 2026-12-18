@@ -2,7 +2,11 @@
   import type { VideoData } from '@page-sections/core';
   import { safeHref } from '@page-sections/core';
   import LoopVideo from './LoopVideo.svelte';
-  let { video, label }: { video: VideoData; label?: string } = $props();
+  let {
+    video,
+    label,
+    eager = false
+  }: { video: VideoData; label?: string; eager?: boolean } = $props();
   const name = $derived(video.label ?? label);
   const ratio = $derived(
     video.width && video.height ? video.width + ' / ' + video.height : '16 / 9'
@@ -35,7 +39,7 @@
 {#key video.src}
   {#if video.mode === 'loop'}
     {#if video.provider === 'html5' && video.poster && video.label && video.controls?.play && video.controls.pause && video.controls.open && video.controls.error && safeHref(video.src)}
-      <LoopVideo {video} {ratio} />
+      <LoopVideo {video} {ratio} {eager} />
     {:else}
       <p role="alert">Invalid loop video. Supply an HTML video, poster, label and control text.</p>
     {/if}

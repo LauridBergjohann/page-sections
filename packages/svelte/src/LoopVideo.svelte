@@ -2,10 +2,11 @@
   import { onMount } from 'svelte';
   import { safeHref, type LoopVideoData } from '@page-sections/core';
 
-  let { video, ratio }: { ratio: string; video: LoopVideoData } = $props();
+  let { video, ratio, eager }: { eager: boolean; ratio: string; video: LoopVideoData } = $props();
   let element: HTMLVideoElement;
   let ready = $state(false);
   let playing = $state(false);
+  let started = $state(false);
   let failed = $state(false);
   let visible = false;
   let automatic = false;
@@ -102,13 +103,16 @@
     playsinline
     loop
     preload="none"
-    poster={video.poster}
+    class:waiting={!started || failed}
     aria-label={video.label}
     width={video.width}
     height={video.height}
     style:object-fit={video.objectFit ?? 'contain'}
     style:object-position={video.objectPosition}
-    onplaying={() => (playing = !element.paused)}
+    onplaying={() => {
+      playing = !element.paused;
+      started = true;
+    }}
     onpause={() => (playing = false)}
     onerror={() => {
       failed = true;
@@ -125,6 +129,17 @@
       />
     {/each}
   </video>
+  <img
+    class:waiting={started && !failed}
+    src={video.poster}
+    alt={started && !failed ? '' : video.label}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    width={video.width}
+    height={video.height}
+    style:object-fit={video.objectFit ?? 'contain'}
+    style:object-position={video.objectPosition}
+  />
   <div class="control">
     {#if ready && !failed}
       <button
@@ -154,7 +169,11 @@
     background: var(--ps-section-muted);
     border-radius: var(--ps-radius);
   }
-  video {
+  .waiting {
+    visibility: hidden;
+  }
+  video,
+  img {
     display: block;
     width: 100%;
     height: 100%;

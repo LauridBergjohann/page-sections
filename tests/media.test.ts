@@ -78,6 +78,6 @@ it('renders serializable media without scripting or duplicate headings', () => {
   expect(html).toContain('<h3');
   expect(html).toContain('href="/read"');
   expect(html.match(/href="\/film.webm"/g)).toHaveLength(2);
-  expect(html.match(/<img /g)).toHaveLength(2);
+  expect(html.match(/src="\/photo.webp"/g)).toHaveLength(2);
   expect(html).not.toMatch(/autoplay|<button|type="range"|src="\/film.webm"/);
 });

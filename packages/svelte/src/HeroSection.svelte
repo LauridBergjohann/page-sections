@@ -16,7 +16,7 @@
     {#if section.image}<div class="image"><Image image={section.image} eager /></div>
     {:else if section.video}
       {#if section.video.mode === 'loop'}
-        <div class="image"><Video video={{...section.video, objectFit: section.composition === 'artwork' ? section.video.objectFit : 'cover'}} /></div>
+        <div class="image"><Video eager video={{...section.video, objectFit: section.composition === 'artwork' ? section.video.objectFit : 'cover'}} /></div>
       {:else}<p role="alert">Hero video requires loop mode.</p>{/if}
     {/if}
     <div class="copy" class:panel={section.textBackground !== false}>
@@ -53,7 +53,7 @@
     .film[data-composition='overlay'] { min-height: 0; }
     .film[data-composition='overlay'] .image { position: relative; }
     .film[data-composition='overlay'] .image :global(.ps-loop) { height: auto; aspect-ratio: var(--video-ratio); }
-    .film[data-composition='overlay'] .image :global(video) { object-fit: contain !important; }
+    .film[data-composition='overlay'] .image :global(:is(video,img)) { object-fit: contain !important; }
     .film[data-composition='overlay'] .copy { max-width: none; margin: 0; padding: var(--ps-grid-gap); }
   }
 </style>
