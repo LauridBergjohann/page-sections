@@ -40,6 +40,7 @@ test('loop intent survives visibility, scrolling and reduced motion changes', as
 test('missing visibility observation requires an explicit start', async ({ page }) => {
   await page.addInitScript(() => {
     Reflect.deleteProperty(window, 'IntersectionObserver');
+    document.addEventListener('playing', (event) => event.stopImmediatePropagation(), true);
   });
   await page.goto(route);
   const control = page.locator('#desk button');
@@ -47,6 +48,7 @@ test('missing visibility observation requires an explicit start', async ({ page 
   expect(await page.locator('#desk video').getAttribute('src')).toBeNull();
   await control.click();
   await expect(control).toHaveAccessibleName('Pause mouse clip');
+  await expect(page.locator('#desk video')).toBeVisible();
   await page.locator('#toggle').scrollIntoViewIfNeeded();
   await expect.poll(() => paused(page)).toBe(true);
 });

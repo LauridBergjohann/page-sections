@@ -13,6 +13,16 @@
   let choice: 'play' | 'pause' | undefined;
   let attempt = 0;
 
+  // Some WebKit backends advance the media clock without firing "playing".
+  // Only watch the initial frame while a start is pending.
+  $effect(() => {
+    if (!playing || started || failed) return;
+    const timer = setInterval(() => {
+      if (!element.paused && element.currentTime > 0) started = true;
+    }, 100);
+    return () => clearInterval(timer);
+  });
+
   function stop() {
     ++attempt;
     element.pause();
@@ -109,6 +119,7 @@
     height={video.height}
     style:object-fit={video.objectFit ?? 'contain'}
     style:object-position={video.objectPosition}
+    onplay={() => (playing = !element.paused)}
     onplaying={() => {
       playing = !element.paused;
       started = true;
