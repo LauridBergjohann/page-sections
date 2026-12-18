@@ -57,15 +57,16 @@ test('blocked play is recoverable, a failed source exposes the link', async ({ p
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
+      if (!this.src.endsWith('/desk.webm')) return play.call(this);
       HTMLMediaElement.prototype.play = play;
       return Promise.reject(new Error('Autoplay blocked'));
     };
   });
+  await page.route('**/ratchet.webm', (r) => r.fulfill({ status: 404 }));
   await page.goto(route);
   await expect(page.locator('#desk video')).toHaveAttribute('src', /desk.webm/);
   await page.getByRole('button', { name: 'Play mouse clip' }).click();
   await expect(page.getByRole('button', { name: 'Pause mouse clip' })).toBeVisible();
-  await page.route('**/ratchet.webm', (r) => r.abort());
   await page.locator('#orientation video').scrollIntoViewIfNeeded();
   await expect(page.locator('#orientation .ps-loop a')).toContainText('Video unavailable');
 });
