@@ -80,6 +80,11 @@
         Use HeroSection for a prominent introduction or call to action. It combines an optional
         image with a readable copy area; omit the image for a text-led hero.
       </p>
+      <p>
+        <a href={base + '/sections/media-text/#playback'}>
+          Use a silent loop in Video, HeroSection or MediaTextSection
+        </a>. See the <a href={base + '/examples/media/'}>combined example</a>.
+      </p>
       <CodeBlock {...examples[0]} highlighted={data.highlights[0]} />
     </div>
   </Section>

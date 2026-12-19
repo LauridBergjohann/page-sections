@@ -27,7 +27,9 @@ Start with [Getting started](https://page-sections.bergjohann.com/getting-starte
 
 ## Components and atomic design
 
-Use atoms (PrimaryButton, SecondaryButton, IconButton, Chip, Tooltip, Heading, Image), molecules (ButtonGroup, Card, Popup), and organisms (Header, Footer, TimelineSection, Sections) independently or compose them. PageShell, ContentPage and the grid helpers provide page composition. All existing root imports remain available; optional `/atoms`, `/molecules`, `/organisms` and `/layouts` subpaths group the same components.
+Use atoms (PrimaryButton, SecondaryButton, IconButton, Chip, Tooltip, Heading, Image, Video), molecules (ButtonGroup, Card, Comparison, DocumentPreview, Popup), and organisms (Header, Footer, TimelineSection, MediaTextSection, ComparisonSection, Sections) independently or compose them. PageShell, ContentPage and the grid helpers provide page composition. The optional `/atoms`, `/molecules`, `/organisms` and `/layouts` subpaths group the same components.
+
+Use [DocumentPreview](https://page-sections.bergjohann.com/docs/components/document-preview/) to show a cover and selected page images with a single optional link. [MediaTextSection](https://page-sections.bergjohann.com/sections/media-text/#document) accepts the same data alongside text and actions.
 
 See the [atomic design guide](https://page-sections.bergjohann.com/docs/design-system/atomic-design/) and [complete component catalog](https://page-sections.bergjohann.com/docs/components/) for live examples, data types and customization.
 

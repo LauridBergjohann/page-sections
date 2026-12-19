@@ -8,6 +8,8 @@
   import RichTextSection from './RichTextSection.svelte';
   import PanelSection from './PanelSection.svelte';
   import ImageSection from './ImageSection.svelte';
+  import MediaTextSection from './MediaTextSection.svelte';
+  import ComparisonSection from './ComparisonSection.svelte';
   import VideoSection from './VideoSection.svelte';
   import FeatureSection from './FeatureSection.svelte';
   import CardGridSection from './CardGridSection.svelte';
@@ -31,6 +33,8 @@
   {:else if section.type === 'code'}<CodeSection {section} highlighted={codeHighlights[section.id]} />
   {:else if section.type === 'image'}<ImageSection {section} />
   {:else if section.type === 'video'}<VideoSection {section} />
+  {:else if section.type === 'mediaText'}<MediaTextSection {section} />
+  {:else if section.type === 'comparison'}<ComparisonSection {section} />
   {:else if section.type === 'features'}<FeatureSection {section} list={section.list} featureSize={section.featureSize} iconTone={section.iconTone} />
   {:else if section.type === 'cardGrid'}<CardGridSection {section} list={section.list} cardSize={section.cardSize} cardShadow={section.cardShadow} cardTone={section.cardTone} mediaAspect={section.mediaAspect} mediaFit={section.mediaFit} mediaHoverZoom={section.mediaHoverZoom} contentPlacement={section.contentPlacement} textTone={section.textTone} itemSpan={section.itemSpan} textAlign={section.textAlign} />
   {:else if section.type === 'carousel'}<CarouselSection {section} list={section.list} cardSize={section.cardSize} cardShadow={section.cardShadow} cardTone={section.cardTone} mediaAspect={section.mediaAspect} mediaFit={section.mediaFit} mediaHoverZoom={section.mediaHoverZoom} contentPlacement={section.contentPlacement} textTone={section.textTone} textAlign={section.textAlign} controls={section.controls} initialItemKey={section.initialItemKey} />

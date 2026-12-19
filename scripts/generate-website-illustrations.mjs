@@ -8,8 +8,10 @@ const rect = (x, y, w, h, fill = '#e4eeea', r = 10) =>
 const line = (x, y, w, c = '#b1c9c0', h = 8) => rect(x, y, w, h, c, 4);
 const lines = (x, y, w, n = 3) =>
   Array.from({ length: n }, (_, i) => line(x, y + i * 22, w - (i === n - 1 ? 55 : 0))).join('');
+const mountains = (back = '#8bb7a4', front = '#347e66') =>
+  `<path d="M0 150 100 40 200 155 260 80 320 140V180H0" fill="${back}"/><path d="M0 170 95 112 180 180 300 95 320 150V180H0" fill="${front}"/>`;
 const landscape = (x, y, w, h) =>
-  `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#bddbd1"/><circle cx="250" cy="40" r="23" fill="#f9d790"/><path d="M0 150 100 40 200 155 260 80 320 140V180H0" fill="#8bb7a4"/><path d="M0 170 95 112 180 180 300 95 320 150V180H0" fill="#347e66"/></svg>`;
+  `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#bddbd1"/><circle cx="250" cy="40" r="23" fill="#f9d790"/>${mountains()}</svg>`;
 const card = (x, y, w = 170, h = 125) =>
   rect(x, y, w, h, '#edf3ef') +
   landscape(x + 8, y + 8, w - 16, h * 0.54) +
@@ -118,6 +120,21 @@ const scenes = {
           )
       ).join('')
   },
+  comparison: {
+    title: 'A slider reveals the same mountain landscape by day and at night',
+    art:
+      '<svg x="100" y="100" width="600" height="300" viewBox="0 10 320 160">' +
+      rect(0, 0, 320, 180, '#bddbd1', 0) +
+      '<circle cx="48" cy="52" r="22" fill="#f9d790"/>' + mountains() +
+      '<clipPath id="night"><rect x="160" width="160" height="180"/></clipPath>' +
+      '<g clip-path="url(#night)">' + rect(160, 0, 160, 180, '#204859', 0) +
+      '<path d="M267 30a22 22 0 1 0 25 30 20 20 0 0 1-25-30Z" fill="#f9d790"/>' +
+      '<g fill="#e4eeea"><circle cx="191" cy="43" r="2"/><circle cx="221" cy="68" r="2.5"/><circle cx="234" cy="27" r="1.5"/></g>' +
+      mountains('#518586', '#173d35') + '</g>' +
+      rect(158.5, 10, 3, 160, '#fff', 0) +
+      '<circle cx="160" cy="90" r="21" fill="#fff"/>' +
+      '<path d="m155 84-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="#007b5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  },
   headings: {
     title: 'Eyebrow, headline and introduction',
     art:
@@ -145,6 +162,18 @@ const scenes = {
       text(446, 167, 'The bigger picture', 20) +
       lines(446, 197, 215, 5) +
       line(446, 335, 145, '#007b5e')
+  },
+  'media-text': {
+    title: 'An editorial heading, text and two actions beside a video',
+    art:
+      text(100, 152, 'FIELD NOTES', 13) +
+      text(100, 196, 'On the trail.', 34) +
+      lines(100, 222, 240, 3) +
+      rect(100, 312, 112, 36, '#007b5e', 18) +
+      text(119, 335, 'Watch →', 16, '#fff') +
+      text(232, 335, 'Read more →', 16, '#007b5e') +
+      landscape(370, 126, 330, 246) +
+      '<circle cx="535" cy="249" r="34" fill="#ffffffed"/><path d="m528 231 25 18-25 18Z" fill="#007b5e"/>'
   },
   panel: {
     title: 'Related information grouped on a tinted panel',
@@ -276,9 +305,11 @@ const artBounds = {
   'card-grid': [110, 112, 580, 290],
   'carousel': [110, 132, 590, 274],
   'code': [104, 108, 592, 292],
+  'comparison': [100, 100, 600, 300],
   'headings': [111, 135, 575, 251],
   'hero': [92, 100, 616, 308],
   'image': [106, 126, 555, 246],
+  'media-text': [100, 126, 600, 246],
   'panel': [114, 116, 572, 278],
   'rich-text': [122, 120, 530, 286],
   'video': [102, 106, 596, 292],

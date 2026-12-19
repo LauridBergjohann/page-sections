@@ -56,6 +56,10 @@ export const illustrationSizes: Record<string, { width: number; height: number }
     width: 592,
     height: 292
   },
+  comparison: {
+    width: 600,
+    height: 300
+  },
   headings: {
     width: 575,
     height: 251
@@ -66,6 +70,10 @@ export const illustrationSizes: Record<string, { width: number; height: number }
   },
   image: {
     width: 555,
+    height: 246
+  },
+  'media-text': {
+    width: 600,
     height: 246
   },
   panel: {

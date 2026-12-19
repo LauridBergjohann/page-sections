@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { PrimaryButton, SecondaryButton, IconButton, Chip } from '@page-sections/svelte/atoms';
-  import { Popup } from '@page-sections/svelte/molecules';
-  import { Header, FeatureSection, TimelineSection } from '@page-sections/svelte/organisms';
+  import { PrimaryButton, SecondaryButton, IconButton, Chip, Video } from '@page-sections/svelte/atoms';
+  import { Popup, Comparison, DocumentPreview } from '@page-sections/svelte/molecules';
+  import { Header, FeatureSection, TimelineSection, MediaTextSection, ComparisonSection } from '@page-sections/svelte/organisms';
   import { PageShell } from '@page-sections/svelte/layouts';
   import { ContentPage, HeadingSection, CardGridSection, CarouselSection, CodeSection, Sections, type InlineText } from '@page-sections/svelte';
   import { resolveCardLayout, type CardItem, type CardMediaAspect, type CardContentPlacement, type CardTextTone, type SurfaceTone } from '@page-sections/core';
@@ -12,12 +12,24 @@
   const textTone: CardTextTone = 'light';
   const cardTone: SurfaceTone = 'muted';
   const layout = resolveCardLayout(320, 'm', { mediaAspect, contentPlacement, reserveEyebrow: true });
+  const comparison = {
+    a: { label: 'A', image: { src: '/a.webp', alt: 'Window' } },
+    b: { label: 'B', image: { src: '/b.webp', alt: 'Reflection' } },
+    description: 'Light on the glass', unavailable: 'Unavailable'
+  };
 </script>
 <ContentPage page={{ title: 'Plain Svelte consumer' }} showContentMenu>
   <HeadingSection section={{ id: 'page-title', title: 'Plain Svelte consumer', headingLevel: 1, headingAlign: 'center' }} />
   <CardGridSection section={{ id: 'collection', title: 'Collection' }} list={cards} {mediaAspect} {cardTone} {contentPlacement} {textTone} mediaFit="contain" />
   <CarouselSection section={{ id: 'browse', title: 'Browse', headline: 'Browse' }} list={cards} mediaAspect="4/3" mediaFit="cover" {contentPlacement} textTone="dark" />
   <FeatureSection section={{ id: 'features', title: 'Features' }} featureSize="l" iconTone="primary" list={[{ id: 'independent-feature', icon: 'layers', title: 'Independent feature', description: 'Centered without browser scripts.', href: '#collection' }]} />
+  <MediaTextSection section={{ id: 'media', title: 'Media', headline: 'Film', media: { kind: 'video', video: { provider: 'html5', src: '/film.webm' } } }} />
+  <DocumentPreview label="Open magazine" href="/issue.pdf" pages={[{src:'/issue.webp',width:720,height:1018}]} />
+  <MediaTextSection section={{ id: 'inline', title: 'Inline' }}>
+    {#snippet media()}<Comparison {comparison} />{/snippet}
+    <Video video={{ provider: 'html5', src: '/movie.webm' }} label="Movie" />
+  </MediaTextSection>
+  <ComparisonSection section={{id: 'pair', title: 'Light', comparison}} />
   <output aria-label="Catalog card height">{layout.height}</output>
   <CodeSection section={{ id: 'source', title: 'Source', code: 'const independent = true;', language: 'typescript', lineNumbers: true }} />
   <TimelineSection section={{ id: 'history', title: 'History', headline: 'History', referenceDate: '2026', categories: [

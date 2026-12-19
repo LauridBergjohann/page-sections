@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { photo } from './photos.js';
   import { onMount } from 'svelte';
   import { base } from '#lib/paths.js';
   import { Sections } from '@page-sections/svelte';
@@ -26,7 +27,7 @@
   let actions = $state(true);
   let aspect = $state<ImageAspect>('16/9');
   let fit = $state<'cover' | 'contain'>('cover');
-  let alt = $state('Layers of green hills beneath a pale sky');
+  let alt = $derived(photo(kind === 'hero' ? 'lake' : 'clay').alt);
   let tone = $state<'standard' | 'muted'>('muted');
   let content = $state<'paragraph' | 'list' | 'address'>('paragraph');
   let format = $state<'markdown' | 'text' | 'blocks'>('markdown');
@@ -75,7 +76,7 @@
       headingLevel: 3 as const,
       background: { color: surface, size: 'standard' as const }
     };
-    const image = { src: base + '/landscape.svg', alt, aspect, objectFit: fit };
+    const image = { ...photo(kind === 'hero' ? 'lake' : 'clay'), alt, aspect, objectFit: fit };
     const links = actions
       ? [{ label: 'Explore sections', href: base + '/sections/', variant: 'primary' as const }]
       : [];
@@ -120,7 +121,7 @@
           video: {
             provider,
             src: provider === 'youtube' ? youtube : base + '/media/sections-demo.webm',
-            poster: media ? base + '/illustrations/video.svg' : undefined,
+            poster: media ? base + '/media/sections-demo.webp' : undefined,
             captions: captions
               ? [
                   {
@@ -158,7 +159,7 @@
     actions = true;
     aspect = '16/9';
     fit = 'cover';
-    alt = 'Layers of green hills beneath a pale sky';
+    alt = photo(kind === 'hero' ? 'lake' : 'clay').alt;
     tone = 'muted';
     content = 'paragraph';
     format = 'markdown';

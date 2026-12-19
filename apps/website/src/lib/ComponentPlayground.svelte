@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { photo } from './photos.js';
   import { onMount } from 'svelte';
   import { base } from '#lib/paths.js';
   import {
@@ -40,7 +41,7 @@
       : undefined,
     href: '#playground',
     actions: [{ label: 'Accessibility notes', href: '#accessibility-and-ssr' }],
-    image: { src: base + '/coast.svg', alt: 'Sandstone cliffs beside the sea' }
+    image: photo('cycle')
   });
   const image = $derived({
     src: base + '/hero-light.webp',

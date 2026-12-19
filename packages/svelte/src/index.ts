@@ -5,6 +5,7 @@ export { default as SecondaryButton } from './SecondaryButton.svelte';
 export { default as IconButton } from './IconButton.svelte';
 export { default as Heading } from './Heading.svelte';
 export { default as Image } from './Image.svelte';
+export { default as Video } from './Video.svelte';
 export { default as InlineTextContent } from './InlineText.svelte';
 
 export { default as Tooltip } from './Tooltip.svelte';
@@ -12,6 +13,8 @@ export { tooltip } from './tooltip.js';
 
 // Molecules
 export { default as ButtonGroup } from './ButtonGroup.svelte';
+export { default as Comparison } from './Comparison.svelte';
+export { default as DocumentPreview } from './DocumentPreview.svelte';
 export { default as Card } from './Card.svelte';
 export { default as Popup } from './Popup.svelte';
 export { default as Actions } from './Actions.svelte';
@@ -35,6 +38,8 @@ export { default as RichTextSection } from './RichTextSection.svelte';
 export { default as PanelSection } from './PanelSection.svelte';
 export { default as ImageSection } from './ImageSection.svelte';
 export { default as VideoSection } from './VideoSection.svelte';
+export { default as MediaTextSection } from './MediaTextSection.svelte';
+export { default as ComparisonSection } from './ComparisonSection.svelte';
 export { default as CardGridSection } from './CardGridSection.svelte';
 export { default as CarouselSection } from './CarouselSection.svelte';
 export { default as CodeSection } from './CodeSection.svelte';

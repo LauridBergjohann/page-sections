@@ -8,4 +8,4 @@ Run npm ci, then npm run dev:website, npm run dev:demo or npm run dev:tests. Eac
 
 npm run build:apps builds all three static applications. Production previews serve their existing build directories. Server-rendered HTML includes content and native links; hydration adds copy buttons, interactive examples and appearance controls.
 
-The two SVG illustrations are local. The video example uses an external MDN-hosted clip; its poster and surrounding content remain available offline. Use a stable local fixture for tests that must validate playback itself.
+See [media examples and measurements](media.md) for the local clips, captions, photography and the ten-loop test route. The website examples work offline except when explicitly switching the video playground to YouTube.

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DocumentPreview · Page Sections</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="preview.js"></script>
+  </head>
+  <body id="oben">
+    <header>
+      <a class="brand" href="#oben"
+        ><svg aria-hidden="true" width="36" height="32" viewBox="0 0 36 32">
+          <g fill="currentColor">
+            <rect
+              x="17"
+              y="6"
+              width="15"
+              height="21"
+              rx="2"
+              transform="rotate(15 25 17)"
+              opacity=".4"
+            />
+            <rect x="10" y="5" width="15" height="22" rx="2" opacity=".7" />
+            <rect x="4" y="5" width="15" height="22" rx="2" transform="rotate(-13 12 16)" />
+          </g></svg
+        >DocumentPreview</a
+      >
+      <nav aria-label="Beispiele">
+        <a href="#publikationen">Veröffentlichungen</a><a href="#montage">Montage</a>
+      </nav>
+      <button id="tune" aria-expanded="false" aria-controls="settings" hidden>
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        >
+          <path d="M2 5h4m4 0h6M2 13h8m4 0h2" />
+          <circle cx="8" cy="5" r="2" />
+          <circle cx="12" cy="13" r="2" /></svg
+        >Abstimmen
+      </button>
+    </header>
+    <div id="workspace">
+      <aside id="settings" aria-label="Einstellungen" hidden>
+        <form autocomplete="off">
+          <label class="sr" for="preset">Beispiel</label>
+          <select id="preset">
+            <option value="magazin">Veröffentlichung</option>
+            <option value="anleitung">Assembly-Panel</option>
+          </select>
+          <div class="status">
+            <strong id="metrics"></strong><small id="path"></small
+            ><progress max="1" value="0" aria-label="Öffnungsfortschritt"></progress>
+          </div>
+          <div id="options"></div>
+          <div class="checks">
+            <label><input id="linked" type="checkbox" /> Vorschau verlinken</label>
+            <label><input id="dark" type="checkbox" /> Dunkler Hintergrund</label>
+            <label><input id="still" type="checkbox" /> Bewegung ausschalten</label>
+          </div>
+          <small id="reduced" hidden
+            >Das System reduziert Bewegung. Die Vorschau bleibt geöffnet.</small
+          >
+          <div id="sliders"></div>
+          <details>
+            <summary>Grundstellungen verfeinern</summary>
+            <div id="fine"></div>
+          </details>
+          <div class="buttons">
+            <button type="button" id="replay">Erneut öffnen</button
+            ><button type="button" id="reset">Zurücksetzen</button>
+          </div>
+          <details>
+            <summary>Werte als JSON</summary>
+            <textarea aria-label="Aktuelle Werte" rows="10" readonly></textarea
+            ><button type="button" id="copy">Werte kopieren</button>
+          </details>
+        </form>
+      </aside>
+      <main>
+        <section id="publikationen">
+          <div class="intro wrap">
+            <div class="eyebrow">01 &nbsp; / &nbsp; MediaTextSection</div>
+            <h1>Veröffentlichungen</h1>
+            <p>
+              Scrolle durch die Beiträge und bewege den Zeiger über das Magazin. Mit Tab erreichst
+              du die verlinkten Vorschauen.
+            </p>
+            <div class="jump">
+              <a href="#magazin">Zum Magazin ↓</a><a href="#montage">Zur Montage ↓</a>
+            </div>
+            <figure>
+              <img
+                src="media/see.webp"
+                width="1536"
+                height="1024"
+                alt="Ein gelbes Kajak vor den bewaldeten Ufern eines Bergsees im Morgenlicht"
+              />
+              <figcaption>
+                Aus dem Magazin &nbsp; / &nbsp; Das Ufer als Bezugspunkt
+                <a href="media/raster.pdf#page=2">Seite 2 ↗</a>
+              </figcaption>
+            </figure>
+          </div>
+          <article class="wrap row" id="magazin">
+            <a
+              class="target"
+              href="media/raster.pdf"
+              aria-label="Raster – Licht im Modell, PDF öffnen"
+            >
+              <span
+                class="fan"
+                role="img"
+                aria-label="Magazintitel mit Pavillon am See und aufgefächerten Artikelseiten"
+              >
+                <noscript
+                  ><img src="media/raster1.webp" width="720" height="1018" alt="" /><img
+                    src="media/raster2.webp"
+                    width="720"
+                    height="1018"
+                    alt="" /><img src="media/raster3.webp" width="720" height="1018" alt=""
+                /></noscript>
+              </span>
+            </a>
+            <div class="text">
+              <div class="eyebrow">Raster &nbsp; / &nbsp; Ausgabe 08</div>
+              <h2>Licht im Modell</h2>
+              <p>
+                Wie verändert sich ein Entwurf, wenn der Tag zu Ende geht? Am Beispiel eines
+                gläsernen Pavillons zeigt der Beitrag, wie Licht, Material und Kameraposition
+                zusammenspielen.
+              </p>
+              <a href="media/raster.pdf">Magazin lesen <span>PDF · 7 Seiten</span> ↗</a>
+            </div>
+          </article>
+          <div class="muted">
+            <article class="wrap row reverse" id="studie">
+              <div class="target">
+                <div
+                  class="fan"
+                  role="img"
+                  aria-label="Vier Seiten der Studie mit Diagrammen und Bildpaaren"
+                >
+                  <noscript
+                    ><img src="media/studie1.webp" width="720" height="1018" alt="" /><img
+                      src="media/studie2.webp"
+                      width="720"
+                      height="1018"
+                      alt="" /><img src="media/studie3.webp" width="720" height="1018" alt=""
+                  /></noscript>
+                </div>
+              </div>
+              <div class="text">
+                <div class="eyebrow">Interface Studies &nbsp; / &nbsp; Arbeitsbericht 04</div>
+                <h2>Räumliche Orientierung beim Wechsel der Perspektive</h2>
+                <p>
+                  Wo befindet sich ein Detail im Gesamtbild? Der Studienentwurf untersucht, wie
+                  feste Bezugspunkte beim Übergang zwischen Übersicht und Ausschnitt helfen.
+                </p>
+              </div>
+            </article>
+          </div>
+          <article class="wrap row" id="projekt">
+            <div class="target">
+              <div
+                class="fan"
+                role="img"
+                aria-label="Quadratische Titelkarte und Querformat des Pavillons am See"
+              >
+                <noscript
+                  ><img src="media/karte1.webp" width="720" height="720" alt="" /><img
+                    src="media/pavillon.webp"
+                    width="960"
+                    height="640"
+                    alt=""
+                /></noscript>
+              </div>
+            </div>
+            <div class="text">
+              <div class="eyebrow">Raumstudie &nbsp; / &nbsp; Projekt 03</div>
+              <h2>Pavillon am See</h2>
+              <p>
+                Holz, Glas und ein schmaler Steg. Die Fotografie zeigt den Raum im Tageslicht, die
+                Bildstrecke im Magazin begleitet ihn bis in die blaue Stunde.
+              </p>
+              <div class="jump">
+                <a href="media/pavillon.webp">Projektfoto öffnen ↗</a
+                ><a href="media/raster.pdf#page=3">Zur Bildstrecke ↗</a>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="muted" id="montage">
+          <div class="wrap">
+            <div class="intro">
+              <div class="eyebrow">02 &nbsp; / &nbsp; Assembly-Panel</div>
+              <h2>Tischleuchte L01</h2>
+              <p>
+                Blende das Panel aus und wieder ein. Im eigenen Scrollbereich erreichst du die
+                Anleitung unterhalb der Teileliste.
+              </p>
+              <div class="buttons" id="panelTools" hidden>
+                <button id="toggle" aria-expanded="true" aria-controls="panel">
+                  Panel ausblenden
+                </button>
+                <label><input type="checkbox" id="inner" /> Eigener Scrollbereich</label>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="drawing">
+                <img
+                  width="520"
+                  height="420"
+                  src="media/lamp.svg"
+                  alt="Explosionszeichnung mit Sockel, Schaft und Leuchtenkopf"
+                />
+              </div>
+              <div id="panel">
+                <div class="panelHead">
+                  <div class="eyebrow">L01 &nbsp; / &nbsp; Montage</div>
+                  <h3>Unterlagen</h3>
+                </div>
+                <div id="scroller" role="region" aria-label="Montageunterlagen">
+                  <div class="parts">
+                    <h4>Teileliste</h4>
+                    <ol>
+                      <li>Sockel mit Filzring</li>
+                      <li>Schaft mit Gewinde</li>
+                      <li>Gelenk mit Schirm</li>
+                    </ol>
+                    <p>Lege die Teile in der Reihenfolge der Zeichnung bereit.</p>
+                    <strong>Anleitung weiter unten ↓</strong>
+                  </div>
+                  <a id="anleitung" class="target" href="media/montage.pdf">
+                    <span class="fan" aria-hidden="true">
+                      <noscript
+                        ><img src="media/l01-1.webp" width="720" height="1018" alt="" /><img
+                          src="media/l01-2.webp"
+                          width="720"
+                          height="1018"
+                          alt="" /><img src="media/l01-3.webp" width="720" height="1018" alt=""
+                      /></noscript>
+                    </span>
+                    <span class="caption"
+                      ><strong>Montageanleitung öffnen ↗</strong><small>PDF · 3 Seiten</small></span
+                    >
+                  </a>
+                  <div class="parts">
+                    <h4>Reihenfolge</h4>
+                    <p>
+                      Richte den Sockel aus. Setze danach den Schaft und zuletzt den Leuchtenkopf
+                      auf.
+                    </p>
+                    <p>Die Explosionszeichnung zeigt die Positionen aller drei Baugruppen.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer class="wrap">
+          <div class="eyebrow">Noch einmal testen</div>
+          <h2>Vom Detail zurück zur Übersicht</h2>
+          <p>
+            Scrolle langsam zurück zum Magazin. Sobald die Vorschau am unteren Rand verschwindet,
+            schließt sich der Fächer wieder.
+          </p>
+          <a href="#oben">Zum Seitenanfang ↑</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

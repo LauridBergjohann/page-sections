@@ -383,9 +383,9 @@ test('desktop page links reveal only the second level and retain native navigati
   const menu = page.locator('.website-header .desktop-menu');
   const docs = menu.getByRole('link', { name: 'Sections', exact: true });
   await docs.hover();
-  await expect(menu.locator('.ps-submenu:visible > ul > li')).toHaveCount(11);
+  await expect(menu.locator('.ps-submenu:visible > ul > li')).toHaveCount(13);
   await expect(menu.locator('.ps-submenu:visible > ul > li > a')).toHaveText(sectionTitles);
-  await expect(menu.locator('.ps-submenu:visible svg')).toHaveCount(11);
+  await expect(menu.locator('.ps-submenu:visible svg')).toHaveCount(13);
   await expect(menu.locator('.ps-submenu .ps-submenu')).toHaveCount(0);
   await expect(page.locator('[data-ps-popup-backdrop]:popover-open')).toBeVisible();
   await expect(page.locator('[data-ps-popup-backdrop]:popover-open')).toHaveCSS('backdrop-filter', 'blur(3px)');
@@ -570,7 +570,7 @@ test('global search supports shortcuts, keyboard navigation and empty results', 
   await page.getByRole('listbox', { name: 'Search results' }).getByRole('option').click();
   await expect(page).toHaveURL(/\/showcase\/portfolio\/$/);
   await page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: 'Sections', exact: true }).click();
-  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(11);
+  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(13);
 });
 
 test('home explains the library and getting started stays focused', async ({ page }) => {
@@ -604,7 +604,7 @@ test('home uses themed hero artwork, illustrated next steps and local technology
   await expect.poll(() => hero.evaluate(img => img.currentSrc)).toContain('/hero-light.webp');
   const story = page.locator('#what-is-page-sections .ps-media-pair');
   await expect(story).toHaveAttribute('data-side', 'right');
-  await expect(story.locator('img')).toHaveAttribute('src', /(?:^|\/)hero\.png$/);
+  await expect(story.locator('img')).toHaveAttribute('src', /(?:^|\/)photos\/diagram-960\.webp$/);
   const imageBox = (await story.locator('img').boundingBox())!;
   const textBox = (await story.locator('.prose').boundingBox())!;
   expect(textBox.x + textBox.width).toBeLessThanOrEqual(imageBox.x);
@@ -746,8 +746,8 @@ test('minimal demo renders a complete page without documentation infrastructure'
   await context.close();
 });
 
-const sectionSlugs = ['card-grid', 'carousel', 'code', 'features', 'headings', 'hero', 'image', 'panel', 'rich-text', 'timeline', 'video'];
-const sectionTitles = ['CardGrid', 'Carousel', 'Code', 'Features', 'Heading', 'Hero', 'Image', 'Panel', 'RichText', 'Timeline', 'Video'];
+const sectionSlugs = ['card-grid', 'carousel', 'code', 'comparison', 'features', 'headings', 'hero', 'image', 'media-text', 'panel', 'rich-text', 'timeline', 'video'];
+const sectionTitles = ['CardGrid', 'Carousel', 'Code', 'Comparison', 'Features', 'Heading', 'Hero', 'Image', 'MediaText', 'Panel', 'RichText', 'Timeline', 'Video'];
 
 test('documentation teaches concepts in order and chapter landing pages explain their scope', async ({ page }) => {
   await page.goto('/docs/');
@@ -840,8 +840,8 @@ test('sections have a complete illustrated catalog, examples and a dedicated sid
   await expect(page.locator('.desktop-menu .ps-main-menu > li > a')).toHaveText(['Getting Started', 'Sections', 'Documentation', 'About']);
   const sidebar = page.getByRole('navigation', { name: 'Sections', exact: true });
   await expect(sidebar.getByRole('link')).toHaveText(sectionTitles);
-  await expect(sidebar.locator('a svg')).toHaveCount(11);
-  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(11);
+  await expect(sidebar.locator('a svg')).toHaveCount(13);
+  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(13);
   for (const [index, slug] of sectionSlugs.entries()) {
     const card = page.locator('#section-catalog .ps-card').nth(index);
     await expect(card.locator('.primary-link')).toHaveAttribute('href', `/sections/${slug}/`);

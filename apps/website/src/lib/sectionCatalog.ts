@@ -2,6 +2,18 @@ import { base } from '#lib/paths.js';
 import { illustrationSizes } from './illustrationSizes.js';
 export const sectionCatalog = [
   {
+    slug: 'comparison',
+    title: 'Comparison',
+    icon: 'image',
+    description: 'Reveal changes between two photographs with a slider or toggle.'
+  },
+  {
+    slug: 'media-text',
+    title: 'MediaText',
+    icon: 'layout-template',
+    description: 'Pair a film, photograph or document with a heading, body copy and links.'
+  },
+  {
     slug: 'features',
     title: 'Features',
     icon: 'layers',
@@ -85,7 +97,7 @@ export const nextStepCards = [
   {
     id: 'add-sections',
     title: 'Add Sections',
-    description: 'Choose from eleven composable section types.',
+    description: 'Choose from thirteen composable section types.',
     href: '/sections/'
   },
   {

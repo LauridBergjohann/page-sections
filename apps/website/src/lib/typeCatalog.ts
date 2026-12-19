@@ -98,6 +98,24 @@ export const typeDocuments = [
       'One syntax token, including optional light and dark text colors and a font-style bit mask.'
   },
   {
+    title: 'ComparisonData',
+    href: '/docs/reference/types/#comparison-data',
+    group: 'Data types',
+    description: 'Fields and declaration of ComparisonData.'
+  },
+  {
+    title: 'ComparisonSectionData',
+    href: '/docs/reference/types/#comparison-section-data',
+    group: 'Data types',
+    description: 'Fields and declaration of ComparisonSectionData.'
+  },
+  {
+    title: 'ComparisonView',
+    href: '/docs/reference/types/#comparison-view',
+    group: 'Data types',
+    description: 'Fields and declaration of ComparisonView.'
+  },
+  {
     title: 'ContentAction',
     href: '/docs/reference/types/#content-action',
     group: 'Data types',
@@ -129,6 +147,18 @@ export const typeDocuments = [
     group: 'Data types',
     description:
       'A column count, or an object assigning counts to container sizes xs, s, m and l. For example, { xs: 4, s: 3 } spans four columns in the smallest grid and three from s onward.'
+  },
+  {
+    title: 'DocumentPreviewData',
+    href: '/docs/reference/types/#document-preview-data',
+    group: 'Data types',
+    description: 'Fields and declaration of DocumentPreviewData.'
+  },
+  {
+    title: 'DocumentPreviewPage',
+    href: '/docs/reference/types/#document-preview-page',
+    group: 'Data types',
+    description: 'Fields and declaration of DocumentPreviewPage.'
   },
   {
     title: 'FeatureIconTone',
@@ -267,6 +297,18 @@ export const typeDocuments = [
     description: 'A rectangle expressed as position and dimensions in CSS pixels.'
   },
   {
+    title: 'LoopVideoData',
+    href: '/docs/reference/types/#loop-video-data',
+    group: 'Data types',
+    description: 'Fields and declaration of LoopVideoData.'
+  },
+  {
+    title: 'MediaTextSectionData',
+    href: '/docs/reference/types/#media-text-section-data',
+    group: 'Data types',
+    description: 'Fields and declaration of MediaTextSectionData.'
+  },
+  {
     title: 'MenuItem',
     href: '/docs/reference/types/#menu-item',
     group: 'Data types',
@@ -382,6 +424,12 @@ export const typeDocuments = [
       'Shared metadata for the base Section and every ready-made section. The ID is its anchor; title labels the region and navigation; headline controls its visible heading.'
   },
   {
+    title: 'SectionMedia',
+    href: '/docs/reference/types/#section-media',
+    group: 'Data types',
+    description: 'Fields and declaration of SectionMedia.'
+  },
+  {
     title: 'SectionNavigationItem',
     href: '/docs/reference/types/#section-navigation-item',
     group: 'Data types',
@@ -461,6 +509,12 @@ export const typeDocuments = [
     href: '/docs/reference/types/#video-section-data',
     group: 'Data types',
     description: 'Fields and declaration of VideoSectionData.'
+  },
+  {
+    title: 'VideoSource',
+    href: '/docs/reference/types/#video-source',
+    group: 'Data types',
+    description: 'Fields and declaration of VideoSource.'
   },
   {
     title: 'ViewportLayoutSize',

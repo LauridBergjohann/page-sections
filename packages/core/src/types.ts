@@ -49,10 +49,79 @@ export type SectionNavigationItem = Pick<SectionDefinition, 'id' | 'title' | 'he
 export interface Breadcrumb { label: string; href?: string }
 export interface ContentPageData { title: string; pageTitle?: string; breadcrumbs?: Breadcrumb[]; bodyLayout?: 'wide' | 'narrow'; bodySpacing?: SectionDefinition['spacing'] }
 export type ImageAspect = 'none' | '4/3' | '16/9' | '2/1' | 'square';
-export interface ImageData { src: string; srcDark?: string; alt: string; width?: number; height?: number; aspect?: ImageAspect; objectFit?: 'cover' | 'contain'; srcset?: string; sizes?: string }
+export interface ImageData { src: string; srcDark?: string; alt: string; width?: number; height?: number; aspect?: ImageAspect; objectPosition?: string; objectFit?: 'cover' | 'contain'; srcset?: string; sizes?: string }
 export interface CardItem { id: string; itemKey?: string; title: string; href?: string; eyebrow?: string; description?: string; subtitle?: string; image?: ImageData; footer?: InlineText; actions?: ContentAction[] }
 export type CardSize = 's' | 'm' | 'l';
-export interface VideoData { src: string; provider: 'html5' | 'youtube'; poster?: string; captions?: { src: string; language: string; label: string }[] }
+export interface VideoSource {
+  src: string;
+  poster?: string;
+  captions?: { src: string; language: string; label: string }[];
+  label?: string;
+  width?: number;
+  height?: number;
+  objectFit?: CardMediaFit;
+  objectPosition?: string;
+}
+export interface LoopVideoData extends VideoSource {
+  mode: 'loop';
+  provider: 'html5';
+  poster: string;
+  label: string;
+  controls: { play: string; pause: string; open: string; error: string };
+  corner?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+}
+export type VideoData = (VideoSource & { provider: 'html5' | 'youtube'; mode?: 'player' }) | LoopVideoData;
+/** One complete page image. Both intrinsic dimensions are required for an uncropped preview. */
+export interface DocumentPreviewPage {
+  src: string;
+  width: number;
+  height: number;
+  srcset?: string;
+  sizes?: string;
+}
+/** A fan of page images with a single accessible name and optional destination. */
+export interface DocumentPreviewData {
+  /** Cover first, followed by pages in reading order. An empty list omits the preview. */
+  pages: readonly DocumentPreviewPage[];
+  /** Describe the document or name the link, including the file format where useful. */
+  label: string;
+  href?: string;
+  /** Follow scroll entry by default, open once on entry or remain open. */
+  mode?: 'scroll' | 'enter' | 'none';
+  /** Auto selects up to three, five or seven sheets from the available width. */
+  variant?: 'auto' | 'compact' | 'standard' | 'wide';
+}
+export type SectionMedia =
+  | { kind: 'image'; image: ImageData }
+  | { kind: 'video'; video: VideoData }
+  | { kind: 'document'; document: DocumentPreviewData };
+export interface MediaTextSectionData extends SectionDefinition {
+  type: 'mediaText';
+  media: SectionMedia;
+  mediaSide?: 'left' | 'right';
+  mediaWidth?: 40 | 50 | 60;
+  align?: 'top' | 'center' | 'bottom';
+  bleed?: boolean;
+  content?: RichTextContentData;
+  actions?: ContentAction[];
+}
+export interface ComparisonView { label: string; image: ImageData }
+export interface ComparisonData {
+  a: ComparisonView;
+  b: ComparisonView;
+  description: string;
+  unavailable: string;
+  mode?: 'slider' | 'toggle';
+  position?: number;
+  objectFit?: CardMediaFit;
+  objectPosition?: string;
+  caption?: string;
+}
+export interface ComparisonSectionData extends SectionDefinition {
+  type: 'comparison';
+  comparison: ComparisonData;
+  actions?: ContentAction[];
+}
 /** Source remains plain text; syntax tokens are an optional, derived presentation. */
 export interface CodeData {
   code: string;
@@ -119,7 +188,7 @@ export interface TimelineSectionData extends SectionDefinition {
   emptyLabel?: string;
 }
 export interface HeadingSectionData extends SectionDefinition { type: 'heading' }
-export interface HeroSectionData extends SectionDefinition { type: 'hero'; image?: ImageData; size?: CardSize; textBackground?: boolean; actions?: ContentAction[]; composition?: 'overlay' | 'artwork'; imageSide?: 'left' | 'right' }
+export type HeroSectionData = SectionDefinition & { type: 'hero'; size?: CardSize; textBackground?: boolean; actions?: ContentAction[]; composition?: 'overlay' | 'artwork'; imageSide?: 'left' | 'right' } & ({ image?: ImageData; video?: never } | { image?: never; video: LoopVideoData });
 export type RichTextSectionData = SectionDefinition & RichTextContentData & { type: 'richText' };
 export interface PanelSectionData extends SectionDefinition { type: 'panel'; blocks: RichTextBlock[]; tone?: SurfaceTone; actions?: ContentAction[] }
 export interface ImageSectionData extends SectionDefinition { type: 'image'; image: ImageData; description?: string; imageSide?: 'left' | 'right' }
@@ -132,7 +201,7 @@ export interface CardGridSectionData extends SectionDefinition { type: 'cardGrid
 export interface CarouselSectionData extends SectionDefinition { type: 'carousel'; list: CardItem[]; cardSize?: CardSize; cardShadow?: boolean; cardTone?: SurfaceTone; mediaAspect?: CardMediaAspect; mediaFit?: CardMediaFit; mediaHoverZoom?: boolean; contentPlacement?: CardContentPlacement; textTone?: CardTextTone; textAlign?: 'start' | 'center'; controls?: boolean; initialItemKey?: string }
 export interface GridSectionData extends SectionDefinition { type: 'grid'; blocks: { id: string; span?: ContentSpan; sections: SectionData[] }[] }
 /** Extend this map by module augmentation. Models remain JSON data; renderers are separate. */
-export interface SectionTypeMap { heading: HeadingSectionData; hero: HeroSectionData; richText: RichTextSectionData; panel: PanelSectionData; image: ImageSectionData; video: VideoSectionData; features: FeatureSectionData; cardGrid: CardGridSectionData; carousel: CarouselSectionData; grid: GridSectionData; code: CodeSectionData; timeline: TimelineSectionData }
+export interface SectionTypeMap { heading: HeadingSectionData; hero: HeroSectionData; richText: RichTextSectionData; panel: PanelSectionData; image: ImageSectionData; video: VideoSectionData; mediaText: MediaTextSectionData; comparison: ComparisonSectionData; features: FeatureSectionData; cardGrid: CardGridSectionData; carousel: CarouselSectionData; grid: GridSectionData; code: CodeSectionData; timeline: TimelineSectionData }
 export type SectionData = SectionTypeMap[keyof SectionTypeMap];
 export interface PageData extends ContentPageData { sections: SectionData[] }
 export interface MenuItem { id: string; label: string; href: string; current?: boolean; active?: boolean; icon?: string; children?: MenuItem[] }

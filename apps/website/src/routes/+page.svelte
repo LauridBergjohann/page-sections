@@ -7,6 +7,7 @@
     Image
   } from '@page-sections/svelte';
 
+  import { photo } from '#lib/photos.js';
   import { base } from '#lib/paths.js';
   import ContentPage from '#lib/WebsitePage.svelte';
   import { technologies } from '#lib/technologies.js';
@@ -62,10 +63,7 @@
       title: 'What is Page Sections?',
       headline: 'From content to a complete page.',
       image: {
-        src: base + '/hero.png',
-        alt: 'Content sources, page sections and theme settings connected in one website',
-        width: 1536,
-        height: 1024,
+        ...photo('diagram'),
         aspect: '16/9',
         objectFit: 'contain'
       },

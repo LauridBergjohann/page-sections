@@ -1,5 +1,6 @@
 import { base } from '#lib/paths.js';
 import type { PageData, CardItem } from '@page-sections/core';
+import { stories, photo } from './photos.js';
 import { coast, landscape } from './content';
 
 export const portfolio: PageData = {
@@ -37,7 +38,7 @@ export const portfolio: PageData = {
           id: 'spatial',
           title: 'Spatial experiences',
           eyebrow: 'Design & technology',
-          image: landscape,
+          image: photo('stairs'),
           description:
             'An exploration of digital objects, collections and interfaces that respond to the space available. Longer descriptions remain readable at every screen size.',
           footer: [
@@ -160,7 +161,7 @@ export const catalogItems: CardItem[] = Array.from({ length: 12 }, (_, index) =>
     index % 3 ? `Object ${index + 1}: a deliberately long collection title` : `Object ${index + 1}`,
   eyebrow: index % 2 ? undefined : 'Collection',
   href: '#catalog-m',
-  image: index % 2 ? coast : landscape
+  image: stories[index % stories.length].image
 }));
 
 export const catalog: PageData = {
