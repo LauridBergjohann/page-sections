@@ -1,4 +1,3 @@
-import { photo } from './photos.js';
 import { base } from '#lib/paths.js';
 import { illustrationSizes } from './illustrationSizes.js';
 export const sectionCatalog = [
@@ -87,16 +86,11 @@ export const sectionCatalog = [
     ...item,
     id: item.slug,
     href: `/sections/${item.slug}/`,
-    image:
-      item.slug === 'comparison'
-        ? photo('pavilion', '420px')
-        : item.slug === 'media-text'
-          ? photo('plane', '420px')
-          : {
-              src: base + `/illustrations/${item.slug}.svg`,
-              alt: `${item.title} section layout`,
-              ...illustrationSizes[item.slug]
-            }
+    image: {
+      src: base + `/illustrations/${item.slug}.svg`,
+      alt: `${item.title} section layout`,
+      ...illustrationSizes[item.slug]
+    }
   }));
 export const sectionCards = sectionCatalog.map((item) => ({ ...item, href: base + item.href }));
 export const nextStepCards = [

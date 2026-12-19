@@ -184,11 +184,12 @@ test('all card sizes keep descriptions close, scale their text and fill each gri
 
 test('section and homepage illustrations use tightly cropped art without application windows', async ({page,request}) => {
   await page.goto('/sections/');
-  await expect(page.locator('#section-catalog img[src$=".webp"]')).toHaveCount(2);
-  const sources = await page.locator('#section-catalog img[src$=".svg"]').evaluateAll(images => images.map(image => image.getAttribute('src')!));
+  const sources = await page.locator('#section-catalog img').evaluateAll(images => images.map(image => image.getAttribute('src')!));
+  expect(sources).toContain('/illustrations/comparison.svg');
+  expect(sources).toContain('/illustrations/media-text.svg');
   await page.goto('/');
   sources.push(...await page.locator('#features img, #explore img').evaluateAll(images => images.map(image => image.getAttribute('src')!)));
-  expect(sources.length).toBe(14);
+  expect(sources.length).toBe(16);
   for (const src of sources) {
     const response=await request.get(src);
     const svg=await response.text();
