@@ -1,6 +1,84 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const route = '/examples/media/';
+const previewGuide = '/docs/components/document-preview/';
+
+test('document previews follow their own width and link state', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 940 });
+  await page.goto(previewGuide);
+  const issue = page.locator('#publication .ps-document-preview');
+  const sheets = issue.locator('img');
+  await expect(sheets).toHaveCount(7);
+  await expect(issue).toHaveAccessibleName('Open Raster magazine, issue 08 (PDF)');
+  await issue.hover();
+  await expect(issue.locator('.sheets')).toHaveCSS('--doc-lift', '1');
+  await page.mouse.move(0, 0);
+  await expect(issue.locator('.sheets')).toHaveCSS('--doc-lift', '0');
+  await page.getByRole('slider', { name: /Width/ }).press('Home');
+  await expect(sheets).toHaveCount(3);
+  await expect(sheets.nth(1)).toHaveAttribute('src', /raster4.webp/);
+  await expect(sheets.last()).toHaveAttribute('src', /raster7.webp/);
+  await page.locator('#publication select').selectOption('standard');
+  await expect(sheets).toHaveCount(5);
+  const linked = page.getByRole('checkbox', { name: 'Link to PDF' });
+  await linked.uncheck();
+  await expect(issue.getByRole('img')).toHaveAccessibleName(/Raster cover/);
+  await expect(issue).not.toHaveAttribute('href');
+  await issue.hover();
+  await expect(issue.locator('.sheets')).toHaveCSS('--doc-lift', '0');
+  await linked.check();
+  await linked.focus();
+  await page.keyboard.press('Tab');
+  await expect(issue).toBeFocused();
+  await expect(issue.locator('.sheets')).toHaveCSS('--doc-lift', '1');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(issue.locator('.sheets')).toHaveCSS('--doc-lift', '0');
+  await expect(issue.locator('.sheets')).toHaveCSS('animation-name', 'none');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('document rows reveal continuously and retain their frame on hover', async ({ page }) => {
+  await page.goto('/sections/media-text/');
+  const stage = page.locator('#document .sheets');
+  await expect(stage.locator('img')).toHaveCount(5);
+  const scroll = (fraction: number) =>
+    stage.evaluate((el, f) => {
+      const box = el.getBoundingClientRect();
+      window.scrollBy(0, box.top - innerHeight + box.height * f);
+    }, fraction);
+  const progress = () =>
+    stage.evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--doc-entry')));
+  await scroll(0.375);
+  await expect.poll(async () => Math.abs((await progress()) - 0.5)).toBeLessThan(0.04);
+  const box = (await stage.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + 10);
+  await expect(stage).toHaveCSS('--doc-lift', '1');
+  expect(await stage.boundingBox()).toEqual(box);
+  await page.mouse.move(0, 0);
+  await expect(stage).toHaveCSS('--doc-lift', '0');
+  await scroll(1);
+  await expect.poll(progress).toBe(1);
+  await scroll(-0.1);
+  await expect.poll(progress).toBe(0);
+});
+
+test('assembly manual opens once in view and remounts on demand', async ({ page, request }) => {
+  await page.goto(previewGuide);
+  const link = page.getByRole('link', { name: /Open assembly instructions/ });
+  const stage = link.locator('.sheets');
+  await expect(stage).toHaveAttribute('data-enter', 'waiting');
+  await link.scrollIntoViewIfNeeded();
+  await expect(stage).toHaveAttribute('data-enter', 'playing');
+  await expect(stage).toHaveCSS('animation-duration', '0.5s');
+  const first = await stage.elementHandle();
+  await page.getByRole('button', { name: 'Replay entrance' }).click();
+  expect(await first!.evaluate((node) => node.isConnected)).toBe(false);
+  await expect(stage).toHaveAttribute('data-enter', 'playing');
+  await expect(link).toHaveAttribute('href', '/documents/montage.pdf');
+  const pdf = await request.get('/documents/montage.pdf');
+  expect(pdf.headers()['content-type']).toContain('application/pdf');
+});
 const paused = (page: Page, id = 'desk') =>
   page.locator('#' + id + ' video').evaluate((e) => (e as HTMLVideoElement).paused);
 
@@ -159,6 +237,16 @@ test.describe('mobile', () => {
 });
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  test('the magazine and manual retain their pages and native links', async ({ page }) => {
+    await page.goto(previewGuide);
+    for (const id of ['publication', 'manual']) {
+      const link = page.locator('#' + id + ' a.ps-document-preview');
+      await expect(link).toHaveAttribute('href', /\.pdf$/);
+      await expect(link.locator('img')).toHaveCount(3);
+      await expect(link.locator('.sheets')).toHaveCSS('animation-name', 'none');
+    }
+    await expect(page.getByRole('button', { name: 'Replay entrance' })).toHaveCount(0);
+  });
   test('direct video links and labeled images survive SSR', async ({ page }) => {
     await page.goto(route);
     await expect(page.locator('#desk img')).toHaveAttribute('src', /desk.webp/);

@@ -58,6 +58,7 @@
         { label: 'Player with captions', href: base + '/sections/video/#playground' },
         { label: 'Image hero', href: base + '/sections/hero/#playground' },
         { label: 'Artwork video', href: base + '/sections/media-text/#artwork' },
+        { label: 'Document preview', href: base + '/docs/components/document-preview/' },
         { label: 'Page from data', href: base + '/showcase/portfolio/' },
         { label: 'Ten loops', href: base + '/examples/media/loops/' }
       ]}

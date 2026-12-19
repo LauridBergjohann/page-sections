@@ -65,6 +65,25 @@
 <\/script>
 
 <Sections {sections}/>`
+    },
+    {
+      language: 'svelte',
+      code: `<script>
+  import { Sections } from '@page-sections/svelte';
+  const issue = {
+    label: 'Open Raster magazine (PDF)',
+    href: '/documents/raster.pdf',
+    pages: [1, 2, 3, 4, 5].map(n => ({
+      src: '/documents/raster' + n + '.webp', width: 720, height: 1018
+    }))
+  };
+<\/script>
+
+<Sections sections={[{
+  type: 'mediaText', id: 'issue', title: 'Magazine', headline: 'Light in the model',
+  mediaSide: 'right', media: { kind: 'document', document: issue },
+  actions: [{label: 'Read the magazine', href: issue.href}]
+}]}/>`
     }
   ];
 </script>
@@ -77,7 +96,7 @@
     HeroSection,
     MediaTextSection
   } from '@page-sections/svelte';
-  import { clip } from '#lib/mediaExamples.js';
+  import { clip, magazine } from '#lib/mediaExamples.js';
   import { photo } from '#lib/photos.js';
   import { base } from '#lib/paths.js';
   import ContentPage from '#lib/WebsitePage.svelte';
@@ -92,7 +111,7 @@
       title: 'MediaText',
       headingLevel: 1,
       introduction:
-        'Give a photograph or film its own column alongside a heading, rich text and a set of links.'
+        'Give a photograph, film or document its own column alongside a heading, rich text and a set of links.'
     }}
   />
   <MediaTextSection
@@ -128,10 +147,41 @@
         to the outer edge. The text stays on the grid.
       </p>
       <p>
-        Choose an image or video with its kind. A media snippet can replace the data field for
-        custom compositions. Children follow the introduction and rich content, before actions. The
-        heading uses the usual section level and anchor.
+        Choose image, video or document with the kind field. A media snippet can replace the data
+        field for custom compositions. Children follow the introduction and rich content, before
+        actions. The heading uses the usual section level and anchor.
       </p>
+    </div>
+  </Section>
+  <MediaTextSection
+    section={{
+      id: 'document',
+      title: 'Document preview',
+      eyebrow: 'Raster · Issue 08',
+      headline: 'Light in the model',
+      introduction:
+        'Follow the changing reflections on a lakeside pavilion from daylight to blue hour. This sample magazine is in German.',
+      mediaSide: 'right',
+      media: { kind: 'document', document: { ...magazine, pages: magazine.pages.slice(0, 5) } },
+      spacing: 'loose',
+      background: { color: 'muted', size: 'standard' },
+      actions: [{ label: 'Read the magazine (PDF)', href: magazine.href! }]
+    }}
+  />
+  <Section
+    section={{
+      id: 'document-data',
+      title: 'Document data',
+      headline: 'Add a publication from data'
+    }}
+  >
+    <div class="prose">
+      <p>
+        Use <code>kind: 'document'</code> to render a
+        <a href={base + '/docs/components/document-preview/'}>DocumentPreview</a>. Keep the text
+        link and preview destination in sync. For two independent actions, omit the preview href.
+      </p>
+      <CodeBlock {...examples[4]} highlighted={data.highlights[4]} />
     </div>
   </Section>
   <Section section={{ id: 'playback', title: 'Video', headline: 'Short silent loops' }}>

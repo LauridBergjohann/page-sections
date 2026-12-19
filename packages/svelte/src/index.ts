@@ -14,6 +14,7 @@ export { tooltip } from './tooltip.js';
 // Molecules
 export { default as ButtonGroup } from './ButtonGroup.svelte';
 export { default as Comparison } from './Comparison.svelte';
+export { default as DocumentPreview } from './DocumentPreview.svelte';
 export { default as Card } from './Card.svelte';
 export { default as Popup } from './Popup.svelte';
 export { default as Actions } from './Actions.svelte';

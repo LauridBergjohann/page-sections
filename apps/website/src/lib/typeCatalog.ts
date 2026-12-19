@@ -149,6 +149,18 @@ export const typeDocuments = [
       'A column count, or an object assigning counts to container sizes xs, s, m and l. For example, { xs: 4, s: 3 } spans four columns in the smallest grid and three from s onward.'
   },
   {
+    title: 'DocumentPreviewData',
+    href: '/docs/reference/types/#document-preview-data',
+    group: 'Data types',
+    description: 'Fields and declaration of DocumentPreviewData.'
+  },
+  {
+    title: 'DocumentPreviewPage',
+    href: '/docs/reference/types/#document-preview-page',
+    group: 'Data types',
+    description: 'Fields and declaration of DocumentPreviewPage.'
+  },
+  {
     title: 'FeatureIconTone',
     href: '/docs/reference/types/#feature-icon-tone',
     group: 'Data types',

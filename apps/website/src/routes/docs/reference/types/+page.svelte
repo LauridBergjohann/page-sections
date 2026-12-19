@@ -109,6 +109,12 @@
             </a>
           </li>
           <li><a href={base + '/docs/reference/types/#content-span'}>ContentSpan</a></li>
+          <li>
+            <a href={base + '/docs/reference/types/#document-preview-data'}>DocumentPreviewData</a>
+          </li>
+          <li>
+            <a href={base + '/docs/reference/types/#document-preview-page'}>DocumentPreviewPage</a>
+          </li>
           <li><a href={base + '/docs/reference/types/#feature-icon-tone'}>FeatureIconTone</a></li>
           <li><a href={base + '/docs/reference/types/#feature-item'}>FeatureItem</a></li>
           <li>
@@ -1545,6 +1551,144 @@
           <thead>
             <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
           </thead><tbody> </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'document-preview-data',
+      title: 'DocumentPreviewData',
+      headline: 'DocumentPreviewData',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>A fan of page images with a single accessible name and optional destination.</p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#document-preview-data'}
+              >DocumentPreviewData</a
+            > &#123;
+  /** Cover first, followed by pages in reading order. An empty list omits the preview. */
+  pages: readonly <a href={base + '/docs/reference/types/#document-preview-page'}
+              >DocumentPreviewPage</a
+            >[];
+  /** Describe the document or name the link, including the file format where useful. */
+  label: string;
+  href?: string;
+  /** Follow scroll entry by default, open once on entry or remain open. */
+  mode?: 'scroll' | 'enter' | 'none';
+  /** Auto selects up to three, five or seven sheets from the available width. */
+  variant?: 'auto' | 'compact' | 'standard' | 'wide';
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>pages</code></td><td>
+                <code>
+                  readonly <a href={base + '/docs/reference/types/#document-preview-page'}>
+                    DocumentPreviewPage
+                  </a>[]
+                </code>
+              </td><td>Required</td><td>
+                Cover first, followed by pages in reading order. An empty list omits the preview.
+              </td>
+            </tr>
+            <tr>
+              <td><code>label</code></td><td><code>string</code></td><td>Required</td><td>
+                Describe the document or name the link, including the file format where useful.
+              </td>
+            </tr>
+            <tr>
+              <td><code>href</code></td><td><code>string</code></td><td>Optional</td><td>
+                Link destination.
+              </td>
+            </tr>
+            <tr>
+              <td><code>mode</code></td><td><code>'scroll' | 'enter' | 'none'</code></td><td>
+                Optional
+              </td><td>Follow scroll entry by default, open once on entry or remain open.</td>
+            </tr>
+            <tr>
+              <td><code>variant</code></td><td>
+                <code>'auto' | 'compact' | 'standard' | 'wide'</code>
+              </td><td>Optional</td><td>
+                Auto selects up to three, five or seven sheets from the available width.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'document-preview-page',
+      title: 'DocumentPreviewPage',
+      headline: 'DocumentPreviewPage',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        One complete page image. Both intrinsic dimensions are required for an uncropped preview.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#document-preview-page'}
+              >DocumentPreviewPage</a
+            > &#123;
+  src: string;
+  width: number;
+  height: number;
+  srcset?: string;
+  sizes?: string;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>src</code></td><td><code>string</code></td><td>Required</td><td>
+                Media source URL.
+              </td>
+            </tr>
+            <tr>
+              <td><code>width</code></td><td><code>number</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>height</code></td><td><code>number</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>srcset</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>sizes</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </div>
@@ -4140,10 +4284,13 @@
       <details>
         <summary>Type declaration</summary>
         <pre><code
-            >&#123; kind: 'image'; image: <a href={base + '/docs/reference/types/#image-data'}
+            >| &#123; kind: 'image'; image: <a href={base + '/docs/reference/types/#image-data'}
               >ImageData</a
-            > &#125; | &#123; kind: 'video'; video: <a
-              href={base + '/docs/reference/types/#video-data'}>VideoData</a
+            > &#125;
+  | &#123; kind: 'video'; video: <a href={base + '/docs/reference/types/#video-data'}>VideoData</a
+            > &#125;
+  | &#123; kind: 'document'; document: <a
+              href={base + '/docs/reference/types/#document-preview-data'}>DocumentPreviewData</a
             > &#125;</code
           ></pre>
       </details>
@@ -4182,6 +4329,30 @@
             <tr>
               <td><code>video</code></td><td>
                 <code><a href={base + '/docs/reference/types/#video-data'}>VideoData</a></code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Alternative 3</h3>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>kind</code></td><td><code>'document'</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>document</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#document-preview-data'}>
+                    DocumentPreviewData
+                  </a>
+                </code>
               </td><td>Required</td><td>See the declared value shape and the linked types.</td>
             </tr>
           </tbody>

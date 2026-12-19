@@ -64,6 +64,7 @@
         <li><a href={base + '/docs/components/button-group/'}>ButtonGroup</a></li>
         <li><a href={base + '/docs/components/card/'}>Card</a></li>
         <li><a href={base + '/sections/comparison/'}>Comparison</a></li>
+        <li><a href={base + '/docs/components/document-preview/'}>DocumentPreview</a></li>
         <li><a href={base + '/docs/components/popup/'}>Popup</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>Actions</a></li>
         <li><a href={base + '/docs/page-layout/breadcrumbs/'}>Breadcrumbs</a></li>

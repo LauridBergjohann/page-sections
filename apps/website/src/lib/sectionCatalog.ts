@@ -11,7 +11,7 @@ export const sectionCatalog = [
     slug: 'media-text',
     title: 'MediaText',
     icon: 'layout-template',
-    description: 'Pair a film or photograph with a heading, body copy and links.'
+    description: 'Pair a film, photograph or document with a heading, body copy and links.'
   },
   {
     slug: 'features',

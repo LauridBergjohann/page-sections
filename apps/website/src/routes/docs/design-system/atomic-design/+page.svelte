@@ -50,7 +50,8 @@
           InlineTextContent.
         </li>
         <li>
-          <strong>Molecules:</strong> ButtonGroup, Card, Popup, actions, text blocks and navigation lists.
+          <strong>Molecules:</strong> ButtonGroup, Card, DocumentPreview, Popup, actions, text blocks
+          and navigation lists.
         </li>
         <li>
           <strong>Organisms:</strong> Header, Footer and Sections, including ready-made hero, text, media

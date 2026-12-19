@@ -1,6 +1,6 @@
 <script lang="ts">
   import { PrimaryButton, SecondaryButton, IconButton, Chip, Video } from '@page-sections/svelte/atoms';
-  import { Popup, Comparison } from '@page-sections/svelte/molecules';
+  import { Popup, Comparison, DocumentPreview } from '@page-sections/svelte/molecules';
   import { Header, FeatureSection, TimelineSection, MediaTextSection, ComparisonSection } from '@page-sections/svelte/organisms';
   import { PageShell } from '@page-sections/svelte/layouts';
   import { ContentPage, HeadingSection, CardGridSection, CarouselSection, CodeSection, Sections, type InlineText } from '@page-sections/svelte';
@@ -24,6 +24,7 @@
   <CarouselSection section={{ id: 'browse', title: 'Browse', headline: 'Browse' }} list={cards} mediaAspect="4/3" mediaFit="cover" {contentPlacement} textTone="dark" />
   <FeatureSection section={{ id: 'features', title: 'Features' }} featureSize="l" iconTone="primary" list={[{ id: 'independent-feature', icon: 'layers', title: 'Independent feature', description: 'Centered without browser scripts.', href: '#collection' }]} />
   <MediaTextSection section={{ id: 'media', title: 'Media', headline: 'Film', media: { kind: 'video', video: { provider: 'html5', src: '/film.webm' } } }} />
+  <DocumentPreview label="Open magazine" href="/issue.pdf" pages={[{src:'/issue.webp',width:720,height:1018}]} />
   <MediaTextSection section={{ id: 'inline', title: 'Inline' }}>
     {#snippet media()}<Comparison {comparison} />{/snippet}
     <Video video={{ provider: 'html5', src: '/movie.webm' }} label="Movie" />

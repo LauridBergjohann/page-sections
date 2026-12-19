@@ -700,6 +700,16 @@ console.log(background.cssBackground);`
                   <a href={base + '/docs/reference/types/#comparison-view'}>ComparisonView</a>
                 </code>,
                 <code>
+                  <a href={base + '/docs/reference/types/#document-preview-data'}>
+                    DocumentPreviewData
+                  </a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#document-preview-page'}>
+                    DocumentPreviewPage
+                  </a>
+                </code>,
+                <code>
                   <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
                 </code>,
                 <code>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420">
+<title>Explosionszeichnung der Tischleuchte L01</title>
+<defs>
+ <linearGradient id="edge"><stop stop-color="#88a8a2"/><stop offset=".55" stop-color="#cededa"/><stop offset="1" stop-color="#7e9f9b"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#78bca9"/><stop offset=".5" stop-color="#259578"/><stop offset="1" stop-color="#00604d"/></linearGradient>
+</defs>
+<g fill="none" stroke="#719893" stroke-width="1.5" stroke-dasharray="5 6"><path d="M206 365V28M206 121l113-38"/></g>
+<g stroke="#203f41" stroke-width="2.2" stroke-linejoin="round">
+ <path d="M103 340v15a103 31 0 0 0 206 0v-15" fill="url(#edge)"/>
+ <ellipse cx="206" cy="340" rx="103" ry="31" fill="#ecf4f1"/>
+ <path d="M191 337v-11h30v11c0 6-30 6-30 0" fill="#63978e"/>
+ <ellipse cx="206" cy="326" rx="15" ry="5" fill="#173f3d"/>
+ <path d="M197 287V148h18v139c0 5-18 5-18 0" fill="url(#edge)"/>
+ <ellipse cx="206" cy="148" rx="9" ry="3" fill="#f3f8f6"/>
+ <path d="M201 290v10q5 3 10 0v-10M201 146v-10q5-3 10 0v10" fill="#f6b051"/>
+ <g transform="rotate(-18 206 102)">
+  <rect x="198" y="95" width="102" height="14" rx="6" fill="url(#edge)"/>
+  <circle cx="206" cy="102" r="16" fill="url(#shade)"/>
+  <circle cx="206" cy="102" r="6" fill="#f8cb85"/>
+  <path d="M284 97V80q16-10 33 0v17" fill="#244c48"/>
+  <path d="M270 114q0-24 30-24t30 24l42 54H228Z" fill="url(#shade)"/>
+  <ellipse cx="300" cy="168" rx="72" ry="19" fill="#fff1cd"/>
+  <ellipse cx="300" cy="168" rx="34" ry="11" fill="#f9cc78"/>
+ </g>
+</g>
+<g fill="none" stroke="#55877c" stroke-width="1.6"><path d="M116 343H67M193 219H95M342 77l39-33h47"/></g>
+<g fill="#e69745"><circle cx="116" cy="343" r="4"/><circle cx="193" cy="219" r="4"/><circle cx="342" cy="77" r="4"/></g>
+<g font-family="Arial, sans-serif" font-weight="bold" font-size="17" fill="#286054"><text x="39" y="349">01</text><text x="67" y="225">02</text><text x="437" y="50">03</text></g>
+</svg>

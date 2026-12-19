@@ -71,7 +71,30 @@ export interface LoopVideoData extends VideoSource {
   corner?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 }
 export type VideoData = (VideoSource & { provider: 'html5' | 'youtube'; mode?: 'player' }) | LoopVideoData;
-export type SectionMedia = { kind: 'image'; image: ImageData } | { kind: 'video'; video: VideoData };
+/** One complete page image. Both intrinsic dimensions are required for an uncropped preview. */
+export interface DocumentPreviewPage {
+  src: string;
+  width: number;
+  height: number;
+  srcset?: string;
+  sizes?: string;
+}
+/** A fan of page images with a single accessible name and optional destination. */
+export interface DocumentPreviewData {
+  /** Cover first, followed by pages in reading order. An empty list omits the preview. */
+  pages: readonly DocumentPreviewPage[];
+  /** Describe the document or name the link, including the file format where useful. */
+  label: string;
+  href?: string;
+  /** Follow scroll entry by default, open once on entry or remain open. */
+  mode?: 'scroll' | 'enter' | 'none';
+  /** Auto selects up to three, five or seven sheets from the available width. */
+  variant?: 'auto' | 'compact' | 'standard' | 'wide';
+}
+export type SectionMedia =
+  | { kind: 'image'; image: ImageData }
+  | { kind: 'video'; video: VideoData }
+  | { kind: 'document'; document: DocumentPreviewData };
 export interface MediaTextSectionData extends SectionDefinition {
   type: 'mediaText';
   media: SectionMedia;

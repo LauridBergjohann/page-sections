@@ -164,6 +164,14 @@ export const documents = [
     category: ''
   },
   {
+    title: 'DocumentPreview',
+    href: '/docs/components/document-preview/',
+    description:
+      'Fan out publication pages, link a PDF and show an assembly manual in a narrow panel.',
+    group: 'Components',
+    category: ''
+  },
+  {
     title: 'Popup',
     href: '/docs/components/popup/',
     description: 'Shared floating surfaces, titles and dismissal.',

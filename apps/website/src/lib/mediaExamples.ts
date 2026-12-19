@@ -1,6 +1,29 @@
-import type { ComparisonData, LoopVideoData, SectionData } from '@page-sections/core';
+import type {
+  ComparisonData,
+  DocumentPreviewData,
+  LoopVideoData,
+  SectionData
+} from '@page-sections/core';
 import { base } from '#lib/paths.js';
 import { photo } from './photos.js';
+
+const sheets = (prefix: string, count: number) =>
+  Array.from({ length: count }, (_, i) => ({
+    src: base + '/documents/' + prefix + (i + 1) + '.webp',
+    width: 720,
+    height: 1018
+  }));
+export const magazine: DocumentPreviewData = {
+  label: 'Open Raster magazine, issue 08 (PDF)',
+  href: base + '/documents/raster.pdf',
+  pages: sheets('raster', 7)
+};
+export const manual: DocumentPreviewData = {
+  label: 'Open assembly instructions (PDF, 3 pages)',
+  href: base + '/documents/montage.pdf',
+  pages: sheets('l01-', 3),
+  mode: 'enter'
+};
 
 export function clip(name: 'desk' | 'ratchet'): LoopVideoData {
   const desk = name === 'desk';

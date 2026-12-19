@@ -176,6 +176,12 @@
                 Standalone image pair with slider or toggle
               </td><td><a href={base + '/sections/comparison/'}>Comparison</a></td>
             </tr><tr>
+              <td><code>DocumentPreview</code></td><td>
+                Page images and a shared label, optional href, mode, variant and caption snippet
+              </td><td>
+                <a href={base + '/docs/components/document-preview/'}>DocumentPreview</a>
+              </td>
+            </tr><tr>
               <td><code>MediaTextSection</code></td><td>
                 Section with a medium, copy, children and actions
               </td><td><a href={base + '/sections/media-text/'}>MediaTextSection</a></td>
