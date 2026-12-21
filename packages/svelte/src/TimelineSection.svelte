@@ -230,7 +230,9 @@
     {#if enhanced && active}
       <Popup title={selected?.event.title ?? `${active.members.length} ${section.eventsLabel ?? 'events'} · ${active.category.title}`} role="dialog" closable closeLabel={section.closeLabel ?? 'Close details'} {anchor} {anchorPoint} placement="side" onrequestclose={close} bind:element={popup} class="timeline-popup" style={`--timeline-color: ${active.category.color}`}>
         {#if selected}
-          <TimelineDetails event={selected.event} locale={section.locale} presentLabel={section.presentLabel} />
+          {#key selected.key}
+            <TimelineDetails event={selected.event} locale={section.locale} presentLabel={section.presentLabel} />
+          {/key}
         {/if}
         {#if active.cluster}
           <div hidden={!!selected}>

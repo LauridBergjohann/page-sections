@@ -278,6 +278,8 @@ function createController(): Controller {
     const legacy: HTMLElement[] = [];
     for (const panel of originals.keys()) {
       const positioned = originals.get(panel)!;
+      // Entering media fullscreen can resize the viewport before Escape restores it.
+      if (document.fullscreenElement && panel.contains(document.fullscreenElement)) continue;
       const focused = document.activeElement;
       // Virtual keyboards can resize the layout viewport on Android. Keep an
       // active editor open if its anchor has not moved horizontally or scrolled.
