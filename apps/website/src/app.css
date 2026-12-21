@@ -2,6 +2,7 @@
 :root {
   color-scheme: light;
 }
+:root[data-initial-dark],
 :root:has(body > div > .ps-shell[data-ps-theme='dark']) {
   color-scheme: dark;
 }
@@ -40,7 +41,9 @@ body {
   --ps-footer-ink: #ffffff;
   --ps-shadow-color: #000;
 }
+:root[data-initial-dark] body > div > .ps-shell,
 .ps-shell[data-ps-theme='dark'] {
+  color-scheme: dark;
   --ps-background: #2f333a;
   --ps-section-standard: #1f2126;
   --ps-section-muted: #23272e;

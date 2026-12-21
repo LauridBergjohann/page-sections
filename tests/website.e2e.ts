@@ -1209,3 +1209,41 @@ for (const javaScriptEnabled of [false, true]) {
     await context.close();
   });
 }
+
+test('appearance follows the system until a choice is made for this tab session', async ({ page, context }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => localStorage.setItem('page-sections-theme', 'light'));
+  await page.goto('/');
+  const shell = page.locator('.ps-shell').first();
+  const light = page.locator('.satellite.right').getByRole('button', { name: 'Light', exact: true });
+  await expect(light).toBeEnabled();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(shell).toHaveAttribute('data-ps-theme', 'light');
+  await light.click();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.reload();
+  await expect(light).toBeEnabled();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'light');
+  await page.goto('/docs/');
+  await expect(light).toBeEnabled();
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  const fresh = await context.newPage();
+  await fresh.emulateMedia({ colorScheme: 'dark' });
+  await fresh.goto('/');
+  await expect(fresh.locator('.ps-shell').first()).toHaveAttribute('data-ps-theme', 'dark');
+});
+
+test('blocked storage still allows system and manual appearance', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {
+    get() { throw new DOMException('Storage blocked', 'SecurityError'); }
+  }));
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const shell = page.locator('.ps-shell').first();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'dark');
+  await page.locator('.satellite.right').getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'light');
+});

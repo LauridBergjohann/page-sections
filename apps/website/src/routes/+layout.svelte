@@ -20,20 +20,29 @@
   let { children }: { children: Snippet } = $props();
   let mode = $state<'light' | 'dark'>('light');
   let ready = $state(false);
+  let manual = false;
   onMount(() => {
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const { themeChoice } = document.documentElement.dataset;
+    const followSystem = () => {
+      if (!manual) mode = system.matches ? 'dark' : 'light';
+    };
+    if (themeChoice === 'light' || themeChoice === 'dark') {
+      manual = true;
+      mode = themeChoice;
+    } else followSystem();
+    delete document.documentElement.dataset.initialDark;
+    delete document.documentElement.dataset.themeChoice;
     ready = true;
-    try {
-      const stored = localStorage.getItem('page-sections-theme');
-      if (stored === 'light' || stored === 'dark') mode = stored;
-    } catch {
-      /* Storage is optional. */
-    }
+    system.addEventListener('change', followSystem);
+    return () => system.removeEventListener('change', followSystem);
   });
   function setMode(value: string) {
     if (value !== 'light' && value !== 'dark') return;
+    manual = true;
     mode = value;
     try {
-      localStorage.setItem('page-sections-theme', value);
+      sessionStorage.setItem('page-sections-theme', value);
     } catch {
       /* The choice still applies in memory. */
     }
