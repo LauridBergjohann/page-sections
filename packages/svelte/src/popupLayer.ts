@@ -306,6 +306,9 @@ function createController(): Controller {
   }
   function fitVisualViewport(panel: HTMLElement) {
     const view = window.visualViewport;
+    // Pinch zoom magnifies a pannable layout. Treating the smaller visual
+    // viewport as a keyboard can collapse a side popup below its trigger.
+    if (view && view.scale > 1 && panel.dataset.psPopupPlacement === 'side') return;
     const bottom = view ? view.offsetTop + view.height : innerHeight;
     const top = parseFloat(panel.style.top);
     const available = Number.isFinite(top)

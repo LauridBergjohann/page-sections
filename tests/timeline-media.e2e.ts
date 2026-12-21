@@ -172,3 +172,25 @@ test.describe('narrow touch screen', () => {
     expect(requests.join(' ')).not.toContain('unused.webp');
   });
 });
+
+test('pinch zoom keeps a scrollable side popup instead of shrinking it to its padding', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 512, height: 384 });
+  const { group, row, dialog } = await open(page);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+  await group.press('Enter');
+  await row('Assembly guide').press('Enter');
+  await expect(dialog.locator('.sheets')).toBeAttached();
+  const box = await dialog.evaluate((el) => ({
+    scale: window.visualViewport?.scale,
+    height: el.clientHeight,
+    overflow: el.scrollWidth - el.clientWidth,
+    scrollable: el.scrollHeight > el.clientHeight
+  }));
+  expect(box.scale).toBe(2);
+  expect(box.height).toBeGreaterThan(100);
+  expect(box.overflow).toBe(0);
+  expect(box.scrollable).toBe(true);
+});
