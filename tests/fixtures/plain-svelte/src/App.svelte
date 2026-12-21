@@ -5,6 +5,22 @@
   import { PageShell } from '@page-sections/svelte/layouts';
   import { ContentPage, HeadingSection, CardGridSection, CarouselSection, CodeSection, Sections, type InlineText } from '@page-sections/svelte';
   import { resolveCardLayout, type CardItem, type CardMediaAspect, type CardContentPlacement, type CardTextTone, type SurfaceTone } from '@page-sections/core';
+  import type { TimelineEvent } from '@page-sections/svelte';
+  import type { SectionMedia } from '@page-sections/core';
+  const launchMedia: SectionMedia = {
+    kind: 'document',
+    document: { label: 'Launch notes', href: '/launch.pdf', pages: [{ src: '/cover.webp', width: 400, height: 600 }] }
+  };
+  const maintenance: TimelineEvent = {
+    id: 'maintenance', title: 'Maintenance', type: 'period', start: '2024-06',
+    media: { kind: 'video', video: { provider: 'html5', src: '/maintenance.webm' } }
+  };
+  // @ts-expect-error A document belongs inside the shared media union.
+  const direct: TimelineEvent = { ...maintenance, document: launchMedia.document };
+  // @ts-expect-error YouTube has no loop mode.
+  const loop: TimelineEvent['media'] = { kind: 'video', video: { provider: 'youtube', mode: 'loop', src: 'aqz-KE-bpKQ' } };
+  // @ts-expect-error The discriminant must match the payload.
+  const mixed: TimelineEvent['media'] = { kind: 'image', document: launchMedia.document };
   const cards: CardItem[] = [{ id: 'one', title: 'Independent consumer', href: '#collection' }];
   const footer: InlineText = 'Footer';
   const mediaAspect: CardMediaAspect = '1/1';
@@ -34,8 +50,8 @@
   <CodeSection section={{ id: 'source', title: 'Source', code: 'const independent = true;', language: 'typescript', lineNumbers: true }} />
   <TimelineSection section={{ id: 'history', title: 'History', headline: 'History', referenceDate: '2026', categories: [
     { id: 'project', title: 'Project', color: '#168d91', events: [
-      { id: 'launch', title: 'Independent timeline', type: 'point', date: '2024-06', action: { label: 'Collection', href: '#collection' } },
-      { id: 'maintenance', title: 'Maintenance', type: 'period', start: '2024-06' }
+      { id: 'launch', title: 'Independent timeline', type: 'point', date: '2024-06', media: launchMedia, action: { label: 'Collection', href: '#collection' } },
+      maintenance
     ] }
   ] }} />
   <Sections sections={[{ type: 'panel', id: 'contact', title: 'Contact', headline: 'Contact', blocks: [

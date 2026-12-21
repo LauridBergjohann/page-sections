@@ -177,6 +177,9 @@
   const groupRange = (item: PlacedItem) => `${formatTimelineDate(new Date(item.start).toISOString().slice(0, 10), section.locale)} – ${formatTimelineDate(new Date(item.end).toISOString().slice(0, 10), section.locale)}`;
 </script>
 
+<!-- A page entering the back/forward cache may never unmount its components. -->
+<svelte:window onpagehide={() => { activeKey = null; selected = undefined; }} />
+
 {#snippet legend()}
   <div class="legend" role="group" aria-label={section.categoriesLabel ?? 'Categories'}>
     {#each domain.categories as category (category.id)}
