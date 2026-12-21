@@ -88,6 +88,7 @@
 
 <svelte:window onkeydown={(event) => {
   if (event.defaultPrevented || !isOpen()) return;
+  if (event.key === 'Escape' && document.fullscreenElement) return;
   if (event.key === 'Escape') { close(true); event.preventDefault(); }
   if (modal && event.key === 'Tab' && element) {
     const controls = [...element.querySelectorAll<HTMLElement>('button, a[href], input, [tabindex="0"]')].filter(node => node.getClientRects().length && !node.closest('[hidden]'));

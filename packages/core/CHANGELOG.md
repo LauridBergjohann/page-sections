@@ -1,5 +1,11 @@
 # @page-sections/core
 
+## 0.11.0
+
+### Minor Changes
+
+- d49783d: Support optional SectionMedia on timeline points and periods. Show images, document previews and videos in event details while retaining the image shorthand and native disclosure links.
+
 ## 0.10.0
 
 ### Minor Changes

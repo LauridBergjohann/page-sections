@@ -3,6 +3,10 @@
     {
       language: 'svelte',
       code: '<script lang="ts">\n  import { TimelineSection, type TimelineSectionData } from \'@page-sections/svelte\';\n  const section: TimelineSectionData = {\n  "type": "timeline",\n  "id": "morgenhafen-timeline",\n  "title": "Morgenhafen — an open urban lab",\n  "introduction": "Morgenhafen is an entirely fictional urban lab.",\n  "direction": "descending",\n  "axisPosition": "bottom",\n  "stageWidth": "contained",\n  "locale": "en-GB",\n  "referenceDate": "2026-11-25",\n  "initialScale": 0.6,\n  "categories": [\n    {\n      "id": "projects",\n      "title": "Projects & prototypes",\n      "icon": "layers",\n      "color": "#16835D",\n      "events": [\n        {\n          "id": "mh-projects-data-platform",\n          "type": "period",\n          "start": "2024-05",\n          "label": "The shared data platform",\n          "title": "A shared data platform for maps, measurements and workshop documentation",\n          "description": {\n            "body": "The platform connects previously separate archives through **reusable interfaces**. Groups can add their data gradually and document it themselves.\\n\\nThe shared core includes:\\n\\n- Maps and measurements with traceable origins\\n- Workshop notes that state their date precision clearly\\n- Documented limitations and open questions\\n\\nEach group remains responsible for its own contributions."\n          },\n          "icon": "layers",\n          "image": {\n            "src": "/timeline-creative.svg",\n            "alt": "Schematic interface with an illustration, lines of text and two content cards",\n            "width": 640,\n            "height": 360,\n            "aspect": "16/9"\n          },\n          "tags": [\n            "Open data",\n            "Interfaces"\n          ],\n          "action": {\n            "label": "Back to the timeline",\n            "href": "#morgenhafen-timeline",\n            "variant": "secondary"\n          }\n        }\n      ]\n    }\n  ]\n};\n<\/script>\n\n<TimelineSection {section} />'
+    },
+    {
+      language: 'typescript',
+      code: "import type { SectionMedia, TimelineEvent } from '@page-sections/core';\n\nconst image = {\n  src: '/documents/lamp.svg', alt: 'Exploded view of the desk lamp',\n  objectFit: 'contain'\n} as const;\nconst manual: SectionMedia = {\n  kind: 'document',\n  document: {\n    label: 'Open assembly instructions (PDF, 3 pages)',\n    href: '/documents/montage.pdf',\n    pages: [1, 2, 3].map(n => ({\n      src: '/documents/l01-' + n + '.webp', width: 720, height: 1018\n    }))\n  }\n};\n\nexport const events: TimelineEvent[] = [\n  { id: 'drawing', type: 'point', date: '2025-02', title: 'First drawing', image },\n  { id: 'build', type: 'period', start: '2025-04', end: '2025-08',\n    title: 'Check the parts', media: { kind: 'image', image } },\n  { id: 'guide', type: 'point', date: '2025-10', title: 'Assembly guide',\n    media: manual, action: { label: 'View the drawing', href: image.src } },\n  { id: 'site', type: 'point', date: '2025-10', title: 'Publish the project page',\n    media: { kind: 'video', video: {\n      provider: 'html5', src: '/media/sections-demo.webm',\n      poster: '/media/sections-demo.webp',\n      captions: [{ src: '/media/sections-demo.vtt', language: 'en', label: 'English' }]\n    } } },\n  { id: 'tool', type: 'point', date: '2025-10', title: 'Inspect the tool',\n    media: { kind: 'video', video: {\n      provider: 'html5', mode: 'loop', src: '/media/ratchet.webm',\n      poster: '/media/ratchet.webp', label: 'Close view of the ratchet',\n      width: 1440, height: 1000,\n      controls: { play: 'Play', pause: 'Pause', open: 'Open clip', error: 'Unavailable' }\n    } } }\n];\n\nexport const hosted: SectionMedia = {\n  kind: 'video',\n  video: { provider: 'youtube', src: 'aqz-KE-bpKQ', label: 'Big Buck Bunny' }\n};"
     }
   ];
 </script>
@@ -18,6 +22,55 @@
   import ContentPage from '#lib/WebsitePage.svelte';
   import { timelineExampleFor } from '#lib/timelineExample.js';
   import { base } from '#lib/paths.js';
+  import { clip, manual } from '#lib/mediaExamples.js';
+  import { photo } from '#lib/photos.js';
+  import type { TimelineEvent } from '@page-sections/core';
+  const drawing = {
+    src: base + '/documents/lamp.svg',
+    alt: 'Exploded view of the desk lamp',
+    objectFit: 'contain'
+  } as const;
+  const workshop: TimelineEvent[] = [
+    { id: 'drawing', type: 'point', date: '2025-02', title: 'First drawing', image: drawing },
+    {
+      id: 'build',
+      type: 'period',
+      start: '2025-04',
+      end: '2025-08',
+      title: 'Shape the oak base',
+      media: { kind: 'image', image: photo('plane', '(max-width: 444px) 90vw, 386px') }
+    },
+    {
+      id: 'guide',
+      type: 'point',
+      date: '2025-10',
+      title: 'Assembly guide',
+      media: { kind: 'document', document: manual },
+      action: { label: 'View the drawing', href: drawing.src }
+    },
+    {
+      id: 'site',
+      type: 'point',
+      date: '2025-10',
+      title: 'Publish the project page',
+      media: {
+        kind: 'video',
+        video: {
+          provider: 'html5',
+          src: base + '/media/sections-demo.webm',
+          poster: base + '/media/sections-demo.webp',
+          captions: [{ src: base + '/media/sections-demo.vtt', language: 'en', label: 'English' }]
+        }
+      }
+    },
+    {
+      id: 'tool',
+      type: 'point',
+      date: '2025-10',
+      title: 'Inspect the tool',
+      media: { kind: 'video', video: clip('ratchet') }
+    }
+  ];
   import type { PageData } from './$types';
   let { data }: { data: PageData } = $props();
   let direction = $state<'ascending' | 'descending'>('descending');
@@ -68,6 +121,59 @@
     </p>
   </Section>
   <TimelineSection section={{ ...timelineExampleFor(base), direction, axisPosition, stageWidth }} />
+  <TimelineSection
+    section={{
+      id: 'workshop',
+      title: 'Lamp workshop',
+      headline: 'From a drawing to a desk lamp',
+      introduction:
+        'Open the February drawing or the workshop period. Select the October group of three to try the assembly guide, tool loop and project video. Select the group again to return to its list.',
+      initialScale: 0.1,
+      categories: [{ id: 'lamp', title: 'Lamp workshop', color: '#16835D', events: workshop }]
+    }}
+  />
+  <Section
+    section={{
+      id: 'event-media',
+      title: 'Event media',
+      headline: 'Add media to a point or period',
+      variant: 'content'
+    }}
+  >
+    <div class="prose">
+      <p>
+        Each event accepts one <code>media</code> value of type
+        <code><a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a></code>, just
+        like <a href={base + '/sections/media-text/'}>MediaTextSection</a>. Keep an existing
+        <code>image</code> or wrap it as shown in the second event. When both fields exist, a usable medium
+        wins. Missing or malformed media, including an empty page list, fall back to the old image. Without
+        either, the description follows the date directly. A failed download keeps the chosen component's
+        error handling.
+      </p>
+      <p>
+        List pages in reading order, cover first. In a popup,
+        <a href={base + '/docs/components/document-preview/'}>DocumentPreview</a> defaults to
+        <code>compact</code> and <code>enter</code>. It opens once per visit to the detail. Set
+        <code>variant</code>
+        to <code>auto</code> for width-based selection or choose
+        <code>standard</code> or <code>wide</code>. Use <code>mode</code> of <code>scroll</code>
+        for scroll progress or <code>none</code> for a static fan. Supply a localized label. The
+        stack links to its optional <code>href</code>. The independent <code>action</code>
+        below the description can lead elsewhere.
+      </p>
+      <p>
+        <a href={base + '/docs/components/image/'}>Images</a> retain responsive sources and crop
+        settings.
+        <a href={base + '/sections/video/'}>Video players</a> wait for a user gesture. Visible muted
+        loops respect reduced motion and manual pause. Only the selected detail mounts a player.
+        Closing it, choosing another event or returning to the group removes the player. Without
+        JavaScript, open a native disclosure and follow its video link. To use YouTube, assign
+        <code>hosted</code>
+        to an event's <code>media</code> field.
+      </p>
+    </div>
+    <CodeBlock {...examples[1]} highlighted={data.highlights[1]} />
+  </Section>
   <Section
     section={{
       id: 'usage',
@@ -81,8 +187,8 @@
         Import TimelineSection from the root package or <code>
           @page-sections/svelte/organisms
         </code>. The same serializable data works in <code>Sections</code> with
-        <code>type: 'timeline'</code>. The full example above and the compact sections overview
-        share one fictional source; the overview selects 18 of its 56 events.
+        <code>type: 'timeline'</code>. The Morgenhafen example above and the compact sections
+        overview share one fictional source; the overview selects 18 of its 56 events.
       </p>
     </div>
     <CodeBlock {...examples[0]} highlighted={data.highlights[0]} />

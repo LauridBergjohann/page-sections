@@ -9,9 +9,7 @@
   import Section from './Section.svelte';
   import Heading from './Heading.svelte';
   import Actions from './Actions.svelte';
-  import Image from './Image.svelte';
-  import Video from './Video.svelte';
-  import DocumentPreview from './DocumentPreview.svelte';
+  import MediaContent from './MediaContent.svelte';
   import RichTextContent from './RichTextContent.svelte';
   import ContentGrid from './ContentGrid.svelte';
   import ContentBlock from './ContentBlock.svelte';
@@ -53,13 +51,11 @@
 
 {#snippet visual()}
   {#if media}{@render media()}
-  {:else if section.media?.kind === 'image'}<Image image={section.media.image} />
-  {:else if section.media?.kind === 'document'}<DocumentPreview {...section.media.document} />
-  {:else if section.media?.kind === 'video'}<Video
-      video={section.media.video}
-      label={section.headline ?? section.title}
-    />
-  {:else}<p role="alert">Missing section media.</p>{/if}
+  {:else}
+    <MediaContent media={section.media} label={section.headline ?? section.title}>
+      {#snippet missing()}<p role="alert">Missing section media.</p>{/snippet}
+    </MediaContent>
+  {/if}
 {/snippet}
 <Section {section} renderHeader={false} inset>
   <div class="row">

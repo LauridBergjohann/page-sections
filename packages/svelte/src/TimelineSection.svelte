@@ -177,6 +177,9 @@
   const groupRange = (item: PlacedItem) => `${formatTimelineDate(new Date(item.start).toISOString().slice(0, 10), section.locale)} – ${formatTimelineDate(new Date(item.end).toISOString().slice(0, 10), section.locale)}`;
 </script>
 
+<!-- A page entering the back/forward cache may never unmount its components. -->
+<svelte:window onpagehide={() => { activeKey = null; selected = undefined; }} />
+
 {#snippet legend()}
   <div class="legend" role="group" aria-label={section.categoriesLabel ?? 'Categories'}>
     {#each domain.categories as category (category.id)}
@@ -230,7 +233,9 @@
     {#if enhanced && active}
       <Popup title={selected?.event.title ?? `${active.members.length} ${section.eventsLabel ?? 'events'} · ${active.category.title}`} role="dialog" closable closeLabel={section.closeLabel ?? 'Close details'} {anchor} {anchorPoint} placement="side" onrequestclose={close} bind:element={popup} class="timeline-popup" style={`--timeline-color: ${active.category.color}`}>
         {#if selected}
-          <TimelineDetails event={selected.event} locale={section.locale} presentLabel={section.presentLabel} />
+          {#key selected.key}
+            <TimelineDetails event={selected.event} locale={section.locale} presentLabel={section.presentLabel} />
+          {/key}
         {/if}
         {#if active.cluster}
           <div hidden={!!selected}>

@@ -57,4 +57,4 @@ If one package publishes and the other fails, fix the external cause and rerun t
 
 ## Toolchain compatibility
 
-The apps use SvelteKit 3 with configuration in `vite.config.ts`, native `#lib/*` package imports and `$app/tsconfig`. See the [SvelteKit 3 migration guide](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). TypeScript stays at 6.0.3 because the current SvelteKit, svelte-check and svelte-package peer ranges do not yet support TypeScript 7. Node types track the Node 24 runtime (`@types/node` 24.19.2); adopting Node 26 types alone would expose APIs unavailable in CI. Revisit both constraints during the next toolchain update.
+The apps use SvelteKit 3 with configuration in `vite.config.ts`, native `#lib/*` package imports and `$app/tsconfig`. See the [SvelteKit 3 migration guide](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). TypeScript stays at 6.0.3 because @sveltejs/package 3.0.3 requires TypeScript 6. Node types track the Node 24 runtime (`@types/node` 24.19.5); adopting Node 26 types alone would expose APIs unavailable in CI. Revisit both constraints during the next toolchain update.

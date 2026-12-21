@@ -1209,3 +1209,76 @@ for (const javaScriptEnabled of [false, true]) {
     await context.close();
   });
 }
+
+test('appearance follows the system until a choice is made for this tab session', async ({ page, context }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => localStorage.setItem('page-sections-theme', 'light'));
+  await page.goto('/');
+  const shell = page.locator('.ps-shell').first();
+  const light = page.locator('.satellite.right').getByRole('button', { name: 'Light', exact: true });
+  await expect(light).toBeEnabled();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(shell).toHaveAttribute('data-ps-theme', 'light');
+  await light.click();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.reload();
+  await expect(light).toBeEnabled();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'light');
+  await page.goto('/docs/');
+  await expect(light).toBeEnabled();
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  const fresh = await context.newPage();
+  await fresh.emulateMedia({ colorScheme: 'dark' });
+  await fresh.goto('/');
+  await expect(fresh.locator('.ps-shell').first()).toHaveAttribute('data-ps-theme', 'dark');
+});
+
+test('blocked storage still allows system and manual appearance', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {
+    get() { throw new DOMException('Storage blocked', 'SecurityError'); }
+  }));
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const shell = page.locator('.ps-shell').first();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'dark');
+  await page.locator('.satellite.right').getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(shell).toHaveAttribute('data-ps-theme', 'light');
+});
+
+test('lamp workshop exposes local media from the timeline guide', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const errors: string[] = [];
+  page.on('response', response => {
+    if (response.status() >= 400 && /\/(documents|photos|media)\//.test(response.url())) errors.push(response.url());
+  });
+  await page.goto('/sections/timeline/#workshop');
+  const workshop = page.locator('#workshop');
+  const dialog = workshop.getByRole('dialog');
+  const group = workshop.locator('.cluster');
+  await expect(workshop.locator('.ps-timeline')).toHaveAttribute('data-enhanced', 'true');
+  await workshop.locator('[data-event="build"]').click();
+  await expect.poll(() => dialog.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await dialog.screenshot({path:test.info().outputPath('workshop-image.png')});
+  await page.keyboard.press('Escape');
+  await group.click();
+  await dialog.getByText('Assembly guide', { exact: true }).click();
+  const link = dialog.getByRole('link', {name:'Open assembly instructions (PDF, 3 pages)'});
+  await expect(link).toHaveAttribute('href','/documents/montage.pdf');
+  await expect(link.locator('img')).toHaveCount(3);
+  await expect.poll(() => link.locator('img').evaluateAll(images => images.every(img => img.naturalWidth > 0))).toBe(true);
+  await expect(dialog.getByRole('link', {name:'View the drawing'})).toHaveAttribute('href','/documents/lamp.svg');
+  await group.click();
+  await dialog.getByText('Publish the project page', {exact:true}).click();
+  const player = dialog.locator('video');
+  await expect.poll(() => player.evaluate(video => video.readyState)).toBeGreaterThan(0);
+  await dialog.screenshot({path:test.info().outputPath('workshop-film.png')});
+  await group.click();
+  await dialog.getByText('Inspect the tool', {exact:true}).click();
+  await expect.poll(() => player.evaluate(video => video.currentTime)).toBeGreaterThan(0);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  await expect(workshop.locator('video')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

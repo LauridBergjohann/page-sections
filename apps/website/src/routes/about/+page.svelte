@@ -93,11 +93,11 @@
       </p>
       <h3>Local preferences and search</h3>
       <p>
-        Your light/dark choice is saved in your browser's local storage under <code>
-          page-sections-theme
-        </code> until you clear the site's browser data. It is used only to restore your chosen appearance.
-        Search queries are processed in your browser against the documentation index; there is no search
-        service receiving them. Playground settings are held in page memory.
+        The site follows your system appearance until you choose Light or Dark. Your choice is saved
+        in session storage under <code>page-sections-theme</code> for this tab's session, including page
+        reloads. A fresh session follows your system again. Search queries are processed in your browser
+        against the documentation index; there is no search service receiving them. Playground settings
+        are held in page memory.
       </p>
       <p>
         The application includes no analytics or advertising services and sets no tracking cookies.

@@ -74,6 +74,7 @@ assert(existsSync(join(consumer, 'node_modules/@page-sections/core/dist/index.js
 assert(html.includes('const independent = true;'), 'Consumer SSR missing code section');
 assert(html.includes('data-align="center"'), 'Consumer SSR missing heading alignment');
 assert(html.includes('data-event="launch"') && html.includes('Independent timeline'), 'Consumer SSR missing timeline section');
+assert(html.includes('href="/launch.pdf"') && html.includes('href="/maintenance.webm"'), 'Consumer SSR missing timeline media links');
 assert(!existsSync(join(consumer, 'node_modules/shiki')), 'Plain code must not require the optional highlighting engine');
 // Verify the same installed artifacts in a genuine SvelteKit production build as well.
 const kit = join(consumer, 'kit'); mkdirSync(join(kit, 'src/routes'), { recursive: true });

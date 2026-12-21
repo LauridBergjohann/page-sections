@@ -10,13 +10,13 @@
     "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort"
   },
   "dependencies": {
-    "@lucide/svelte": "^1.78.0",
+    "@lucide/svelte": "^1.94.0",
     "@page-sections/core": "*",
     "@page-sections/svelte": "*"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.4.0"
+    "@sveltejs/kit": "^3.5.3"
   },
   "imports": {
     "#lib/*": "./src/lib/*"

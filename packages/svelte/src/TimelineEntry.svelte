@@ -41,7 +41,7 @@
 {:else}
   <details data-event={event.id} class="fallback" style:--timeline-color={item.category.color}>
     <summary aria-label={`${event.title}, ${eventDateLabel(event, locale, presentLabel)}`}>{@render symbol()} <strong>{event.title}</strong> · {eventDateLabel(event, locale, presentLabel)}</summary>
-    <TimelineDetails {event} {locale} {presentLabel} />
+    <TimelineDetails disclosure {event} {locale} {presentLabel} />
   </details>
 {/if}
 

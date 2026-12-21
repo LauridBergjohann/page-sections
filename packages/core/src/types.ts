@@ -146,6 +146,9 @@ export interface TimelineEventBase {
   /** Optional Lucide key shown in the label; resolve additional keys with the eventIcon snippet. */
   icon?: string;
   description?: string | RichTextContentData;
+  /** One detail medium. A usable value takes precedence over image. */
+  media?: SectionMedia;
+  /** Existing shorthand for an image. Prefer media for new events. */
   image?: ImageData;
   tags?: string[];
   action?: ContentAction;

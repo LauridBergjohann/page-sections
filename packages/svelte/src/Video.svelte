@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { VideoData } from '@page-sections/core';
   import { safeHref } from '@page-sections/core';
+  import { youtube } from './video.js';
   import LoopVideo from './LoopVideo.svelte';
   let {
     video,
@@ -11,28 +12,9 @@
   const ratio = $derived(
     video.width && video.height ? video.width + ' / ' + video.height : '16 / 9'
   );
-  function youtube(src: string): string | undefined {
-    if (/^[\w-]{11}$/.test(src)) return `https://www.youtube-nocookie.com/embed/${src}`;
-    try {
-      const url = new URL(src);
-      const allowed = [
-        'youtube.com',
-        'www.youtube.com',
-        'youtube-nocookie.com',
-        'www.youtube-nocookie.com',
-        'youtu.be'
-      ];
-      if (!allowed.includes(url.hostname)) return;
-      const id =
-        url.hostname === 'youtu.be'
-          ? url.pathname.slice(1)
-          : (url.searchParams.get('v') ?? url.pathname.split('/').pop());
-      return id && /^[\w-]{11}$/.test(id)
-        ? `https://www.youtube-nocookie.com/embed/${id}`
-        : undefined;
-    } catch {
-      return;
-    }
+
+  function player(node: HTMLVideoElement) {
+    return () => node.pause();
   }
 </script>
 
@@ -48,6 +30,7 @@
       <iframe
         src={youtube(video.src)}
         title={name}
+        style:aspect-ratio={ratio}
         loading="lazy"
         allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"
@@ -55,6 +38,7 @@
     {:else}<p>Invalid YouTube video URL.</p>{/if}
   {:else}
     <video
+      {@attach player}
       controls
       playsinline
       preload="metadata"

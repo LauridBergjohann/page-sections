@@ -4778,9 +4778,20 @@
               </td><td>Optional</td><td>Optional accompanying text.</td>
             </tr>
             <tr>
+              <td><code>media</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
+                </code>
+              </td><td>Optional</td><td>
+                One detail medium. A usable value takes precedence over image.
+              </td>
+            </tr>
+            <tr>
               <td><code>image</code></td><td>
                 <code><a href={base + '/docs/reference/types/#image-data'}>ImageData</a></code>
-              </td><td>Optional</td><td>Image content; follow ImageData for all fields.</td>
+              </td><td>Optional</td><td>
+                Existing shorthand for an image. Prefer media for new events.
+              </td>
             </tr>
             <tr>
               <td><code>tags</code></td><td><code>string[]</code></td><td>Optional</td><td>
@@ -4854,9 +4865,20 @@
               </td><td>Optional</td><td>Optional accompanying text.</td>
             </tr>
             <tr>
+              <td><code>media</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
+                </code>
+              </td><td>Optional</td><td>
+                One detail medium. A usable value takes precedence over image.
+              </td>
+            </tr>
+            <tr>
               <td><code>image</code></td><td>
                 <code><a href={base + '/docs/reference/types/#image-data'}>ImageData</a></code>
-              </td><td>Optional</td><td>Image content; follow ImageData for all fields.</td>
+              </td><td>Optional</td><td>
+                Existing shorthand for an image. Prefer media for new events.
+              </td>
             </tr>
             <tr>
               <td><code>tags</code></td><td><code>string[]</code></td><td>Optional</td><td>
@@ -4906,6 +4928,9 @@
   description?: string | <a href={base + '/docs/reference/types/#rich-text-content-data'}
               >RichTextContentData</a
             >;
+  /** One detail medium. A usable value takes precedence over image. */
+  media?: <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>;
+  /** Existing shorthand for an image. Prefer media for new events. */
   image?: <a href={base + '/docs/reference/types/#image-data'}>ImageData</a>;
   tags?: string[];
   action?: <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>;
@@ -4949,9 +4974,20 @@
               </td><td>Optional</td><td>Optional accompanying text.</td>
             </tr>
             <tr>
+              <td><code>media</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
+                </code>
+              </td><td>Optional</td><td>
+                One detail medium. A usable value takes precedence over image.
+              </td>
+            </tr>
+            <tr>
               <td><code>image</code></td><td>
                 <code><a href={base + '/docs/reference/types/#image-data'}>ImageData</a></code>
-              </td><td>Optional</td><td>Image content; follow ImageData for all fields.</td>
+              </td><td>Optional</td><td>
+                Existing shorthand for an image. Prefer media for new events.
+              </td>
             </tr>
             <tr>
               <td><code>tags</code></td><td><code>string[]</code></td><td>Optional</td><td>
