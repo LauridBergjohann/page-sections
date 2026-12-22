@@ -1,5 +1,17 @@
 # @page-sections/svelte
 
+## 0.12.0
+
+### Minor Changes
+
+- ce883a4: Add a modal Dialog with a full-viewport blur, optional media, primary and secondary actions and configurable dismissal.
+- ce883a4: Add VideoChaptersSection with seekable chapters, progress, native controls and optional visibility-aware playback.
+
+### Patch Changes
+
+- Updated dependencies [ce883a4]
+  - @page-sections/core@0.12.0
+
 ## 0.11.0
 
 ### Minor Changes

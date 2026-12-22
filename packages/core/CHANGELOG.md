@@ -1,5 +1,11 @@
 # @page-sections/core
 
+## 0.12.0
+
+### Minor Changes
+
+- ce883a4: Add VideoChaptersSection with seekable chapters, progress, native controls and optional visibility-aware playback.
+
 ## 0.11.0
 
 ### Minor Changes
