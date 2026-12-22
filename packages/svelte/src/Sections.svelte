@@ -10,6 +10,7 @@
   import ImageSection from './ImageSection.svelte';
   import MediaTextSection from './MediaTextSection.svelte';
   import ComparisonSection from './ComparisonSection.svelte';
+  import VideoChaptersSection from './VideoChaptersSection.svelte';
   import VideoSection from './VideoSection.svelte';
   import FeatureSection from './FeatureSection.svelte';
   import CardGridSection from './CardGridSection.svelte';
@@ -32,6 +33,7 @@
   {:else if section.type === 'panel'}<PanelSection {section} />
   {:else if section.type === 'code'}<CodeSection {section} highlighted={codeHighlights[section.id]} />
   {:else if section.type === 'image'}<ImageSection {section} />
+  {:else if section.type === 'videoChapters'}<VideoChaptersSection {section} />
   {:else if section.type === 'video'}<VideoSection {section} />
   {:else if section.type === 'mediaText'}<MediaTextSection {section} />
   {:else if section.type === 'comparison'}<ComparisonSection {section} />

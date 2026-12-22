@@ -715,6 +715,14 @@ console.log(background.cssBackground);`
                 <code>
                   <a href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a>
                 </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#video-chapter'}>VideoChapter</a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#video-chapters-section-data'}>
+                    VideoChaptersSectionData
+                  </a>
+                </code>,
                 <code><a href={base + '/docs/reference/types/#video-source'}>VideoSource</a></code>,
                 <code><a href={base + '/docs/reference/types/#video-data'}>VideoData</a></code>
               </td>

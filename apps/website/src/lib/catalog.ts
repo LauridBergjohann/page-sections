@@ -179,6 +179,13 @@ export const documents = [
     category: ''
   },
   {
+    title: 'Dialog',
+    href: '/docs/components/dialog/',
+    description: 'Centered modal with a message, optional media and action buttons.',
+    group: 'Components',
+    category: ''
+  },
+  {
     title: 'Section',
     href: '/docs/components/section/',
     description: 'The base section container and its shared properties.',
@@ -332,7 +339,7 @@ export const documents = [
     title: 'Video',
     href: '/sections/video/',
     description:
-      'Use VideoSection for a native video player or YouTube embed, optionally paired with text.',
+      'Use VideoSection for native video or YouTube. Add chapter navigation with VideoChaptersSection.',
     group: 'Sections',
     category: 'Media'
   },

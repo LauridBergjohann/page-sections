@@ -22,6 +22,8 @@ const anchor = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;');
 const linked = value => escape(value).replace(/\b[A-Z]\w*\b/g, name => names.has(name) ? `<a href={base + '/docs/reference/types/#${anchor(name)}'}>${name}</a>` : name);
 const descriptions = {
+  VideoChapter: 'A visible chapter label and a start time in seconds. The first chapter starts at zero. Each following start must be later than the previous one.',
+  VideoChaptersSectionData: 'A native video with a poster, accessible label and chapter navigation. Optional description and actions appear beside the player on wide screens. Autoplay and looping default to false.',
   FeatureIconTone: 'Icon-circle palette: standard and muted reuse section surfaces with accent icons; primary uses primary-button accent and on-accent colors. Muted is the default.',
   FeatureItem: 'A centered benefit with a required icon key, title and description. Optional href makes the whole feature a native link. itemKey distinguishes repeated occurrences. Unknown built-in icon keys fall back to layers; a custom icon snippet can render application keys.',
   FeatureSectionData: 'A centered feature collection. featureSize defaults to m and follows the CardGrid spans; every incomplete row is centered. iconTone defaults to muted and is independent of the section background.',

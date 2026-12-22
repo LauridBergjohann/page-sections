@@ -216,6 +216,12 @@
           <li>
             <a href={base + '/docs/reference/types/#timeline-section-data'}>TimelineSectionData</a>
           </li>
+          <li><a href={base + '/docs/reference/types/#video-chapter'}>VideoChapter</a></li>
+          <li>
+            <a href={base + '/docs/reference/types/#video-chapters-section-data'}>
+              VideoChaptersSectionData
+            </a>
+          </li>
           <li><a href={base + '/docs/reference/types/#video-data'}>VideoData</a></li>
           <li><a href={base + '/docs/reference/types/#video-section-data'}>VideoSectionData</a></li>
           <li><a href={base + '/docs/reference/types/#video-source'}>VideoSource</a></li>
@@ -4442,6 +4448,8 @@
               >ImageSectionData</a
             >; video: <a href={base + '/docs/reference/types/#video-section-data'}
               >VideoSectionData</a
+            >; videoChapters: <a href={base + '/docs/reference/types/#video-chapters-section-data'}
+              >VideoChaptersSectionData</a
             >; mediaText: <a href={base + '/docs/reference/types/#media-text-section-data'}
               >MediaTextSectionData</a
             >; comparison: <a href={base + '/docs/reference/types/#comparison-section-data'}
@@ -4508,6 +4516,15 @@
               <td><code>video</code></td><td>
                 <code>
                   <a href={base + '/docs/reference/types/#video-section-data'}>VideoSectionData</a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>videoChapters</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#video-chapters-section-data'}>
+                    VideoChaptersSectionData
+                  </a>
                 </code>
               </td><td>Required</td><td>See the declared value shape and the linked types.</td>
             </tr>
@@ -5282,6 +5299,146 @@
             </tr>
             <tr>
               <td><code>emptyLabel</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'video-chapter',
+      title: 'VideoChapter',
+      headline: 'VideoChapter',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        A visible chapter label and a start time in seconds. The first chapter starts at zero. Each
+        following start must be later than the previous one.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#video-chapter'}>VideoChapter</a
+            > &#123; label: string; start: number &#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>label</code></td><td><code>string</code></td><td>Required</td><td>
+                Visible label.
+              </td>
+            </tr>
+            <tr>
+              <td><code>start</code></td><td><code>number</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'video-chapters-section-data',
+      title: 'VideoChaptersSectionData',
+      headline: 'VideoChaptersSectionData',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        A native video with a poster, accessible label and chapter navigation. Optional description
+        and actions appear beside the player on wide screens. Autoplay and looping default to false.
+      </p>
+      <p>
+        Also includes the fields of <code>
+          <a href={base + '/docs/reference/types/#section-definition'}>SectionDefinition</a>
+        </code>. Follow these links for inherited fields.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#video-chapters-section-data'}
+              >VideoChaptersSectionData</a
+            > extends <a href={base + '/docs/reference/types/#section-definition'}
+              >SectionDefinition</a
+            > &#123;
+  type: 'videoChapters';
+  video: <a href={base + '/docs/reference/types/#video-source'}>VideoSource</a
+            > &amp; &#123; poster: string; label: string &#125;;
+  /** Start at zero and list chapters in strictly increasing order. */
+  chapters: readonly <a href={base + '/docs/reference/types/#video-chapter'}>VideoChapter</a>[];
+  /** Optional copy and links sit beside the player on wide layouts. */
+  description?: string;
+  actions?: <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[];
+  /** Start muted when visible, respecting reduced motion. Defaults to false. */
+  autoplay?: boolean;
+  loop?: boolean;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>type</code></td><td><code>'videoChapters'</code></td><td>Required</td><td>
+                Discriminator selecting this content variant.
+              </td>
+            </tr>
+            <tr>
+              <td><code>video</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#video-source'}>VideoSource</a> &amp; &#123;
+                  poster: string; label: string &#125;
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>chapters</code></td><td>
+                <code>
+                  readonly <a href={base + '/docs/reference/types/#video-chapter'}>
+                    VideoChapter
+                  </a>[]
+                </code>
+              </td><td>Required</td><td>
+                Start at zero and list chapters in strictly increasing order.
+              </td>
+            </tr>
+            <tr>
+              <td><code>description</code></td><td><code>string</code></td><td>Optional</td><td>
+                Optional copy and links sit beside the player on wide layouts.
+              </td>
+            </tr>
+            <tr>
+              <td><code>actions</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[]
+                </code>
+              </td><td>Optional</td><td>Link actions in display order.</td>
+            </tr>
+            <tr>
+              <td><code>autoplay</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                Start muted when visible, respecting reduced motion. Defaults to false.
+              </td>
+            </tr>
+            <tr>
+              <td><code>loop</code></td><td><code>boolean</code></td><td>Optional</td><td>
                 See the declared value shape and the linked types.
               </td>
             </tr>

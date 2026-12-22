@@ -44,6 +44,10 @@
         a floating popup. Escape and the close button return focus to its anchor.
       </p>
       <p>
+        For a centered message that stays open while scrolling and blurs the entire page, use
+        <a href={base + '/docs/components/dialog/'}>Dialog</a>.
+      </p>
+      <p>
         Document-scroll dismissal is owned by Popup itself, including standalone compositions and
         browsers without native popovers. It closes without moving focus or scrolling back to the
         trigger. Scrolling inside the popup leaves it open; queued notifications without an actual

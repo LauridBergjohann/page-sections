@@ -66,6 +66,7 @@
         <li><a href={base + '/sections/comparison/'}>Comparison</a></li>
         <li><a href={base + '/docs/components/document-preview/'}>DocumentPreview</a></li>
         <li><a href={base + '/docs/components/popup/'}>Popup</a></li>
+        <li><a href={base + '/docs/components/dialog/'}>Dialog</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>Actions</a></li>
         <li><a href={base + '/docs/page-layout/breadcrumbs/'}>Breadcrumbs</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>CodeBlock</a></li>
@@ -100,6 +101,7 @@
         <li><a href={base + '/sections/'}>ImageSection</a></li>
         <li><a href={base + '/sections/media-text/'}>MediaTextSection</a></li>
         <li><a href={base + '/sections/'}>VideoSection</a></li>
+        <li><a href={base + '/sections/video/#chapters'}>VideoChaptersSection</a></li>
         <li><a href={base + '/sections/comparison/'}>ComparisonSection</a></li>
         <li><a href={base + '/sections/'}>CardGridSection</a></li>
         <li><a href={base + '/sections/'}>CarouselSection</a></li>

@@ -81,3 +81,36 @@ it('renders serializable media without scripting or duplicate headings', () => {
   expect(html.match(/src="\/photo.webp"/g)).toHaveLength(2);
   expect(html).not.toMatch(/autoplay|<button|type="range"|src="\/film.webm"/);
 });
+
+it('renders a chapter list with native time fragments and safe video controls before hydration', () => {
+  const chapters = [
+    { label: 'Intro', start: 0 },
+    { label: 'Close-up', start: 2.5 },
+    { label: 'Duplicate', start: 2.5 },
+    { label: 'Invalid', start: -1 }
+  ];
+  const renderFilm = (src: string) =>
+    render(Sections, {
+      props: {
+        sections: [
+          {
+            type: 'videoChapters',
+            id: 'film',
+            title: 'Film',
+            autoplay: true,
+            loop: true,
+            video: { src, poster: '/poster.webp', label: 'Product tour' },
+            chapters
+          }
+        ]
+      }
+    }).body;
+  const html = renderFilm('/tour.mp4');
+  expect(html).toContain('href="/tour.mp4#t=0"');
+  expect(html).toContain('href="/tour.mp4#t=2.5"');
+  expect(html).toContain('aria-label="Product tour"');
+  expect(html).toContain('controls');
+  expect(html).toContain('playsinline');
+  expect(html).not.toMatch(/autoplay|Duplicate|Invalid|<button/);
+  expect(renderFilm('javascript:alert(1)')).not.toContain('javascript:');
+});

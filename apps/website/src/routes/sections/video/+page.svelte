@@ -23,12 +23,35 @@
 >
   <p><a href="/tour-transcript">Read the transcript</a>.</p>
 </VideoSection>`
+    },
+    {
+      language: 'svelte',
+      code: `<script>
+  import { VideoChaptersSection } from '@page-sections/svelte';
+<\/script>
+
+<VideoChaptersSection section={{
+  id: 'walk', title: 'Garden walk', headline: 'Explore the garden',
+  video: { src: '/media/walk.mp4', poster: '/images/walk.jpg', label: 'Garden tour', width: 1280, height: 720 },
+  chapters: [
+    { label: 'Entrance', start: 0 },
+    { label: 'Greenhouse', start: 6.5 },
+    { label: 'Orchard', start: 14 }
+  ],
+  autoplay: true, loop: true
+}} />`
     }
   ];
 </script>
 
 <script lang="ts">
-  import { HeadingSection, Section, CodeBlock } from '@page-sections/svelte';
+  import { HeadingSection, Section, CodeBlock, VideoChaptersSection } from '@page-sections/svelte';
+  import Scan from '@lucide/svelte/icons/scan';
+  import ZoomIn from '@lucide/svelte/icons/zoom-in';
+  import ZoomOut from '@lucide/svelte/icons/zoom-out';
+  import { clip } from '#lib/mediaExamples.js';
+
+  const chapterIcons = [Scan, ZoomIn, ZoomOut];
 
   import { base } from '#lib/paths.js';
   import ContentPage from '#lib/WebsitePage.svelte';
@@ -194,6 +217,68 @@
         The data discriminator is <code>video</code>. Native video has controls, playsinline and
         <code>preload=&quot;metadata&quot;</code>. There are no autoplay, loop, muted, arbitrary
         iframe attributes or custom-control props.
+      </p>
+    </div>
+  </Section>
+  <VideoChaptersSection
+    section={{
+      background: { color: 'standard', size: 'standard' },
+      id: 'chapters',
+      title: 'Video chapters',
+      headline: 'Video chapters',
+      description:
+        'Jump from the desk view to a close-up of the mouse, then pull back. Watch the progress bars as you play or scrub through the tour.',
+      actions: [
+        { label: 'Explore media examples', href: base + '/examples/media/', variant: 'primary' }
+      ],
+      video: clip('desk'),
+      chapters: [
+        { label: 'Overview', start: 0 },
+        { label: 'Close-up', start: 3 },
+        { label: 'Pull back', start: 6 }
+      ],
+      autoplay: true,
+      loop: true,
+      variant: 'content'
+    }}
+  >
+    {#snippet icon(_, index)}
+      {@const Icon = chapterIcons[index]}
+      <Icon size={20} aria-hidden="true" />
+    {/snippet}
+  </VideoChaptersSection>
+  <Section
+    section={{
+      background: { color: 'standard', size: 'standard' },
+      id: 'chapter-options',
+      title: 'Chapter options',
+      spacing: 'tight'
+    }}
+  >
+    <div class="prose">
+      <p>
+        Use <code>VideoChaptersSection</code> for a tour or tutorial where viewers may want to skip ahead.
+        Give each chapter a label and its start time in seconds, beginning at zero. The chapter list follows
+        the native player and shows progress as the video plays. Without JavaScript each entry links directly
+        to the corresponding time in the file.
+      </p>
+      <CodeBlock {...examples[1]} highlighted={data.highlights[1]} />
+      <p>
+        Add <code>description</code> and <code>actions</code> to place a summary next to the player
+        on wide screens and above it on smaller screens. The optional
+        <code>icon(chapter, index)</code>
+        snippet renders beside each label. Use <code>children</code> for extra content below the
+        tour. See
+        <a href={base + '/docs/reference/types/#video-chapters-section-data'}>
+          VideoChaptersSectionData
+        </a>
+        for all fields.
+      </p>
+      <p>
+        Both <code>autoplay</code> and <code>loop</code> default to false. Autoplay starts muted
+        when the video comes into view. Leaving the viewport or hiding the tab suspends playback.
+        Visitors who prefer reduced motion can start the video with a chapter or the player
+        controls. Use <code>type: 'videoChapters'</code> with the <code>Sections</code> renderer.
       </p>
     </div>
   </Section>
