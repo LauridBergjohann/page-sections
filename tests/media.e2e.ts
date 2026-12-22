@@ -3,6 +3,44 @@ import { test, expect, type Page } from '@playwright/test';
 const route = '/examples/media/';
 const previewGuide = '/docs/components/document-preview/';
 
+test('chapter controls respect reduced motion and track native seeks', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/sections/video/#chapters');
+  const video = page.locator('#chapters video');
+  const buttons = page.locator('#chapters .ps-video-chapters button');
+  await expect(buttons).toHaveCount(3);
+  await expect(video).toBeInViewport();
+  await expect(video).toHaveJSProperty('paused', true);
+  await buttons.last().press('Enter');
+  await expect(buttons.last()).toHaveAttribute('aria-current', 'step');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime >= 6)).toBe(true);
+  await video.evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 4.5; });
+  await expect(buttons.nth(1)).toHaveAttribute('aria-current', 'step');
+  await expect.poll(() => buttons.nth(1).evaluate(b => Number(getComputedStyle(b).getPropertyValue('--progress')))).toBeCloseTo(0.5);
+  await buttons.first().press('Space');
+  await expect(buttons.first()).toHaveAttribute('aria-current', 'step');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('chapter playback pauses offscreen and remembers a manual pause', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/sections/video/#chapters');
+  const video = page.locator('#chapters video');
+  await expect(video).toHaveJSProperty('paused', false);
+  await expect(video).toHaveJSProperty('muted', true);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(video).toHaveJSProperty('paused', true);
+  await video.scrollIntoViewIfNeeded();
+  await expect(video).toHaveJSProperty('paused', false);
+  await video.evaluate((v: HTMLVideoElement) => v.pause());
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(video).not.toBeInViewport();
+  await video.scrollIntoViewIfNeeded();
+  await expect(video).toBeInViewport();
+  await expect(video).toHaveJSProperty('paused', true);
+});
+
 test('document previews follow their own width and link state', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 940 });
   await page.goto(previewGuide);

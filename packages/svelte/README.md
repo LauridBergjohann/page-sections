@@ -27,7 +27,9 @@ Start with [Getting started](https://page-sections.bergjohann.com/getting-starte
 
 ## Components and atomic design
 
-Use atoms (PrimaryButton, SecondaryButton, IconButton, Chip, Tooltip, Heading, Image, Video), molecules (ButtonGroup, Card, Comparison, DocumentPreview, Popup), and organisms (Header, Footer, TimelineSection, MediaTextSection, ComparisonSection, Sections) independently or compose them. PageShell, ContentPage and the grid helpers provide page composition. The optional `/atoms`, `/molecules`, `/organisms` and `/layouts` subpaths group the same components.
+Use atoms (PrimaryButton, SecondaryButton, IconButton, Chip, Tooltip, Heading, Image, Video), molecules (ButtonGroup, Card, Comparison, DocumentPreview, Popup, Dialog), and organisms (Header, Footer, TimelineSection, MediaTextSection, ComparisonSection, VideoChaptersSection, Sections) independently or compose them. PageShell, ContentPage and the grid helpers provide page composition. The optional `/atoms`, `/molecules`, `/organisms` and `/layouts` subpaths group the same components.
+
+Bind [Dialog](https://page-sections.bergjohann.com/docs/components/dialog/) with `bind:open` and provide a title, message and at least one action. Each action closes the modal and can run an `onclick` callback. For multiple choices, mark the main action with `variant: 'primary'` so Enter selects it on opening. Use the optional `media` snippet for an image or video. Set `closable={false}` to require an action instead of allowing the close button, Escape or an outside click.
 
 Use [DocumentPreview](https://page-sections.bergjohann.com/docs/components/document-preview/) to show a cover and selected page images with a single optional link. [MediaTextSection](https://page-sections.bergjohann.com/sections/media-text/#document) accepts the same data alongside text and actions.
 
@@ -40,3 +42,22 @@ TimelineSection renders a proportional horizontal calendar with one shared, prio
 [Mozilla Public License 2.0](LICENSE). Attribution is retained in [NOTICE](NOTICE).
 
 FeatureSection presents centered icons, titles and descriptions using the CardGrid S/M/L spans. Every incomplete row is centered. Set iconTone to standard, muted (default) or primary using existing theme colors; optional href links the entire feature. Use type: features for JSON-driven Sections. See the [Features guide](https://page-sections.bergjohann.com/sections/features/).
+
+## Video chapters
+
+`VideoChaptersSection` combines a native HTML video with a chapter list. Supply start times in seconds, beginning at zero and increasing with each chapter. Each label links to its time fragment without JavaScript. After hydration, activating a chapter seeks and plays in place. Optional `description` and `actions` move beside the video on wide layouts. The optional `icon(chapter, index)` snippet adds a decorative icon and `children` renders below the list.
+
+```svelte
+<script lang="ts">
+  import { VideoChaptersSection } from '@page-sections/svelte';
+</script>
+
+<VideoChaptersSection section={{
+  id: 'tour', title: 'Product tour', headline: 'Explore the collection',
+  video: { src: '/tour.mp4', poster: '/tour.webp', label: 'A tour of the workshop', width: 1440, height: 720 },
+  chapters: [{ label: 'Workshop', start: 0 }, { label: 'Tools', start: 6.5 }],
+  autoplay: true, loop: true
+}} />
+```
+
+Autoplay and looping are opt-in. Automatic playback starts muted when the video is visible and pauses outside the viewport or in a hidden tab. Visitors who prefer reduced motion can start playback using the native controls or a chapter. For data-driven pages, use `type: 'videoChapters'` with `Sections`.

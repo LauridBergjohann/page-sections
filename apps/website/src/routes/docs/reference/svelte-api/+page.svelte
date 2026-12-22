@@ -85,6 +85,10 @@
               <td><code>Popup</code></td><td>
                 Shared floating panel; optional title, bindable open.
               </td><td><a href={base + '/docs/components/popup/'}>Popup</a></td>
+            </tr><tr>
+              <td><code>Dialog</code></td><td>
+                Modal with bindable open, title, message, optional media and actions.
+              </td><td><a href={base + '/docs/components/dialog/'}>Dialog</a></td>
             </tr>
             <tr>
               <td><code>ContentPage</code></td>
@@ -193,6 +197,11 @@
               <td><code>VideoSection</code></td>
               <td>HTML5/YouTube with optional text; section</td>
               <td><a href={base + '/sections/video/'}>VideoSection</a></td>
+            </tr>
+            <tr>
+              <td><code>VideoChaptersSection</code></td>
+              <td>Native video with chapter navigation and progress</td>
+              <td><a href={base + '/sections/video/#chapters'}>Video chapters</a></td>
             </tr>
             <tr>
               <td><code>FeatureSection</code></td><td>

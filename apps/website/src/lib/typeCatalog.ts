@@ -498,6 +498,20 @@ export const typeDocuments = [
       'Shared section metadata plus categories on a horizontal proportional date scale with a shared priority-ordered track pool, zoom, filters and category-local clusters. Direction defaults to ascending, axisPosition to bottom and stageWidth to contained. Full stage width also sets background.size to full while preserving its color, and is recommended only without side navigation. Initial scale is clamped to the full-timeline fit minimum. Open-ended periods use end, referenceDate, or the SSR render date reused during hydration.'
   },
   {
+    title: 'VideoChapter',
+    href: '/docs/reference/types/#video-chapter',
+    group: 'Data types',
+    description:
+      'A visible chapter label and a start time in seconds. The first chapter starts at zero. Each following start must be later than the previous one.'
+  },
+  {
+    title: 'VideoChaptersSectionData',
+    href: '/docs/reference/types/#video-chapters-section-data',
+    group: 'Data types',
+    description:
+      'A native video with a poster, accessible label and chapter navigation. Optional description and actions appear beside the player on wide screens. Autoplay and looping default to false.'
+  },
+  {
     title: 'VideoData',
     href: '/docs/reference/types/#video-data',
     group: 'Data types',

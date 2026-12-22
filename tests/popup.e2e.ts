@@ -2,6 +2,61 @@ import { expect, test, type Locator } from '@playwright/test';
 
 const route = '/docs/design-system/responsive-layout/';
 
+test('a centered dialog stays modal on scroll and restores focus on dismissal', async ({ page }) => {
+  await page.goto('/docs/components/dialog/');
+  const trigger = page.getByRole('button', { name: 'Choose cover' });
+  const dialog = page.getByRole('dialog', { name: 'Use this cover?' });
+  await trigger.click();
+  await expect(dialog).toBeFocused();
+  await expect(dialog.getByRole('img')).toBeVisible();
+  await expect(dialog).toHaveAccessibleDescription('This photo will appear at the top of your story.');
+  expect(await dialog.evaluate(el => getComputedStyle(el, '::backdrop').backdropFilter)).toBe('blur(3px)');
+  await page.evaluate(() => window.scrollBy(0, 250));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const box = (await dialog.boundingBox())!;
+    expect(box.x + box.width / 2).toBeCloseTo(width / 2, 0);
+    expect(box.y + box.height / 2).toBeCloseTo(400, 0);
+    expect(box.width).toBeLessThan(width);
+  }
+  await dialog.getByRole('heading').click();
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await dialog.getByRole('button', { name: 'Close dialog' }).click();
+  await expect(trigger).toBeFocused();
+  await trigger.press('Enter');
+  await expect(dialog).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Cover selected.', { exact: true })).toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test('a required decision ignores outside clicks and Escape but preserves button keys', async ({ page }) => {
+  await page.goto('/docs/components/dialog/');
+  const trigger = page.getByRole('button', { name: 'Require a choice' });
+  const dialog = page.getByRole('dialog', { name: 'Save your draft?' });
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button')).toHaveCount(2);
+  await page.mouse.click(5, 5);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Keep editing' }).press('Enter');
+  await expect(page.getByText('Editing continues.')).toBeVisible();
+  await trigger.click();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Draft saved.')).toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
 test('native scrollbars and idle search follow the selected theme, independent of the OS', async ({ page }) => {
   await page.setViewportSize({ width: 720, height: 900 });
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });

@@ -195,6 +195,20 @@ export type HeroSectionData = SectionDefinition & { type: 'hero'; size?: CardSiz
 export type RichTextSectionData = SectionDefinition & RichTextContentData & { type: 'richText' };
 export interface PanelSectionData extends SectionDefinition { type: 'panel'; blocks: RichTextBlock[]; tone?: SurfaceTone; actions?: ContentAction[] }
 export interface ImageSectionData extends SectionDefinition { type: 'image'; image: ImageData; description?: string; imageSide?: 'left' | 'right' }
+/** Start time in seconds, measured from the beginning of the video. */
+export interface VideoChapter { label: string; start: number }
+export interface VideoChaptersSectionData extends SectionDefinition {
+  type: 'videoChapters';
+  video: VideoSource & { poster: string; label: string };
+  /** Start at zero and list chapters in strictly increasing order. */
+  chapters: readonly VideoChapter[];
+  /** Optional copy and links sit beside the player on wide layouts. */
+  description?: string;
+  actions?: ContentAction[];
+  /** Start muted when visible, respecting reduced motion. Defaults to false. */
+  autoplay?: boolean;
+  loop?: boolean;
+}
 export interface VideoSectionData extends SectionDefinition { type: 'video'; video: VideoData; description?: string; videoSide?: 'left' | 'right' }
 /** Circle colors reuse section surfaces or the primary-button foreground/background. */
 export type FeatureIconTone = SurfaceTone | 'primary';
@@ -204,7 +218,7 @@ export interface CardGridSectionData extends SectionDefinition { type: 'cardGrid
 export interface CarouselSectionData extends SectionDefinition { type: 'carousel'; list: CardItem[]; cardSize?: CardSize; cardShadow?: boolean; cardTone?: SurfaceTone; mediaAspect?: CardMediaAspect; mediaFit?: CardMediaFit; mediaHoverZoom?: boolean; contentPlacement?: CardContentPlacement; textTone?: CardTextTone; textAlign?: 'start' | 'center'; controls?: boolean; initialItemKey?: string }
 export interface GridSectionData extends SectionDefinition { type: 'grid'; blocks: { id: string; span?: ContentSpan; sections: SectionData[] }[] }
 /** Extend this map by module augmentation. Models remain JSON data; renderers are separate. */
-export interface SectionTypeMap { heading: HeadingSectionData; hero: HeroSectionData; richText: RichTextSectionData; panel: PanelSectionData; image: ImageSectionData; video: VideoSectionData; mediaText: MediaTextSectionData; comparison: ComparisonSectionData; features: FeatureSectionData; cardGrid: CardGridSectionData; carousel: CarouselSectionData; grid: GridSectionData; code: CodeSectionData; timeline: TimelineSectionData }
+export interface SectionTypeMap { heading: HeadingSectionData; hero: HeroSectionData; richText: RichTextSectionData; panel: PanelSectionData; image: ImageSectionData; video: VideoSectionData; videoChapters: VideoChaptersSectionData; mediaText: MediaTextSectionData; comparison: ComparisonSectionData; features: FeatureSectionData; cardGrid: CardGridSectionData; carousel: CarouselSectionData; grid: GridSectionData; code: CodeSectionData; timeline: TimelineSectionData }
 export type SectionData = SectionTypeMap[keyof SectionTypeMap];
 export interface PageData extends ContentPageData { sections: SectionData[] }
 export interface MenuItem { id: string; label: string; href: string; current?: boolean; active?: boolean; icon?: string; children?: MenuItem[] }

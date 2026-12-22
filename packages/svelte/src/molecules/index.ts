@@ -3,6 +3,7 @@ export { default as Comparison } from '../Comparison.svelte';
 export { default as DocumentPreview } from '../DocumentPreview.svelte';
 export { default as Card } from '../Card.svelte';
 export { default as Popup } from '../Popup.svelte';
+export { default as Dialog, type DialogAction } from '../Dialog.svelte';
 export { default as Actions } from '../Actions.svelte';
 export { default as Breadcrumbs } from '../Breadcrumbs.svelte';
 export { default as CodeBlock } from '../CodeBlock.svelte';

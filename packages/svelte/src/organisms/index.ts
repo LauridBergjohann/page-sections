@@ -9,6 +9,7 @@ export { default as RichTextSection } from '../RichTextSection.svelte';
 export { default as PanelSection } from '../PanelSection.svelte';
 export { default as ImageSection } from '../ImageSection.svelte';
 export { default as VideoSection } from '../VideoSection.svelte';
+export { default as VideoChaptersSection } from '../VideoChaptersSection.svelte';
 export { default as MediaTextSection } from '../MediaTextSection.svelte';
 export { default as ComparisonSection } from '../ComparisonSection.svelte';
 export { default as CardGridSection } from '../CardGridSection.svelte';
