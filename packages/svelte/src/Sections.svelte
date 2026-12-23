@@ -9,6 +9,7 @@
   import PanelSection from './PanelSection.svelte';
   import ImageSection from './ImageSection.svelte';
   import MediaTextSection from './MediaTextSection.svelte';
+  import MediaGridSection from './MediaGridSection.svelte';
   import ComparisonSection from './ComparisonSection.svelte';
   import VideoChaptersSection from './VideoChaptersSection.svelte';
   import VideoSection from './VideoSection.svelte';
@@ -36,6 +37,7 @@
   {:else if section.type === 'videoChapters'}<VideoChaptersSection {section} />
   {:else if section.type === 'video'}<VideoSection {section} />
   {:else if section.type === 'mediaText'}<MediaTextSection {section} />
+  {:else if section.type === 'mediaGrid'}<MediaGridSection {section} />
   {:else if section.type === 'comparison'}<ComparisonSection {section} />
   {:else if section.type === 'features'}<FeatureSection {section} list={section.list} featureSize={section.featureSize} iconTone={section.iconTone} />
   {:else if section.type === 'cardGrid'}<CardGridSection {section} list={section.list} cardSize={section.cardSize} cardShadow={section.cardShadow} cardTone={section.cardTone} mediaAspect={section.mediaAspect} mediaFit={section.mediaFit} mediaHoverZoom={section.mediaHoverZoom} contentPlacement={section.contentPlacement} textTone={section.textTone} itemSpan={section.itemSpan} textAlign={section.textAlign} />

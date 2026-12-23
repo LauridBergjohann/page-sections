@@ -116,6 +116,22 @@ export interface MediaTextSectionData extends SectionDefinition {
   content?: RichTextContentData;
   actions?: ContentAction[];
 }
+export interface MediaGridItem {
+  id: string;
+  media?: SectionMedia;
+  eyebrow?: string;
+  headline?: string;
+  introduction?: string;
+  content?: RichTextContentData;
+  actions?: ContentAction[];
+}
+export interface MediaGridSectionData extends SectionDefinition {
+  type: 'mediaGrid';
+  items: MediaGridItem[];
+  itemSpan?: ContentSpan;
+  mediaAspect?: CardMediaAspect;
+  mediaFit?: CardMediaFit;
+}
 export interface ComparisonView { label: string; image: ImageData }
 export interface ComparisonData {
   a: ComparisonView;
@@ -229,7 +245,7 @@ export interface CardGridSectionData extends SectionDefinition { type: 'cardGrid
 export interface CarouselSectionData extends SectionDefinition { type: 'carousel'; list: CardItem[]; cardSize?: CardSize; cardShadow?: boolean; cardTone?: SurfaceTone; mediaAspect?: CardMediaAspect; mediaFit?: CardMediaFit; mediaHoverZoom?: boolean; contentPlacement?: CardContentPlacement; textTone?: CardTextTone; textAlign?: 'start' | 'center'; controls?: boolean; initialItemKey?: string }
 export interface GridSectionData extends SectionDefinition { type: 'grid'; blocks: { id: string; span?: ContentSpan; sections: SectionData[] }[] }
 /** Extend this map by module augmentation. Models remain JSON data; renderers are separate. */
-export interface SectionTypeMap { heading: HeadingSectionData; hero: HeroSectionData; richText: RichTextSectionData; panel: PanelSectionData; image: ImageSectionData; video: VideoSectionData; videoChapters: VideoChaptersSectionData; mediaText: MediaTextSectionData; comparison: ComparisonSectionData; features: FeatureSectionData; cardGrid: CardGridSectionData; carousel: CarouselSectionData; grid: GridSectionData; code: CodeSectionData; timeline: TimelineSectionData }
+export interface SectionTypeMap { heading: HeadingSectionData; hero: HeroSectionData; richText: RichTextSectionData; panel: PanelSectionData; image: ImageSectionData; video: VideoSectionData; videoChapters: VideoChaptersSectionData; mediaText: MediaTextSectionData; mediaGrid: MediaGridSectionData; comparison: ComparisonSectionData; features: FeatureSectionData; cardGrid: CardGridSectionData; carousel: CarouselSectionData; grid: GridSectionData; code: CodeSectionData; timeline: TimelineSectionData }
 export type SectionData = SectionTypeMap[keyof SectionTypeMap];
 export interface PageData extends ContentPageData { sections: SectionData[] }
 export interface MenuItem { id: string; label: string; href: string; current?: boolean; active?: boolean; icon?: string; children?: MenuItem[] }
