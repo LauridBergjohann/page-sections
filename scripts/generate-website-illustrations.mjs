@@ -163,6 +163,11 @@ const scenes = {
       lines(446, 197, 215, 5) +
       line(446, 335, 145, '#007b5e')
   },
+  'media-grid': {
+    title: 'Two stories with a photograph above each headline',
+    art: [100, 415].map(x => landscape(x, 100, 285, 172) +
+      line(x, 295, 211, '#185b48', 15) + lines(x, 330, 285)).join('')
+  },
   'media-text': {
     title: 'An editorial heading, text and two actions beside a video',
     art:
@@ -309,6 +314,7 @@ const artBounds = {
   'headings': [111, 135, 575, 251],
   'hero': [92, 100, 616, 308],
   'image': [106, 126, 555, 246],
+  'media-grid': [100, 100, 600, 282],
   'media-text': [100, 126, 600, 246],
   'panel': [114, 116, 572, 278],
   'rich-text': [122, 120, 530, 286],

@@ -142,6 +142,11 @@
               <td><a href={base + '/sections/rich-text/'}>RichTextSection</a></td>
             </tr>
             <tr>
+              <td><code>ItemList</code></td>
+              <td>Rows with optional quantities and descriptions. Requires items.</td>
+              <td><a href={base + '/docs/components/item-list/'}>ItemList</a></td>
+            </tr>
+            <tr>
               <td><code>RichTextContent</code></td>
               <td>Text without a section wrapper; content</td>
               <td><a href={base + '/sections/rich-text/'}>RichTextSection</a></td>
@@ -185,6 +190,10 @@
               </td><td>
                 <a href={base + '/docs/components/document-preview/'}>DocumentPreview</a>
               </td>
+            </tr><tr>
+              <td><code>MediaGridSection</code></td>
+              <td>Editorial entries in a responsive grid. Requires section with items.</td>
+              <td><a href={base + '/sections/media-grid/'}>MediaGridSection</a></td>
             </tr><tr>
               <td><code>MediaTextSection</code></td><td>
                 Section with a medium, copy, children and actions
@@ -301,9 +310,10 @@
         menu/brand/left/right/tools/settingsIcon/menuIcon snippets. Card has
         media(item)/surface(item)/children(item); the collections have
         media(item)/itemContent(item). CardGridSection also has surface(item) and a complete
-        card(item, configuration) replacement. Generic item subtypes are preserved. Section,
-        ContentPage, PageShell, ContentGrid, ContentBlock, SectionSurfaceGroup, HeroSection,
-        ImageSection, MediaTextSection and VideoSection accept ordinary children snippets.
+        card(item, configuration) replacement. Generic item subtypes are preserved. MediaGridSection
+        calls media(item) for entries without a supplied medium. Section, ContentPage, PageShell,
+        ContentGrid, ContentBlock, SectionSurfaceGroup, HeroSection, ImageSection, MediaTextSection
+        and VideoSection accept ordinary children snippets.
       </p>
       <p>
         RichTextSection and Sections have no children prop. Section forwards ordinary HTMLElement

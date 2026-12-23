@@ -71,6 +71,7 @@
         <li><a href={base + '/docs/page-layout/breadcrumbs/'}>Breadcrumbs</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>CodeBlock</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>RichTextContent</a></li>
+        <li><a href={base + '/docs/components/item-list/'}>ItemList</a></li>
         <li><a href={base + '/docs/reference/svelte-api/'}>ContentPanel</a></li>
         <li><a href={base + '/docs/page-layout/header/'}>MainMenu</a></li>
         <li><a href={base + '/docs/page-layout/header/'}>SidebarNavigation</a></li>
@@ -100,6 +101,7 @@
         <li><a href={base + '/sections/'}>PanelSection</a></li>
         <li><a href={base + '/sections/'}>ImageSection</a></li>
         <li><a href={base + '/sections/media-text/'}>MediaTextSection</a></li>
+        <li><a href={base + '/sections/media-grid/'}>MediaGridSection</a></li>
         <li><a href={base + '/sections/'}>VideoSection</a></li>
         <li><a href={base + '/sections/video/#chapters'}>VideoChaptersSection</a></li>
         <li><a href={base + '/sections/comparison/'}>ComparisonSection</a></li>

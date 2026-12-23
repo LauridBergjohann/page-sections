@@ -3,6 +3,97 @@ import { test, expect, type Page } from '@playwright/test';
 const route = '/examples/media/';
 const previewGuide = '/docs/components/document-preview/';
 
+test('MediaGrid stacks below 840px and keeps equal image frames', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('pageerror', error => problems.push(error.message));
+  page.on('console', message => {
+    if (/hydration|mismatch/i.test(message.text())) problems.push(message.text());
+  });
+  await page.goto('/sections/media-grid/');
+  await expect(page.locator('[aria-label="Appearance"] button').first()).toBeEnabled();
+  for (const width of [390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [first, second] = await page.locator('#preview img').evaluateAll(nodes =>
+      nodes.map(node => node.getBoundingClientRect().toJSON()));
+    expect(first.y === second.y).toBe(width >= 840);
+    expect(first.height).toBeCloseTo(first.width / 1.5, 0);
+    expect(first.height).toBeCloseTo(second.height, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  expect(problems).toEqual([]);
+});
+
+test('MediaGrid responds to container width and starts a short row at the left', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/sections/media-grid/');
+  await expect(page.locator('[aria-label="Appearance"] button').first()).toBeEnabled();
+  const entries = page.locator('#preview .ps-media-grid-entry');
+  const positions = () => entries.evaluateAll(nodes => nodes.map(node => {
+    const { x, y } = node.getBoundingClientRect();
+    return { x, y };
+  }));
+  await expect(entries).toHaveCount(4);
+  await page.getByRole('button', { name: 'Three columns' }).click();
+  await expect.poll(async () => {
+    const items = await positions();
+    return items.filter(p => p.y === items[0].y).length;
+  }).toBe(3);
+  const [a, , c, d] = await positions();
+  expect(c.x).toBeGreaterThan(a.x);
+  expect(d.x).toBe(a.x);
+  expect(d.y).toBeGreaterThan(a.y);
+  await page.locator('#preview').evaluate(el => el.style.width = '560px');
+  const narrow = await positions();
+  expect(narrow.every(p => p.x === narrow[0].x)).toBe(true);
+  expect(narrow[1].y).toBeGreaterThan(narrow[0].y);
+});
+
+test('direct links keep grid headings below the fixed website header', async ({ page }) => {
+  for (const width of [390, 1700]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/sections/media-grid/#preview');
+    await expect(page.locator('[aria-label="Appearance"] button').first()).toBeEnabled();
+    const header = await page.locator('.website-header .header').boundingBox();
+    const heading = page.locator('#preview h2');
+    await expect(heading).toBeInViewport();
+    expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+  }
+});
+
+test('mixed media keeps controls, image fit and headings aligned', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/sections/media-grid/#mixed');
+  const mixed = page.locator('#mixed');
+  const image = mixed.locator('picture img');
+  await expect(image).toHaveCSS('object-fit', 'contain');
+  const frame = await image.boundingBox();
+  expect(frame!.width / frame!.height).toBeCloseTo(4 / 3);
+  const video = mixed.locator('video');
+  await expect(video).toHaveJSProperty('controls', true);
+  const player = await video.boundingBox();
+  expect(player!.width / player!.height).toBeCloseTo(1.44);
+  const headings = await mixed.locator('h3').evaluateAll(nodes =>
+    nodes.map(node => node.getBoundingClientRect().top));
+  expect(headings).toHaveLength(3);
+  expect(new Set(headings).size).toBe(1);
+  await mixed.getByRole('link', { name: 'Open the film' }).press('Tab');
+  const manual = mixed.getByRole('link', { name: /assembly instructions/ });
+  await expect(manual).toBeFocused();
+  await expect(manual).toHaveAttribute('href', '/documents/montage.pdf');
+});
+
+test('ItemList lines up mixed quantities without prose indents', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/docs/components/item-list/');
+  const list = page.locator('#standalone .ps-item-list');
+  const starts = await list.locator('.detail').evaluateAll(nodes =>
+    nodes.map(node => node.getBoundingClientRect().left));
+  expect(starts).toHaveLength(3);
+  expect(new Set(starts).size).toBe(1);
+  await expect(list).toHaveCSS('list-style-type', 'none');
+  await expect(list).toHaveCSS('padding-left', '0px');
+});
+
 test('chapter controls respect reduced motion and track native seeks', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -275,6 +366,14 @@ test.describe('mobile', () => {
 });
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  test('MediaGrid and ItemList retain their content in static HTML', async ({ page }) => {
+    await page.goto('/sections/media-grid/');
+    await expect(page.locator('#preview h3')).toHaveCount(4);
+    await expect(page.locator('#mixed .ps-document-preview')).toHaveAttribute('href', '/documents/montage.pdf');
+    await page.goto('/docs/components/item-list/');
+    await expect(page.locator('#standalone .quantity')).toHaveText(['1×', '12×']);
+    await expect(page.locator('#standalone li')).toHaveCount(3);
+  });
   test('the magazine and manual retain their pages and native links', async ({ page }) => {
     await page.goto(previewGuide);
     for (const id of ['publication', 'manual']) {

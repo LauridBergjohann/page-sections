@@ -8,6 +8,12 @@ export const sectionCatalog = [
     description: 'Reveal changes between two photographs with a slider or toggle.'
   },
   {
+    slug: 'media-grid',
+    title: 'MediaGrid',
+    icon: 'grid',
+    description: 'Place stories side by side with a photo, video or document above each one.'
+  },
+  {
     slug: 'media-text',
     title: 'MediaText',
     icon: 'layout-template',
@@ -97,7 +103,7 @@ export const nextStepCards = [
   {
     id: 'add-sections',
     title: 'Add Sections',
-    description: 'Choose from thirteen composable section types.',
+    description: 'Choose from fourteen composable section types.',
     href: '/sections/'
   },
   {

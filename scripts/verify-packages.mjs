@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, cpSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, cpSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -72,6 +72,10 @@ const html = readFileSync(join(consumer, 'dist/index.html'), 'utf8');
 for (const text of ['href="#browse"', 'data-ps-section="collection"', 'data-ps-section="browse"', 'aria-label="On this page"', 'Independent studio', 'mailto:hello@example.com', 'Independent feature', 'Centered without browser scripts.', 'data-icon-tone="primary"', 'Readable copy', 'data-content-placement="overlay"', 'data-text-tone="dark"']) assert(html.includes(text), `Consumer SSR missing ${text}`);
 assert(existsSync(join(consumer, 'node_modules/@page-sections/core/dist/index.js')));
 assert(html.includes('const independent = true;'), 'Consumer SSR missing code section');
+assert(html.includes('ps-media-grid-entry') && html.match(/1×/g)?.length === 2, 'Consumer SSR missing grid or lists');
+const assets = join(consumer, 'dist/assets');
+const css = readdirSync(assets).filter(name => name.endsWith('.css')).map(name => readFileSync(join(assets, name), 'utf8')).join('\n');
+for (const selector of ['.ps-item-list', '.ps-media-grid-entry']) assert(css.includes(selector), `Missing consumer CSS for ${selector}`);
 assert(html.includes('data-align="center"'), 'Consumer SSR missing heading alignment');
 assert(html.includes('data-event="launch"') && html.includes('Independent timeline'), 'Consumer SSR missing timeline section');
 assert(html.includes('href="/launch.pdf"') && html.includes('href="/maintenance.webm"'), 'Consumer SSR missing timeline media links');

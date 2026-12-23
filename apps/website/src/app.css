@@ -14,6 +14,8 @@ body {
 }
 .ps-shell {
   min-height: 100vh;
+  /* The website keeps its header fixed when following section links. */
+  --ps-scroll-offset: calc(var(--ps-nav-height) + 1rem);
   --ps-shadow-size: 1;
   --ps-shadow-intensity: 1;
   background: var(--ps-background);

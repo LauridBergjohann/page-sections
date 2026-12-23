@@ -52,6 +52,8 @@
   li + li {
     border-block-start: 1px solid var(--ps-border);
   }
+  li:first-child { padding-block-start: 0; }
+  li:last-child { padding-block-end: 0; }
   .quantity {
     color: var(--ps-accent);
     font-weight: 650;

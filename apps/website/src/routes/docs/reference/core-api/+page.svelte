@@ -684,6 +684,19 @@ console.log(background.cssBackground);`
             <tr>
               <td>
                 <code>
+                  <a href={base + '/docs/reference/types/#media-grid-section-data'}>
+                    MediaGridSectionData
+                  </a>
+                </code>,
+                <code>
+                  <a href={base + '/docs/reference/types/#media-grid-item'}>MediaGridItem</a>
+                </code>
+              </td>
+              <td><a href={base + '/sections/media-grid/'}>Editorial media grids</a></td>
+            </tr>
+            <tr>
+              <td>
+                <code>
                   <a href={base + '/docs/reference/types/#media-text-section-data'}>
                     MediaTextSectionData
                   </a>
@@ -821,7 +834,15 @@ console.log(background.cssBackground);`
         <li>
           <code><a href={base + '/docs/reference/types/#rich-text-block'}>RichTextBlock</a></code>:
           paragraph (text, optional variant default/lead/muted), address (name, lines), list (items,
-          optional ordered), panel (optional title/tone/actions, blocks). Panels can nest.
+          optional ordered), itemList (items), panel (optional title/tone/actions, blocks). Panels
+          can nest.
+        </li>
+        <li>
+          <code><a href={base + '/docs/reference/types/#item-list-block'}>ItemListBlock</a></code>
+          groups
+          <code><a href={base + '/docs/reference/types/#item-list-item'}>ItemListItem</a></code>
+          rows with optional quantities and descriptions. See
+          <a href={base + '/docs/components/item-list/'}>ItemList</a>.
         </li>
         <li>
           <code>
