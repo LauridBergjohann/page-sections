@@ -15,7 +15,18 @@ export type InlineRun =
   | { type: 'link'; text: string; href: string }
   | { type: 'break' };
 export interface ContentAction { label: string; href: string; variant?: 'primary' | 'secondary' | 'text' }
+export interface ItemListItem {
+  id: string;
+  quantity?: number;
+  title: string;
+  description?: string;
+}
+export interface ItemListBlock {
+  type: 'itemList';
+  items: ItemListItem[];
+}
 export type RichTextBlock =
+  | ItemListBlock
   | { type: 'paragraph'; text: InlineText; variant?: 'default' | 'lead' | 'muted' }
   | { type: 'address'; name: string; lines: InlineText[] }
   | { type: 'list'; items: InlineText[]; ordered?: boolean }
