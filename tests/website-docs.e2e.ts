@@ -186,10 +186,11 @@ test('section and homepage illustrations use tightly cropped art without applica
   await page.goto('/sections/');
   const sources = await page.locator('#section-catalog img').evaluateAll(images => images.map(image => image.getAttribute('src')!));
   expect(sources).toContain('/illustrations/comparison.svg');
+  expect(sources).toContain('/illustrations/media-grid.svg');
   expect(sources).toContain('/illustrations/media-text.svg');
   await page.goto('/');
   sources.push(...await page.locator('#features img, #explore img').evaluateAll(images => images.map(image => image.getAttribute('src')!)));
-  expect(sources.length).toBe(16);
+  expect(sources.length).toBe(17);
   for (const src of sources) {
     const response=await request.get(src);
     const svg=await response.text();
@@ -349,7 +350,7 @@ test('visual guides and ready-made catalog remain useful without JavaScript', as
   await expect(page.getByRole('figure',{name:'Seven viewport sizes from phone to wide desktop'})).toContainText('Wide desktop');
   await expect(page.locator('#every-screen svg')).toHaveCount(7);
   await page.goto('/docs/building-blocks/section/');
-  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(13);
+  await expect(page.locator('#section-catalog .ps-card')).toHaveCount(14);
   await page.goto('/docs/page-layout/header/');
   await expect(page.getByRole('figure',{name:'Page anatomy'})).toBeVisible();
   await expect(page.getByLabel('Preview viewport')).toBeDisabled();

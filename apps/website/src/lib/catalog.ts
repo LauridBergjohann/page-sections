@@ -164,6 +164,13 @@ export const documents = [
     category: ''
   },
   {
+    title: 'ItemList',
+    href: '/docs/components/item-list/',
+    description: 'List equipment and quantities, on their own or in structured rich text.',
+    group: 'Components',
+    category: ''
+  },
+  {
     title: 'DocumentPreview',
     href: '/docs/components/document-preview/',
     description:
@@ -327,6 +334,14 @@ export const documents = [
     description: 'Reveal changes between two photographs with a slider or toggle.',
     group: 'Sections',
     category: 'Media'
+  },
+  {
+    title: 'MediaGrid',
+    href: '/sections/media-grid/',
+    description:
+      'MediaGridSection pairs images, videos and documents with independent stories and actions.',
+    group: 'Sections',
+    category: 'Collections'
   },
   {
     title: 'MediaText',

@@ -269,6 +269,22 @@ declare module '@page-sections/core' {
             </tr><tr>
               <td>
                 <code>
+                  <a href={base + '/docs/reference/types/#media-grid-section-data'}>
+                    MediaGridSectionData
+                  </a>
+                </code>
+                / <code>mediaGrid</code>
+              </td>
+              <td>
+                Required <code>
+                  items: <a href={base + '/docs/reference/types/#media-grid-item'}>
+                    MediaGridItem
+                  </a>[]
+                </code>. Optional itemSpan, mediaAspect and mediaFit.
+              </td>
+            </tr><tr>
+              <td>
+                <code>
                   <a href={base + '/docs/reference/types/#media-text-section-data'}>
                     MediaTextSectionData
                   </a>

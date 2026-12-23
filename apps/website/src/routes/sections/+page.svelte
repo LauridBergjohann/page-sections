@@ -17,7 +17,7 @@
       headingLevel: 1,
       headingSize: 'l',
       introduction:
-        'Thirteen building blocks for your content. Pick a section, try its live example and explore the details.',
+        'Fourteen building blocks for your content. Pick a section, try its live example and explore the details.',
       background: { color: 'standard', size: 'standard' }
     }}
   />

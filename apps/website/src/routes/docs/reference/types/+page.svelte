@@ -137,10 +137,18 @@
           <li><a href={base + '/docs/reference/types/#image-section-data'}>ImageSectionData</a></li>
           <li><a href={base + '/docs/reference/types/#inline-run'}>InlineRun</a></li>
           <li><a href={base + '/docs/reference/types/#inline-text'}>InlineText</a></li>
+          <li><a href={base + '/docs/reference/types/#item-list-block'}>ItemListBlock</a></li>
+          <li><a href={base + '/docs/reference/types/#item-list-item'}>ItemListItem</a></li>
           <li><a href={base + '/docs/reference/types/#layout-card-size'}>LayoutCardSize</a></li>
           <li><a href={base + '/docs/reference/types/#layout-insets'}>LayoutInsets</a></li>
           <li><a href={base + '/docs/reference/types/#layout-rect'}>LayoutRect</a></li>
           <li><a href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a></li>
+          <li><a href={base + '/docs/reference/types/#media-grid-item'}>MediaGridItem</a></li>
+          <li>
+            <a href={base + '/docs/reference/types/#media-grid-section-data'}>
+              MediaGridSectionData
+            </a>
+          </li>
           <li>
             <a href={base + '/docs/reference/types/#media-text-section-data'}>
               MediaTextSectionData
@@ -2694,6 +2702,108 @@
   </Section>
   <Section
     section={{
+      id: 'item-list-block',
+      title: 'ItemListBlock',
+      headline: 'ItemListBlock',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        An itemList inside structured rich text. It uses the same rows as the standalone ItemList
+        component.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#item-list-block'}>ItemListBlock</a
+            > &#123;
+  type: 'itemList';
+  items: <a href={base + '/docs/reference/types/#item-list-item'}>ItemListItem</a>[];
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>type</code></td><td><code>'itemList'</code></td><td>Required</td><td>
+                Discriminator selecting this content variant.
+              </td>
+            </tr>
+            <tr>
+              <td><code>items</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#item-list-item'}>ItemListItem</a>[]
+                </code>
+              </td><td>Required</td><td>Rows in reading order. An empty array renders no list.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'item-list-item',
+      title: 'ItemListItem',
+      headline: 'ItemListItem',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>One row with a stable id, a plain text title and an optional quantity and description.</p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#item-list-item'}>ItemListItem</a
+            > &#123;
+  id: string;
+  quantity?: number;
+  title: string;
+  description?: string;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>id</code></td><td><code>string</code></td><td>Required</td><td>
+                Stable identity for this entry.
+              </td>
+            </tr>
+            <tr>
+              <td><code>quantity</code></td><td><code>number</code></td><td>Optional</td><td>
+                A number followed by ×. Zero is visible. Omit this field to leave the quantity
+                blank.
+              </td>
+            </tr>
+            <tr>
+              <td><code>title</code></td><td><code>string</code></td><td>Required</td><td>
+                Human-readable title.
+              </td>
+            </tr>
+            <tr>
+              <td><code>description</code></td><td><code>string</code></td><td>Optional</td><td>
+                Optional accompanying text.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
       id: 'layout-card-size',
       title: 'LayoutCardSize',
       headline: 'LayoutCardSize',
@@ -2882,6 +2992,178 @@
               <td><code>corner</code></td><td>
                 <code>'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'</code>
               </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'media-grid-item',
+      title: 'MediaGridItem',
+      headline: 'MediaGridItem',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        One editorial entry. Media, heading, introduction, rich text and actions are optional. Only
+        links and interactive media receive focus.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#media-grid-item'}>MediaGridItem</a
+            > &#123;
+  id: string;
+  media?: <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>;
+  eyebrow?: string;
+  headline?: string;
+  introduction?: string;
+  content?: <a href={base + '/docs/reference/types/#rich-text-content-data'}>RichTextContentData</a
+            >;
+  actions?: <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[];
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>id</code></td><td><code>string</code></td><td>Required</td><td>
+                Stable identity for this entry.
+              </td>
+            </tr>
+            <tr>
+              <td><code>media</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
+                </code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>eyebrow</code></td><td><code>string</code></td><td>Optional</td><td>
+                Short text displayed above the heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>headline</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>introduction</code></td><td><code>string</code></td><td>Optional</td><td>
+                Supporting text beneath the heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>content</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#rich-text-content-data'}>
+                    RichTextContentData
+                  </a>
+                </code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>actions</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[]
+                </code>
+              </td><td>Optional</td><td>Link actions in display order.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'media-grid-section-data',
+      title: 'MediaGridSectionData',
+      headline: 'MediaGridSectionData',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        A mediaGrid arranges independent entries under one optional section heading. Entries share
+        image proportions and responsive column widths.
+      </p>
+      <p>
+        Also includes the fields of <code>
+          <a href={base + '/docs/reference/types/#section-definition'}>SectionDefinition</a>
+        </code>. Follow these links for inherited fields.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#media-grid-section-data'}
+              >MediaGridSectionData</a
+            > extends <a href={base + '/docs/reference/types/#section-definition'}
+              >SectionDefinition</a
+            > &#123;
+  type: 'mediaGrid';
+  items: <a href={base + '/docs/reference/types/#media-grid-item'}>MediaGridItem</a>[];
+  itemSpan?: <a href={base + '/docs/reference/types/#content-span'}>ContentSpan</a>;
+  mediaAspect?: <a href={base + '/docs/reference/types/#card-media-aspect'}>CardMediaAspect</a>;
+  mediaFit?: <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>type</code></td><td><code>'mediaGrid'</code></td><td>Required</td><td>
+                Discriminator selecting this content variant.
+              </td>
+            </tr>
+            <tr>
+              <td><code>items</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#media-grid-item'}>MediaGridItem</a>[]
+                </code>
+              </td><td>Required</td><td>
+                Entries in reading order. Give each entry a unique id within the grid.
+              </td>
+            </tr>
+            <tr>
+              <td><code>itemSpan</code></td><td>
+                <code><a href={base + '/docs/reference/types/#content-span'}>ContentSpan</a></code>
+              </td><td>Optional</td><td>
+                Defaults to &#123; m: 4, l: 6 &#125;. Set &#123; m: 4, l: 4 &#125; for three columns
+                in large containers.
+              </td>
+            </tr>
+            <tr>
+              <td><code>mediaAspect</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#card-media-aspect'}>CardMediaAspect</a>
+                </code>
+              </td><td>Optional</td><td>
+                Shared image frame. Defaults to 3/2. Videos and documents keep their own
+                proportions.
+              </td>
+            </tr>
+            <tr>
+              <td><code>mediaFit</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#card-media-fit'}>CardMediaFit</a>
+                </code>
+              </td><td>Optional</td><td>
+                Overrides each image’s objectFit. Images default to cover. Use contain to show the
+                entire image.
+              </td>
             </tr>
           </tbody>
         </table>
@@ -3552,13 +3834,14 @@
   >
     <div class="prose">
       <p>
-        One structured paragraph, address, list or panel. The type discriminator selects the
-        variant. A panel can contain more blocks and link actions.
+        One structured paragraph, address, list, itemList or panel. Panels can contain any of these
+        blocks and link actions.
       </p>
       <details>
         <summary>Type declaration</summary>
         <pre><code
-            >| &#123; type: 'paragraph'; text: <a href={base + '/docs/reference/types/#inline-text'}
+            >| <a href={base + '/docs/reference/types/#item-list-block'}>ItemListBlock</a>
+  | &#123; type: 'paragraph'; text: <a href={base + '/docs/reference/types/#inline-text'}
               >InlineText</a
             >; variant?: 'default' | 'lead' | 'muted' &#125;
   | &#123; type: 'address'; name: string; lines: <a
@@ -3574,6 +3857,28 @@
           ></pre>
       </details>
       <h3>Alternative 1</h3>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>type</code></td><td><code>'itemList'</code></td><td>Required</td><td>
+                Discriminator selecting this content variant.
+              </td>
+            </tr>
+            <tr>
+              <td><code>items</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#item-list-item'}>ItemListItem</a>[]
+                </code>
+              </td><td>Required</td><td>Rows in reading order. An empty array renders no list.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Alternative 2</h3>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
       <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
         <table>
@@ -3598,7 +3903,7 @@
           </tbody>
         </table>
       </div>
-      <h3>Alternative 2</h3>
+      <h3>Alternative 3</h3>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
       <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
         <table>
@@ -3623,7 +3928,7 @@
           </tbody>
         </table>
       </div>
-      <h3>Alternative 3</h3>
+      <h3>Alternative 4</h3>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
       <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
         <table>
@@ -3648,7 +3953,7 @@
           </tbody>
         </table>
       </div>
-      <h3>Alternative 4</h3>
+      <h3>Alternative 5</h3>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
       <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
         <table>
@@ -4452,6 +4757,8 @@
               >VideoChaptersSectionData</a
             >; mediaText: <a href={base + '/docs/reference/types/#media-text-section-data'}
               >MediaTextSectionData</a
+            >; mediaGrid: <a href={base + '/docs/reference/types/#media-grid-section-data'}
+              >MediaGridSectionData</a
             >; comparison: <a href={base + '/docs/reference/types/#comparison-section-data'}
               >ComparisonSectionData</a
             >; features: <a href={base + '/docs/reference/types/#feature-section-data'}
@@ -4533,6 +4840,15 @@
                 <code>
                   <a href={base + '/docs/reference/types/#media-text-section-data'}>
                     MediaTextSectionData
+                  </a>
+                </code>
+              </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>mediaGrid</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#media-grid-section-data'}>
+                    MediaGridSectionData
                   </a>
                 </code>
               </td><td>Required</td><td>See the declared value shape and the linked types.</td>

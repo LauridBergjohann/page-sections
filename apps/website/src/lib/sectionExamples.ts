@@ -20,6 +20,18 @@ export function sectionExample(slug: string): SectionData {
   switch (slug) {
     case 'comparison':
       return { ...shared, type: 'comparison', comparison: daylight };
+    case 'media-grid':
+      return {
+        ...shared,
+        type: 'mediaGrid',
+        headingLevel: 4,
+        items: stories.slice(0, 2).map(({ id, title, description, image }) => ({
+          id,
+          headline: title,
+          content: description ? { body: description } : undefined,
+          media: image && { kind: 'image', image }
+        }))
+      };
     case 'media-text':
       return {
         ...shared,

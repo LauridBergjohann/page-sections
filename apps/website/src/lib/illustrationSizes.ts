@@ -72,6 +72,10 @@ export const illustrationSizes: Record<string, { width: number; height: number }
     width: 555,
     height: 246
   },
+  'media-grid': {
+    width: 600,
+    height: 282
+  },
   'media-text': {
     width: 600,
     height: 246

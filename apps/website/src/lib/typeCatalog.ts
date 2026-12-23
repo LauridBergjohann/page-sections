@@ -279,6 +279,20 @@ export const typeDocuments = [
       'Either a plain string or an array of InlineRun objects for inline formatting and links. Choose runs when one line contains differently formatted parts.'
   },
   {
+    title: 'ItemListBlock',
+    href: '/docs/reference/types/#item-list-block',
+    group: 'Data types',
+    description:
+      'An itemList inside structured rich text. It uses the same rows as the standalone ItemList component.'
+  },
+  {
+    title: 'ItemListItem',
+    href: '/docs/reference/types/#item-list-item',
+    group: 'Data types',
+    description:
+      'One row with a stable id, a plain text title and an optional quantity and description.'
+  },
+  {
     title: 'LayoutCardSize',
     href: '/docs/reference/types/#layout-card-size',
     group: 'Data types',
@@ -301,6 +315,20 @@ export const typeDocuments = [
     href: '/docs/reference/types/#loop-video-data',
     group: 'Data types',
     description: 'Fields and declaration of LoopVideoData.'
+  },
+  {
+    title: 'MediaGridItem',
+    href: '/docs/reference/types/#media-grid-item',
+    group: 'Data types',
+    description:
+      'One editorial entry. Media, heading, introduction, rich text and actions are optional. Only links and interactive media receive focus.'
+  },
+  {
+    title: 'MediaGridSectionData',
+    href: '/docs/reference/types/#media-grid-section-data',
+    group: 'Data types',
+    description:
+      'A mediaGrid arranges independent entries under one optional section heading. Entries share image proportions and responsive column widths.'
   },
   {
     title: 'MediaTextSectionData',
@@ -367,7 +395,7 @@ export const typeDocuments = [
     href: '/docs/reference/types/#rich-text-block',
     group: 'Data types',
     description:
-      'One structured paragraph, address, list or panel. The type discriminator selects the variant. A panel can contain more blocks and link actions.'
+      'One structured paragraph, address, list, itemList or panel. Panels can contain any of these blocks and link actions.'
   },
   {
     title: 'RichTextContentData',

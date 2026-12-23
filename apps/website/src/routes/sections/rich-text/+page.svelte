@@ -144,6 +144,16 @@
               </td>
             </tr>
             <tr>
+              <td>itemList</td>
+              <td>
+                <a href={base + '/docs/reference/types/#item-list-block'}>ItemListBlock</a> takes
+                <code>
+                  items: <a href={base + '/docs/reference/types/#item-list-item'}>ItemListItem</a>[]
+                </code>. See <a href={base + '/docs/components/item-list/'}>ItemList</a> for quantities
+                and descriptions.
+              </td>
+            </tr>
+            <tr>
               <td>panel</td>
               <td>
                 blocks: <a href={base + '/docs/reference/types/#rich-text-block'}>

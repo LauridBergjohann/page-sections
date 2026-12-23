@@ -8,6 +8,8 @@ export { default as Actions } from '../Actions.svelte';
 export { default as Breadcrumbs } from '../Breadcrumbs.svelte';
 export { default as CodeBlock } from '../CodeBlock.svelte';
 export { default as RichTextContent } from '../RichTextContent.svelte';
+export { default as ItemList } from '../ItemList.svelte';
+export type { ItemListItem, ItemListBlock } from '@page-sections/core';
 export { default as ContentPanel } from '../ContentPanel.svelte';
 export { default as MainMenu } from '../MainMenu.svelte';
 export { default as SidebarNavigation } from '../SidebarNavigation.svelte';

@@ -3,6 +3,13 @@
   import { Popup, Comparison, DocumentPreview } from '@page-sections/svelte/molecules';
   import { Header, FeatureSection, TimelineSection, MediaTextSection, ComparisonSection } from '@page-sections/svelte/organisms';
   import { PageShell } from '@page-sections/svelte/layouts';
+  import { ItemList, type ItemListBlock } from '@page-sections/svelte/molecules';
+  import { MediaGridSection, type MediaGridItem } from '@page-sections/svelte/organisms';
+  import type { ItemListItem, MediaGridSectionData } from '@page-sections/svelte';
+  const kit: ItemListItem[] = [{ id: 'tool', quantity: 1, title: 'Shovel' }];
+  const inventory: ItemListBlock = { type: 'itemList', items: kit };
+  const entry: MediaGridItem = { id: 'field-kit', content: { blocks: [inventory] } };
+  const grid: MediaGridSectionData = { type: 'mediaGrid', id: 'equipment', title: 'Equipment', items: [entry] };
   import { ContentPage, HeadingSection, CardGridSection, CarouselSection, CodeSection, Sections, type InlineText } from '@page-sections/svelte';
   import { resolveCardLayout, type CardItem, type CardMediaAspect, type CardContentPlacement, type CardTextTone, type SurfaceTone } from '@page-sections/core';
   import type { TimelineEvent } from '@page-sections/svelte';
@@ -41,6 +48,8 @@
   <FeatureSection section={{ id: 'features', title: 'Features' }} featureSize="l" iconTone="primary" list={[{ id: 'independent-feature', icon: 'layers', title: 'Independent feature', description: 'Centered without browser scripts.', href: '#collection' }]} />
   <MediaTextSection section={{ id: 'media', title: 'Media', headline: 'Film', media: { kind: 'video', video: { provider: 'html5', src: '/film.webm' } } }} />
   <DocumentPreview label="Open magazine" href="/issue.pdf" pages={[{src:'/issue.webp',width:720,height:1018}]} />
+  <ItemList items={kit} />
+  <MediaGridSection section={grid} />
   <MediaTextSection section={{ id: 'inline', title: 'Inline' }}>
     {#snippet media()}<Comparison {comparison} />{/snippet}
     <Video video={{ provider: 'html5', src: '/movie.webm' }} label="Movie" />
