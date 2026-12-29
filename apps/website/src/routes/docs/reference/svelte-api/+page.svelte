@@ -1,7 +1,25 @@
 <script module lang="ts">
   // Executable examples are owned by this page and checked by check:docs.
-  export const examples: { language: string; code: string; filename?: string; group?: string }[] =
-    [];
+  export const examples: { language: string; code: string; filename?: string; group?: string }[] = [
+    {
+      language: 'svelte',
+      code: `<script lang="ts">
+  import { PageSectionsProvider, ContentPage, type PageSectionsMessages } from '@page-sections/svelte';
+  const messages: PageSectionsMessages = {
+    navigation: { breadcrumb: 'Pfad', home: 'Start', mobilePages: 'Seiten',
+      showPagesIn: 'Seiten in {title} anzeigen' },
+    popup: { close: 'Schließen' },
+    timeline: { tags: 'Schlagwörter' }
+  };
+<\/script>
+
+<PageSectionsProvider {messages}>
+  <ContentPage page={{title:'Garten', breadcrumbs:[{label:'Garten'}]}}>
+    <h1>Garten</h1>
+  </ContentPage>
+</PageSectionsProvider>`
+    }
+  ];
 </script>
 
 <script lang="ts">
@@ -92,7 +110,7 @@
             </tr>
             <tr>
               <td><code>ContentPage</code></td>
-              <td>Main content; page, breadcrumbHomeHref, breadcrumbHomeLabel</td>
+              <td>Main content; page, breadcrumbLabel, breadcrumbHomeHref, breadcrumbHomeLabel</td>
               <td><a href={base + '/docs/page-layout/content-page/'}>Pages</a></td>
             </tr>
             <tr>
@@ -186,7 +204,8 @@
               </td><td><a href={base + '/sections/comparison/'}>Comparison</a></td>
             </tr><tr>
               <td><code>DocumentPreview</code></td><td>
-                Page images and a shared label, optional href, mode, variant and caption snippet
+                Page images and a shared label, optional href, download, mode, variant and caption
+                snippet
               </td><td>
                 <a href={base + '/docs/components/document-preview/'}>DocumentPreview</a>
               </td>
@@ -434,5 +453,41 @@
       directly in that content and set headingLevel: 1 for the page title. SidebarNavigation accepts
       a disclosureIcon snippet for its disclosure chevron; the website supplies Lucide.
     </p>
+  </Section>
+  <Section
+    section={{
+      id: 'local-labels',
+      title: 'Translating controls',
+      headline: 'Translating controls',
+      variant: 'content',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Wrap the shell in <code>PageSectionsProvider</code> from the root Svelte entry. Set the same messages
+        during server rendering and hydration. Changing them later updates descendants without replacing
+        the page. A local prop wins over the nearest provider, then parent providers, then English. There
+        is no global locale or extra wrapper element.
+      </p>
+      <p>
+        The keys of <a href={base + '/docs/reference/types/#page-sections-messages'}>
+          PageSectionsMessages
+        </a>
+        are optional. Navigation supports main, menu, settings, pages, mobilePages, showPagesIn, contents,
+        breadcrumb and home. Keep the
+        <code>&#123;title&#125;</code> placeholder in showPagesIn. Timeline supports categories, events,
+        tags, zoom, present, empty and close. Supply the date locale separately. Other groups cover popup.close,
+        dialog.close, media.missing, code (label, copy, copied, error), footer (social, menu, links) and
+        carousel (previous, next).
+      </p>
+      <p>
+        For a single override, use <code>breadcrumbLabel</code> on ContentPage,
+        <code>mobilePagesLabel</code>
+        and <code>showPagesIn</code> on Header or MainMenu, <code>showPagesIn</code> on
+        SidebarNavigation, or <code>tagsLabel</code> on a timeline section.
+      </p>
+      <CodeBlock {...examples[0]} highlighted={data.highlights[0]} />
+    </div>
   </Section>
 </ContentPage>

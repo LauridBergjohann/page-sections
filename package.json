@@ -12,8 +12,9 @@
     "apps/*"
   ],
   "scripts": {
+    "validation:generate": "node scripts/generate-validation.mjs",
     "layout:generate": "node scripts/generate-layout-css.mjs",
-    "check:layout": "node scripts/generate-layout-css.mjs --check",
+    "check:layout": "node scripts/generate-validation.mjs --check && node scripts/generate-layout-css.mjs --check",
     "check:docs": "node scripts/generate-type-reference.mjs --check && npm run build && node scripts/check-docs.mjs",
     "build": "npm run build -w @page-sections/core && npm run build -w @page-sections/svelte",
     "check": "npm run build && svelte-check --tsconfig tsconfig.json && npm run check -w @page-sections/demo -w @page-sections/website -w @page-sections/tests",

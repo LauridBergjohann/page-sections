@@ -1,4 +1,7 @@
 <script lang="ts">
+  import './motion.css';
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import Popup from './Popup.svelte';
   import { tooltip } from './tooltip.js';
   import { fitSidebar } from './fitSidebar.js';
@@ -8,12 +11,13 @@
   let {
     items,
     host,
-    label = 'On this page'
+    label: providedLabel
   }: {
     items: SectionNavigationItem[];
     host?: HTMLElement;
     label?: string;
   } = $props();
+  const label = $derived(providedLabel ?? messages().navigation.contents);
   let activeId = $state<string>();
   let popup: HTMLDetailsElement;
   let ready = $state(false);
@@ -180,7 +184,7 @@
     color: var(--ps-ink);
     background: var(--ps-section-standard);
     box-shadow: var(--ps-surface-shadow, var(--ps-default-surface-shadow));
-    transition: color 300ms cubic-bezier(.2,.4,.3,1), background-color 300ms cubic-bezier(.2,.4,.3,1);
+    transition: color var(--ps-motion-control) var(--ps-ease-standard), background-color var(--ps-motion-control) var(--ps-ease-standard);
   }
   summary:hover { background: var(--ps-selection, var(--ps-section-muted)); }
   .mobile[open] > summary {

@@ -6,7 +6,8 @@ import { format, resolveConfig } from 'prettier';
 // Generate field tables from the public source declarations, never from a second schema.
 const root = resolve(import.meta.dirname, '..');
 const core = resolve(root, 'packages/core/src/index.ts');
-const extras = ['footer', 'card'].map(name => resolve(root, `packages/svelte/src/${name}.ts`));
+const extras = ['footer', 'card', 'messages'].map(name => resolve(root, `packages/svelte/src/${name}.ts`));
+extras.push(resolve(root,'packages/core/src/validation.ts'));
 const program = ts.createProgram([core, ...extras], {
   target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext, resolveJsonModule: true, skipLibCheck: true
@@ -22,6 +23,10 @@ const anchor = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;');
 const linked = value => escape(value).replace(/\b[A-Z]\w*\b/g, name => names.has(name) ? `<a href={base + '/docs/reference/types/#${anchor(name)}'}>${name}</a>` : name);
 const descriptions = {
+  PageSectionsMessages: 'Partial translations for a PageSectionsProvider subtree. Explicit component labels take precedence, followed by enclosing providers and English.',
+  SectionTextOptions: 'Select which fields contribute to extracted text. Optional Markdown and custom section callbacks belong to the consumer.',
+  ValidationOptions: 'Additional section validators keyed by type. Return field paths relative to that section.',
+  ValidationIssue: 'A field path and stable issue code returned by the optional validation entry point.',
   VideoChapter: 'A visible chapter label and a start time in seconds. The first chapter starts at zero. Each following start must be later than the previous one.',
   VideoChaptersSectionData: 'A native video with a poster, accessible label and chapter navigation. Optional description and actions appear beside the player on wide screens. Autoplay and looping default to false.',
   FeatureIconTone: 'Icon-circle palette: standard and muted reuse section surfaces with accent icons; primary uses primary-button accent and on-accent colors. Muted is the default.',

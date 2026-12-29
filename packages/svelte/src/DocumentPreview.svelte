@@ -7,6 +7,7 @@
     pages,
     label,
     href,
+    download,
     variant = 'auto',
     mode = 'scroll',
     children
@@ -46,6 +47,7 @@
     this={link ? 'a' : 'div'}
     class="ps-document-preview"
     href={link}
+    download={link && download !== false ? (download === true ? '' : download) : undefined}
     aria-label={link ? label : undefined}
   >
     <span

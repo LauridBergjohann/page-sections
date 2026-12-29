@@ -1,10 +1,13 @@
 <script lang="ts">
+  import './motion.css';
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import LucideIcon from './LucideIcon.svelte';
   import { popupLayer, popupAnchors, popupAnchorPoints, popupDismissals } from './popupLayer.js';
   let {
-    title, children, open = $bindable(true), inline = false, disclosure = false, closable = false, closeLabel = 'Close popup',
+    title, children, open = $bindable(true), inline = false, disclosure = false, closable = false, closeLabel: providedCloseLabel,
     anchor, anchorPoint, placement = 'default', onclose, onrequestclose, modal = false, class: className = '', element = $bindable(), ...rest
   }: Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children'> & {
     title?: string; children?: Snippet; open?: boolean;
@@ -26,6 +29,7 @@
     onrequestclose?: () => void;
     onclose?: () => void; element?: HTMLDivElement;
   } = $props();
+  const closeLabel = $derived(providedCloseLabel ?? messages().popup.close);
   const titleId = $props.id();
   $effect(() => {
     if (!element || !anchor) return;
@@ -130,7 +134,7 @@
   .ps-popup-title { flex: 1; min-width: 0; overflow-wrap: anywhere; margin: 0; color: var(--ps-ink); font-size: 1rem; line-height: 1.5; font-weight: 650; }
   .ps-popup-closable:not(:has(> .ps-popup-heading)) { padding-top: 3rem; }
   .ps-popup-heading .ps-popup-close { position: static; flex: none; }
-  .ps-popup-close { position: absolute; top: .4rem; right: .4rem; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: .5rem; color: var(--ps-ink); background: transparent; cursor: pointer; transition: background-color 300ms cubic-bezier(.2,.4,.3,1); }
+  .ps-popup-close { position: absolute; top: .4rem; right: .4rem; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: .5rem; color: var(--ps-ink); background: transparent; cursor: pointer; transition: background-color var(--ps-motion-control) var(--ps-ease-standard); }
   .ps-popup-close:hover { background: var(--ps-selection, var(--ps-section-muted)); }
   .ps-popup-close:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .ps-popup-close { transition: none; } }

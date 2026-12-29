@@ -1,4 +1,5 @@
 ﻿<script lang="ts">
+  import './motion.css';
   import { tooltip } from './tooltip.js';
   import type { Snippet } from 'svelte';
   import { safeHref, type ButtonGroupItem } from '@page-sections/core';
@@ -87,7 +88,7 @@
     background: transparent;
     cursor: pointer;
     text-decoration: none;
-    transition: color 300ms cubic-bezier(.2,.4,.3,1), background-color 300ms cubic-bezier(.2,.4,.3,1);
+    transition: color var(--ps-motion-control) var(--ps-ease-standard), background-color var(--ps-motion-control) var(--ps-ease-standard);
     position: relative;
   }
   :is(a, button):not([data-first])::after {

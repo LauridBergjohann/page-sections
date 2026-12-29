@@ -20,6 +20,17 @@
   {list}
   itemSpan={{ xs: 4, s: 3, m: 4, l: 4 }}
 />`
+    },
+    {
+      language: 'svelte',
+      code: `<script lang="ts">
+  import { CardGridSection } from '@page-sections/svelte';
+  const articles = [{ id:'hinges', title:'Fitting a hinge', description:'Set the drill depth.',
+    eyebrow:'12 May · 3 min', href:'/articles/hinges',
+    image:{src:'/hinge.webp',alt:'Hinge aligned with the door edge'} }];
+<\/script>
+
+<CardGridSection section={{id:'related',title:'Related articles'}} list={articles} mediaFit="cover" />`
     }
   ];
 </script>
@@ -334,6 +345,25 @@
         <a href={base + '/sections/carousel/'}>CarouselSection</a>,
         <a href={base + '/docs/components/grids/'}>Section and grids</a>.
       </p>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'article-cards',
+      title: 'Related articles',
+      headline: 'Related articles',
+      variant: 'content',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Build the list from published records before rendering. Keep the date and reading time
+        together in the eyebrow, put the summary in the description and use a single article link.
+        In a detail view place this grid in the pageEnd snippet so related entries stay outside the
+        article outline.
+      </p>
+      <CodeBlock {...examples[1]} highlighted={data.highlights[1]} />
     </div>
   </Section>
 </ContentPage>

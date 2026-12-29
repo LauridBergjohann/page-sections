@@ -45,6 +45,10 @@ export interface SectionDefinition {
   headline?: string;
   eyebrow?: string;
   introduction?: string;
+  /** Rich alternative to introduction. Takes precedence when both are supplied. */
+  introductionContent?: RichTextContentData;
+  /** Align headings, prose and media copy on a shared reading column. */
+  reading?: boolean;
   headingLevel?: HeadingLevel;
   headingSize?: HeadingSize;
   /** Align the headline, eyebrow and introduction. Default left; HeroSection ignores this option. */
@@ -98,6 +102,8 @@ export interface DocumentPreviewData {
   label: string;
   href?: string;
   /** Follow scroll entry by default, open once on entry or remain open. */
+  /** Native download on a linked preview. A string suggests the file name. */
+  download?: boolean | string;
   mode?: 'scroll' | 'enter' | 'none';
   /** Auto selects up to three, five or seven sheets from the available width. */
   variant?: 'auto' | 'compact' | 'standard' | 'wide';
@@ -122,6 +128,8 @@ export interface MediaGridItem {
   eyebrow?: string;
   headline?: string;
   introduction?: string;
+  /** Rich alternative to introduction. Takes precedence when both are supplied. */
+  introductionContent?: RichTextContentData;
   content?: RichTextContentData;
   actions?: ContentAction[];
 }
@@ -208,6 +216,7 @@ export interface TimelineSectionData extends SectionDefinition {
   categoriesLabel?: string;
   eventsLabel?: string;
   closeLabel?: string;
+  tagsLabel?: string;
   start?: TimelineDate;
   end?: TimelineDate;
   /** End of ongoing events, unless end is supplied. Default: the SSR render's UTC date. */

@@ -25,7 +25,7 @@
   }));
   const visual = $derived(item.media?.kind === 'document' && !item.media.document.pages.length
     ? undefined : item.media);
-  const heading = $derived(item.headline || item.eyebrow || item.introduction);
+  const heading = $derived(item.headline || item.eyebrow || item.introductionContent || item.introduction);
   const copy = $derived(heading || item.content || item.actions?.length);
 </script>
 
@@ -45,7 +45,7 @@
     {#if copy}
       <div class="copy">
         {#if heading}
-          <Heading {level} text={item.headline} eyebrow={item.eyebrow} introduction={item.introduction} />
+          <Heading {level} text={item.headline} eyebrow={item.eyebrow} introduction={item.introduction} introductionContent={item.introductionContent} />
         {/if}
         {#if item.content}<RichTextContent content={item.content} />{/if}
         <Actions actions={item.actions} />

@@ -17,10 +17,10 @@
 }
 .ps-selection-track[data-ps-selection-animated]::before {
   transition:
-    transform 180ms ease,
-    width 180ms ease,
-    height 180ms ease,
-    border-radius 180ms ease;
+    transform var(--ps-motion-fast) var(--ps-ease-fast),
+    width var(--ps-motion-fast) var(--ps-ease-fast),
+    height var(--ps-motion-fast) var(--ps-ease-fast),
+    border-radius var(--ps-motion-fast) var(--ps-ease-fast);
 }
 @media (prefers-reduced-motion: reduce) {
   .ps-selection-track[data-ps-selection-animated]::before {

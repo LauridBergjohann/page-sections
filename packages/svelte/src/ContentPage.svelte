@@ -24,7 +24,8 @@
     showContentMenu = false,
     contentMenuLabel,
     breadcrumbHomeHref = '/',
-    breadcrumbHomeLabel = 'Home',
+    breadcrumbHomeLabel,
+    breadcrumbLabel,
     theme,
     class: className = '',
     ...rest
@@ -41,6 +42,7 @@
     breadcrumbHomeHref?: string;
     /** Accessible label for the icon-only Home link. */
     breadcrumbHomeLabel?: string;
+    breadcrumbLabel?: string;
     theme?: PageTheme;
     class?: string;
     manageDocumentTitle?: boolean;
@@ -84,7 +86,7 @@
 >
   <div class="ps-page-frame">
     <div class="breadcrumbs ps-grid-scope">
-      <Breadcrumbs items={page.breadcrumbs ?? []} homeHref={breadcrumbHomeHref} homeLabel={breadcrumbHomeLabel} />
+      <Breadcrumbs label={breadcrumbLabel} items={page.breadcrumbs ?? []} homeHref={breadcrumbHomeHref} homeLabel={breadcrumbHomeLabel} />
     </div>
     {#if leftSidebar}<aside class="ps-left-sidebar">
         <div class="sidebar-panel ps-sidebar-scroll ps-shadow-surface" use:fitSidebar>{@render leftSidebar()}</div>

@@ -1,10 +1,14 @@
 <script lang="ts" generics="T extends CardItem">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import { onMount, type Snippet } from 'svelte';
   import type { SectionDefinition, CardItem, CardSize, SurfaceTone, CardMediaAspect, CardMediaFit, CardContentPlacement, CardTextTone } from '@page-sections/core';
   import type { CardElements } from './card.js';
   import Section from './Section.svelte';
   import Card from './Card.svelte';
-  let { section, list, cardSize = 'm', cardShadow = false, cardTone = 'standard', mediaAspect = '3/2', mediaFit = 'contain', mediaHoverZoom = true, contentPlacement = 'below', textTone = 'light', textAlign = 'start', controls = true, previousLabel = 'Previous cards', nextLabel = 'Next cards', initialItemKey, onselectionchange, itemContent, media, oncardready }: { section: SectionDefinition; list: T[]; cardSize?: CardSize; cardShadow?: boolean; cardTone?: SurfaceTone; mediaAspect?: CardMediaAspect; mediaFit?: CardMediaFit; mediaHoverZoom?: boolean; contentPlacement?: CardContentPlacement; textTone?: CardTextTone; textAlign?: 'start' | 'center'; controls?: boolean; previousLabel?: string; nextLabel?: string; initialItemKey?: string; onselectionchange?: (key: string) => void; itemContent?: Snippet<[T]>; media?: Snippet<[T]>; oncardready?: (parts: CardElements<T>) => void | (() => void) } = $props();
+  let { section, list, cardSize = 'm', cardShadow = false, cardTone = 'standard', mediaAspect = '3/2', mediaFit = 'contain', mediaHoverZoom = true, contentPlacement = 'below', textTone = 'light', textAlign = 'start', controls = true, previousLabel: providedPreviousLabel, nextLabel: providedNextLabel, initialItemKey, onselectionchange, itemContent, media, oncardready }: { section: SectionDefinition; list: T[]; cardSize?: CardSize; cardShadow?: boolean; cardTone?: SurfaceTone; mediaAspect?: CardMediaAspect; mediaFit?: CardMediaFit; mediaHoverZoom?: boolean; contentPlacement?: CardContentPlacement; textTone?: CardTextTone; textAlign?: 'start' | 'center'; controls?: boolean; previousLabel?: string; nextLabel?: string; initialItemKey?: string; onselectionchange?: (key: string) => void; itemContent?: Snippet<[T]>; media?: Snippet<[T]>; oncardready?: (parts: CardElements<T>) => void | (() => void) } = $props();
+  const previousLabel = $derived(providedPreviousLabel ?? messages().carousel.previous);
+  const nextLabel = $derived(providedNextLabel ?? messages().carousel.next);
   const reserveEyebrow = $derived(cardSize !== 's' && list.some(item => Boolean(item.eyebrow?.trim())));
   let track: HTMLDivElement;
   let mounted = $state(false);

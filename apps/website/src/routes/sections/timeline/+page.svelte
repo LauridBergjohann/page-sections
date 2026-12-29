@@ -235,8 +235,10 @@
         data platform for the image, rich description and internal action. Built-in icons include x,
         check, plus, graduation-cap, briefcase, bike, award, book-open, code, layers, heart, sprout,
         palette, rocket and git-pull-request. The <code>icon(category)</code> and
-        <code>eventIcon(event)</code> snippets support custom icons without a runtime icon dependency.
-        Unknown overview icons use a category or neutral fallback.
+        <code>eventIcon(event, category)</code> snippets support custom icons without a runtime icon
+        dependency. Resolve a fallback with <code>event.icon ?? category.icon</code>. The same
+        category is supplied for disclosures and grouped events. Set <code>tagsLabel</code> for the accessible
+        tag list name. Unknown overview icons use a category or neutral fallback.
       </p>
     </div>
   </Section>

@@ -1,12 +1,12 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import type { TimelineEvent } from '@page-sections/core';
+  import type { TimelineEvent, TimelineCategory } from '@page-sections/core';
   import LucideIcon from './LucideIcon.svelte';
   import TimelineDetails from './TimelineDetails.svelte';
   import { eventDateLabel, eventLabel, timelineIcon, visibleLabel, type PlacedItem } from './timeline.js';
   import { tooltip } from './tooltip.js';
-  let { item, enhanced, scroll = 0, viewport = 0, eventIcon, locale, presentLabel, onactivate }:
-    { item: PlacedItem; enhanced: boolean; scroll?: number; viewport?: number; eventIcon?: Snippet<[TimelineEvent]>; locale?: string; presentLabel?: string; onactivate: (event: MouseEvent, item: PlacedItem) => void } = $props();
+  let { item, enhanced, scroll = 0, viewport = 0, eventIcon, tagsLabel, locale, presentLabel, onactivate }:
+    { item: PlacedItem; enhanced: boolean; scroll?: number; viewport?: number; eventIcon?: Snippet<[TimelineEvent, TimelineCategory]>; tagsLabel?: string; locale?: string; presentLabel?: string; onactivate: (event: MouseEvent, item: PlacedItem) => void } = $props();
   const event = $derived(item.members[0].event);
   const label = $derived(eventLabel(event));
   const geometry = $derived(visibleLabel(item.x, item.width, scroll, viewport));
@@ -22,7 +22,7 @@
 </script>
 
 {#snippet symbol()}
-  <span class="event-icon" aria-hidden="true">{#if eventIcon}{@render eventIcon(event)}{:else}<LucideIcon name={icon} size={16} />{/if}</span>
+  <span class="event-icon" aria-hidden="true">{#if eventIcon}{@render eventIcon(event, item.category)}{:else}<LucideIcon name={icon} size={16} />{/if}</span>
 {/snippet}
 {#if enhanced}
   <button type="button" class="entry" class:compact={item.compact} data-event={event.id} data-category={item.category.id} data-type={event.type} data-lane={item.lane}
@@ -41,7 +41,7 @@
 {:else}
   <details data-event={event.id} class="fallback" style:--timeline-color={item.category.color}>
     <summary aria-label={`${event.title}, ${eventDateLabel(event, locale, presentLabel)}`}>{@render symbol()} <strong>{event.title}</strong> · {eventDateLabel(event, locale, presentLabel)}</summary>
-    <TimelineDetails disclosure {event} {locale} {presentLabel} />
+    <TimelineDetails disclosure {tagsLabel} {event} {locale} {presentLabel} />
   </details>
 {/if}
 

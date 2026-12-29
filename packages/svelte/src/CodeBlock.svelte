@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import { tooltip } from './tooltip.js';
   import { getContext, onMount } from 'svelte';
   import type { CodeData, HighlightedCode } from '@page-sections/core';
@@ -15,9 +17,13 @@
   };
   let {
     code, language = 'text', filename, lineNumbers = false, highlightLines = [],
-    wrap = false, tone = 'muted', highlighted, copy = true, label = 'Code example',
-    copyLabel = 'Copy code', copiedLabel = 'Copied', copyErrorLabel = 'Copy failed. Select and copy the code manually.'
+    wrap = false, tone = 'muted', highlighted, copy = true, label: providedLabel,
+    copyLabel: providedCopyLabel, copiedLabel: providedCopiedLabel, copyErrorLabel: providedCopyErrorLabel
   }: Props = $props();
+  const label = $derived(providedLabel ?? messages().code.label);
+  const copyLabel = $derived(providedCopyLabel ?? messages().code.copy);
+  const copiedLabel = $derived(providedCopiedLabel ?? messages().code.copied);
+  const copyErrorLabel = $derived(providedCopyErrorLabel ?? messages().code.error);
   const readMode = getContext<ReadThemeMode | undefined>(THEME_MODE);
   const mode = $derived(readMode?.() ?? 'light');
   let canCopy = $state(false);

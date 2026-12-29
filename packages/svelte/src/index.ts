@@ -1,4 +1,6 @@
 export { default as Chip } from './Chip.svelte';
+export { default as PageSectionsProvider } from './PageSectionsProvider.svelte';
+export type { PageSectionsMessages } from './messages.js';
 // Atoms
 export { default as PrimaryButton } from './PrimaryButton.svelte';
 export { default as SecondaryButton } from './SecondaryButton.svelte';

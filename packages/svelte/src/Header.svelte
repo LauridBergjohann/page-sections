@@ -1,4 +1,7 @@
 ﻿<script lang="ts">
+  import './motion.css';
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import Popup from './Popup.svelte';
   import { tooltip } from './tooltip.js';
   import { onMount, tick, untrack, type Snippet } from 'svelte';
@@ -7,11 +10,14 @@
   import MainMenu from './MainMenu.svelte';
   import { popupLayer } from './popupLayer.js';
   import './styles.css';
-  let { menu, items, brand, left, right, tools, settingsIcon, menuIcon, itemIcon, label = 'Main navigation', settingsLabel = 'Settings', menuLabel = 'Open navigation', closeKey, scrollBehavior = 'delayed', class: className = '', ...rest }: Omit<HTMLAttributes<HTMLElement>, 'children'> & {
+  let { menu, items, mobilePagesLabel, showPagesIn, brand, left, right, tools, settingsIcon, menuIcon, itemIcon, label: providedLabel, settingsLabel: providedSettingsLabel, menuLabel: providedMenuLabel, closeKey, scrollBehavior = 'delayed', class: className = '', ...rest }: Omit<HTMLAttributes<HTMLElement>, 'children'> & {
     menu?: Snippet; items?: MenuItem[]; brand?: Snippet; left?: Snippet; right?: Snippet; tools?: Snippet;
-    settingsIcon?: Snippet; menuIcon?: Snippet; itemIcon?: Snippet<[MenuItem]>; label?: string; settingsLabel?: string; menuLabel?: string;
+    mobilePagesLabel?: string; showPagesIn?: string; settingsIcon?: Snippet; menuIcon?: Snippet; itemIcon?: Snippet<[MenuItem]>; label?: string; settingsLabel?: string; menuLabel?: string;
     closeKey?: unknown; scrollBehavior?: 'static' | 'delayed' | 'fixed';
   } = $props();
+  const label = $derived(providedLabel ?? messages().navigation.main);
+  const menuLabel = $derived(providedMenuLabel ?? messages().navigation.menu);
+  const settingsLabel = $derived(providedSettingsLabel ?? messages().navigation.settings);
   let menuRevision = $state(0);
   let root = $state<HTMLElement>();
   let settings = $state<HTMLDetailsElement>();
@@ -64,7 +70,7 @@
         <nav class="mobile-navigation" aria-label={label}>
         <details bind:this={mobile} class="mobile-menu">
           <summary aria-label={menuLabel} use:tooltip={menuLabel}>{#if menuIcon}{@render menuIcon()}{:else}<span aria-hidden="true">&#9776;</span>{/if}</summary>
-          <Popup class="mobile-panel" disclosure><MainMenu {items} variant="mobile" icon={itemIcon} /></Popup>
+          <Popup class="mobile-panel" disclosure><MainMenu {items} {mobilePagesLabel} {showPagesIn} variant="mobile" icon={itemIcon} /></Popup>
         </details>
         </nav>
       {/if}
@@ -111,7 +117,7 @@
   summary { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; list-style: none; }
   summary:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
   summary::-webkit-details-marker { display: none; }
-  summary { transition: color 300ms cubic-bezier(.2,.4,.3,1), background-color 300ms cubic-bezier(.2,.4,.3,1); }
+  summary { transition: color var(--ps-motion-control) var(--ps-ease-standard), background-color var(--ps-motion-control) var(--ps-ease-standard); }
   summary:hover { background: var(--ps-selection, var(--ps-section-muted)); }
   details[open] > summary { color: var(--ps-accent); background: var(--ps-selection, var(--ps-section-muted)); }
   @media (prefers-reduced-motion: reduce) { summary { transition: none; } }

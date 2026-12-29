@@ -12,6 +12,27 @@
 <Chip label="Work" {selected} color="#168d91" onclick={() => selected = !selected}>
   {#snippet icon()}{#if selected}<Briefcase size={20} />{:else}<Plus size={20} />{/if}{/snippet}
 </Chip>`
+    },
+    {
+      language: 'svelte',
+      code: `<script lang="ts">
+  import { Chip } from '@page-sections/svelte';
+  let { selected = [] }: { selected?: string[] } = $props();
+  const topics = ['Design', 'Tools', 'Materials'];
+  function toggle(topic: string) {
+    return selected.includes(topic)
+      ? selected.filter(value => value !== topic)
+      : [...selected, topic];
+  }
+<\/script>
+
+{#each topics as topic}
+  <form method="get" action="/library">
+    {#each toggle(topic) as value}<input type="hidden" name="tag" {value} />{/each}
+    <Chip label={topic} selected={selected.includes(topic)} type="submit" />
+  </form>
+{/each}
+<a href="/library">All topics</a>`
     }
   ];
 </script>
@@ -102,6 +123,24 @@
       Chips are 44px tall with 12px horizontal padding and an 8px icon-to-label gap at the default
       font size. Focus, disabled states, dark mode and reduced motion follow the shared theme.
     </p>
+  </Section>
+  <Section
+    section={{
+      id: 'url-filters',
+      title: 'Multiple filters without JavaScript',
+      headline: 'Multiple filters without JavaScript',
+      variant: 'content',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Let the route read repeated keys with <code>url.searchParams.getAll('tag')</code> and pass the
+        known values back as selected. Each GET form describes the next selection. A link to the unfiltered
+        route clears it. The application decides which items match.
+      </p>
+      <CodeBlock {...examples[1]} />
+    </div>
   </Section>
 </WebsitePage>
 

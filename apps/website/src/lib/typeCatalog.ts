@@ -364,6 +364,13 @@ export const typeDocuments = [
     description: 'Fields and declaration of PageKind.'
   },
   {
+    title: 'PageSectionsMessages',
+    href: '/docs/reference/types/#page-sections-messages',
+    group: 'Data types',
+    description:
+      'Partial translations for a PageSectionsProvider subtree. Explicit component labels take precedence, followed by enclosing providers and English.'
+  },
+  {
     title: 'PageTheme',
     href: '/docs/reference/types/#page-theme',
     group: 'Data types',
@@ -465,6 +472,13 @@ export const typeDocuments = [
       'The fields needed for a section link: id for the destination, title for its label, and an optional heading level for hierarchy.'
   },
   {
+    title: 'SectionTextOptions',
+    href: '/docs/reference/types/#section-text-options',
+    group: 'Data types',
+    description:
+      'Select which fields contribute to extracted text. Optional Markdown and custom section callbacks belong to the consumer.'
+  },
+  {
     title: 'SectionTypeMap',
     href: '/docs/reference/types/#section-type-map',
     group: 'Data types',
@@ -524,6 +538,20 @@ export const typeDocuments = [
     group: 'Data types',
     description:
       'Shared section metadata plus categories on a horizontal proportional date scale with a shared priority-ordered track pool, zoom, filters and category-local clusters. Direction defaults to ascending, axisPosition to bottom and stageWidth to contained. Full stage width also sets background.size to full while preserving its color, and is recommended only without side navigation. Initial scale is clamped to the full-timeline fit minimum. Open-ended periods use end, referenceDate, or the SSR render date reused during hydration.'
+  },
+  {
+    title: 'ValidationIssue',
+    href: '/docs/reference/types/#validation-issue',
+    group: 'Data types',
+    description:
+      'A field path and stable issue code returned by the optional validation entry point.'
+  },
+  {
+    title: 'ValidationOptions',
+    href: '/docs/reference/types/#validation-options',
+    group: 'Data types',
+    description:
+      'Additional section validators keyed by type. Return field paths relative to that section.'
   },
   {
     title: 'VideoChapter',

@@ -839,4 +839,38 @@ console.log(layoutTokens.grid.m.columns, layoutTokens.grid.m.gap); // 8, 16`
       <a href={base + '/docs/reference/types/#page-theme'}>PageTheme</a> properties.
     </p>
   </Section>
+  <Section
+    section={{
+      id: 'reading-and-motion',
+      title: 'Reading and motion guidelines',
+      headline: 'Reading and motion guidelines',
+      variant: 'content',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Set <code>--ps-section-inset-inline</code> and <code>--ps-section-inset-block</code> on the
+        article wrapper. For reading sections, <code>--ps-reading-width</code> caps the copy at
+        40rem, <code>--ps-reading-share</code> takes 0.53 of the available width after
+        <code>--ps-reading-gap</code>
+        and <code>--ps-reading-size</code> defaults to 1rem. Independent media rows accept
+        <code>--ps-media-text-width</code>, <code>--ps-media-text-inset</code> and
+        <code>--ps-media-text-margin</code>.
+      </p>
+      <p>
+        Use <code>--ps-motion-fast</code> (180ms) with <code>--ps-ease-fast</code> (ease) for
+        selection indicators. Pair <code>--ps-motion-control</code> (300ms) for controls and
+        <code>--ps-motion-content</code>
+        (280ms) for card media with <code>--ps-ease-standard</code> (cubic-bezier(.2,.4,.3,1)). Keep travel,
+        reveal and cleanup for a 3D transition on the host's single clock. When a host moves a panel,
+        avoid adding a second CSS transition on its transform or opacity.
+      </p>
+      <p>
+        Change shared defaults in <code>motion.css</code>. Check focus, hover, interruption, return
+        navigation and reduced motion. Update this guide and tests together. Preserve the native
+        link and the final readable state when animation is disabled.
+      </p>
+    </div>
+  </Section>
 </ContentPage>

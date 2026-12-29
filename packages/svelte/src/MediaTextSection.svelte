@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import { getContext, type Snippet } from 'svelte';
   import type { MediaTextSectionData } from '@page-sections/core';
   import {
@@ -25,7 +27,7 @@
     section.headingLevel ?? context?.().headingLevel ?? defaultSectionContext.headingLevel
   );
   const span = $derived(section.mediaWidth === 60 ? 5 : section.mediaWidth === 40 ? 3 : 4);
-  const right = $derived(section.mediaSide === 'right');
+  const right = $derived((section.mediaSide ?? (section.reading ? 'right' : 'left')) === 'right');
   const emptyDocument = $derived(
     !media && section.media?.kind === 'document' && !section.media.document?.pages?.length
   );
@@ -53,12 +55,12 @@
   {#if media}{@render media()}
   {:else}
     <MediaContent media={section.media} label={section.headline ?? section.title}>
-      {#snippet missing()}<p role="alert">Missing section media.</p>{/snippet}
+      {#snippet missing()}<p role="alert">{messages().media.missing}</p>{/snippet}
     </MediaContent>
   {/if}
 {/snippet}
 <Section {section} renderHeader={false} inset>
-  <div class="row">
+  <div class="row" class:reading={section.reading} class:with-media={!emptyDocument}>
     <ContentGrid data-align={section.align ?? 'center'} data-right={right} class="ps-media-text">
       {#if !emptyDocument}
         <ContentBlock span={{ m: span, l: span + 2 }} class="medium">
@@ -74,7 +76,7 @@
             text={section.headline}
             id={section.id + '-title'}
             eyebrow={section.eyebrow}
-            introduction={section.introduction}
+            introduction={section.introduction} introductionContent={section.introductionContent}
             size={section.headingSize ?? 'l'}
             align={section.headingAlign}
           />
@@ -89,7 +91,7 @@
 
 <style>
   .text {
-    max-width: 64ch;
+    max-width: var(--ps-media-text-width, 64ch);
     display: grid;
     gap: var(--ps-grid-gap);
     grid-template-columns: minmax(0, 1fr);
@@ -119,8 +121,27 @@
       align-self: end;
     }
     .text {
-      margin-inline: auto;
-      padding-inline: var(--ps-grid-gap);
+      margin-inline: var(--ps-media-text-margin, auto);
+      padding-inline: var(--ps-media-text-inset, var(--ps-grid-gap));
     }
+  }
+  .reading :global(.ps-media-text) {
+    font-size: inherit;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ps-reading-gap, var(--ps-grid-gap));
+  }
+  .reading :global(.ps-media-text > .ps-content-block) { grid-column: auto; }
+  .reading :global(.ps-media-text > .medium) { order: 2; }
+  .reading .text { max-width: none; margin-inline: 0; padding-inline: 0; }
+  .reading:not(.with-media) .text { max-width: var(--reading-measure); }
+  @container ps-content (min-width: 840px) {
+    .reading.with-media :global(.ps-media-text[data-right='true']) {
+      grid-template-columns: var(--reading-measure) minmax(0, 1fr);
+    }
+    .reading.with-media :global(.ps-media-text[data-right='false']) {
+      grid-template-columns: minmax(0, 1fr) var(--reading-measure);
+    }
+    .reading.with-media :global(.ps-media-text[data-right='false'] > .medium) { order: 0; }
+    .reading :global(.ps-media-text > .medium) { align-self: center; }
   }
 </style>

@@ -8,6 +8,8 @@
 </script>
 
 <script lang="ts">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import type { Snippet } from 'svelte';
   import Button from './Button.svelte';
   import LucideIcon from './LucideIcon.svelte';
@@ -19,7 +21,7 @@
     media,
     actions,
     closable = true,
-    closeLabel = 'Close dialog',
+    closeLabel: providedCloseLabel,
     onclose
   }: {
     open?: boolean;
@@ -31,6 +33,7 @@
     closeLabel?: string;
     onclose?: () => void;
   } = $props();
+  const closeLabel = $derived(providedCloseLabel ?? messages().dialog.close);
 
   const id = $props.id();
   let dialog: HTMLDialogElement;

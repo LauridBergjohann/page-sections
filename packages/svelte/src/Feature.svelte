@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends FeatureItem">
+  import './motion.css';
   import { getContext, type Snippet } from 'svelte';
   import { safeHref, type FeatureItem, type FeatureIconTone, type CardSize } from '@page-sections/core';
   import { SECTION_CONTEXT, defaultSectionContext, type ReadSectionContext } from './sectionContext.js';
@@ -18,7 +19,7 @@
 </svelte:element>
 <style>
   .ps-feature { display: flex; flex-direction: column; align-items: center; height: 100%; min-width: 0; text-align: center; text-decoration: none; color: var(--ps-ink); border-radius: var(--ps-radius); }
-  .icon-circle { display: flex; align-items: center; justify-content: center; flex: none; width: min(100%, var(--ps-feature-icon-size, 104px)); aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent; background: var(--ps-section-muted); color: var(--ps-accent); transition: border-color 280ms cubic-bezier(.2,.4,.3,1), box-shadow 280ms cubic-bezier(.2,.4,.3,1); }
+  .icon-circle { display: flex; align-items: center; justify-content: center; flex: none; width: min(100%, var(--ps-feature-icon-size, 104px)); aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent; background: var(--ps-section-muted); color: var(--ps-accent); transition: border-color var(--ps-motion-content) var(--ps-ease-standard), box-shadow var(--ps-motion-content) var(--ps-ease-standard); }
   [data-feature-size='s'] .icon-circle { --ps-feature-icon-size: 72px; }
   [data-feature-size='l'] .icon-circle { --ps-feature-icon-size: 144px; }
   [data-icon-tone='standard'] .icon-circle { background: var(--ps-section-standard); }
