@@ -32,6 +32,20 @@ const background = normalize(
   { pageKind: 'content' }
 );
 console.log(background.cssBackground);`
+    },
+    {
+      language: 'ts',
+      code: `import { extractSectionText, type PageData } from '@page-sections/core';
+import { validatePage } from '@page-sections/core/validation';
+
+export function indexDocument(value: unknown) {
+  const issues = validatePage(value);
+  if (issues.length) return { issues };
+  const page = value as PageData;
+  return { text: extractSectionText(page.sections, {
+    actions: false, captions: true, metadata: false
+  }) };
+}`
     }
   ];
 </script>
@@ -982,5 +996,44 @@ console.log(background.cssBackground);`
       See
       <a href={base + '/docs/page-layout/footer/'}>Footer</a>.
     </p>
+  </Section>
+  <Section
+    section={{
+      id: 'editorial-data',
+      title: 'Checking documents and extracting text',
+      headline: 'Checking documents and extracting text',
+      variant: 'content',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Use <code>validatePage</code> or <code>validateSections</code> from
+        <code>@page-sections/core/validation</code>
+        at the boundary where JSON arrives. The optional module checks the public field types, media variants,
+        IDs across nested grids and chapter order. An empty array indicates success. Each
+        <a href={base + '/docs/reference/types/#validation-issue'}>ValidationIssue</a>
+        carries a path of property names and zero-based indexes and a stable code. An empty alt string
+        is allowed for decorative images. Use <code>isSectionId</code> to check an anchor and
+        <code>parseTimelineDate</code> for a UTC date in year, month or day precision.
+      </p>
+      <p>
+        <code>extractSectionText</code> reads headings, descriptions, captions and body text by
+        default.
+        <a href={base + '/docs/reference/types/#section-text-options'}>SectionTextOptions</a> can also
+        include actions, metadata or code. Inline runs keep their original spacing. Markdown stays in
+        source form unless a markdown callback converts it. Supply search weights and reading speed in
+        the application.
+      </p>
+      <p>
+        Keep stable IDs across revisions. Check links to other documents and media availability
+        where the catalog is known. See <a
+          href={base + '/docs/advanced/data-and-custom-sections/#document-preview'}
+        >
+          preview and custom renderers
+        </a> for extension handling.
+      </p>
+      <CodeBlock {...examples[3]} highlighted={data.highlights[3]} />
+    </div>
   </Section>
 </ContentPage>

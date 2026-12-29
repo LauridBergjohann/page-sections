@@ -16,6 +16,12 @@ Prepare the release on the feature branch before merging its pull request. Add a
 
 `npm run check:release`, included in `verify`, rejects unconsumed changesets, mismatched package versions/dependencies, stale lockfile versions and missing changelog entries. Make the CI `verify` job a required check for main. The check validates the prepared files; it does not infer whether an arbitrary source change needs a version bump. For package changes, prepare a new version; for website-only or tooling changes, keep the existing package versions. If main advances while a release PR is open, reconcile the version and changelog before merging.
 
+## Motion and consumer compatibility
+
+Use the [reading and motion guidelines](../../apps/website/src/routes/docs/reference/tokens/+page.svelte) when changing durations or easing. Keep shared values in `packages/svelte/src/motion.css`. The stage owns 3D flights and any HTML it projects. Keep a single owner of each animated property and check reduced motion, interruption and return navigation. Cover changed defaults and scoped overrides in the browser tests.
+
+For changes to shared section types or navigation, test the packed pair in isolated copies of Spatial Elements and bergjohann.com. Resolve direct and transitive dependencies to the same pair. Regenerate inherited API tables in the test copy before checking the Spatial Elements docs. Review the diff again when upgrading that project.
+
 ## Merge and publish
 
 `.github/workflows/release.yml` runs directly on [pushes to main](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push), including PR merges, or manual dispatch on main. It does not create pull requests or write commits. The single publish job runs in the existing `npm` environment: it checks `NPM_TRUSTED_PUBLISHING_ENABLED`, installs npm 11, runs verification and both browser suites, publishes missing exact versions with provenance, then runs `verify:published`. Failed checks stop publication. Already published exact versions are skipped; registry responses other than success/404 abort publication. Reports and browser failure artifacts are uploaded even when the job fails.

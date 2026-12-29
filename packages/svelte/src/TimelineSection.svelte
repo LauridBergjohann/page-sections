@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import { onMount, tick, untrack, type Snippet } from 'svelte';
   import type { TimelineCategory, TimelineEvent, TimelineSectionData } from '@page-sections/core';
   import Section from './Section.svelte';
@@ -9,7 +11,8 @@
   import Chip from './Chip.svelte';
   import { tooltip } from './tooltip.js';
   import { layoutTimeline, normalizeTimeline, anchoredScroll, unprojectTime, viewportTime, chronological, eventLabel, eventDateLabel, formatTimelineDate, timelineIcon, DAY, EDGE, AXIS, type ClusterState, type PlacedItem, type NormalizedEvent } from './timeline.js';
-  let { section, icon: categoryIcon, eventIcon }: { section: Omit<TimelineSectionData, 'type'>; icon?: Snippet<[TimelineCategory]>; eventIcon?: Snippet<[TimelineEvent]> } = $props();
+  let { section, icon: categoryIcon, eventIcon }: { section: Omit<TimelineSectionData, 'type'>; icon?: Snippet<[TimelineCategory]>; eventIcon?: Snippet<[TimelineEvent, TimelineCategory]> } = $props();
+  const presentLabel = $derived(section.presentLabel ?? messages().timeline.present);
   const uid = $props.id();
   // The serialized SSR day survives cached HTML and hydration across midnight.
   const referenceDate = typeof document !== 'undefined' ? document.getElementById(uid)?.dataset.referenceDate ?? new Date().toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
@@ -181,7 +184,7 @@
 <svelte:window onpagehide={() => { activeKey = null; selected = undefined; }} />
 
 {#snippet legend()}
-  <div class="legend" role="group" aria-label={section.categoriesLabel ?? 'Categories'}>
+  <div class="legend" role="group" aria-label={section.categoriesLabel ?? messages().timeline.categories}>
     {#each domain.categories as category (category.id)}
       <Chip label={category.title} selected={!hidden.includes(category.id)} color={category.color} onclick={() => toggle(category.id)}>
         {#snippet icon()}{#if categoryIcon}{@render categoryIcon(category)}{:else}<span class="swatch" style:background={category.color}></span>{/if}{/snippet}
@@ -192,7 +195,7 @@
 {/snippet}
 {#snippet zoomControls()}
       <div class="zoom-controls">
-        <label for={`${uid}-zoom`}>{section.zoomLabel ?? 'Zoom'}</label>
+        <label for={`${uid}-zoom`}>{section.zoomLabel ?? messages().timeline.zoom}</label>
         <input bind:this={zoomControl} id={`${uid}-zoom`} type="range" min="0" max="100" step="0.1" value={maximumScale === minimumScale ? 0 : 100 * Math.log(actualScale / minimumScale) / Math.log(maximumScale / minimumScale)} aria-valuetext={range} oninput={(event) => zoom(minimumScale * (maximumScale / minimumScale) ** (+event.currentTarget.value / 100))} />
         <output for={`${uid}-zoom`}>{range}</output>
       </div>
@@ -201,7 +204,7 @@
   <div id={uid} class="ps-timeline" data-stage-width={stageWidth} data-enhanced={enhanced} data-reference-date={referenceDate} data-scale={actualScale} data-axis={axisTop ? 'top' : 'bottom'} data-fit={actualScale === minimumScale}>
     {#if enhanced}
       {#if axisTop}{@render zoomControls()}{:else}{@render legend()}{/if}
-      {#if !layout.items.length}<p class="empty" role="status">{section.emptyLabel ?? 'No events to display. Choose a category or a different date range.'}</p>{/if}
+      {#if !layout.items.length}<p class="empty" role="status">{section.emptyLabel ?? messages().timeline.empty}</p>{/if}
       <!-- Keyboard users can focus the native horizontal scroll region. -->
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <div class="timeline-frame" bind:this={frame} use:observe use:gestures onscroll={pan} role="region" aria-label={section.title} tabindex="0"
@@ -214,8 +217,8 @@
           {#each [...layout.items].sort((a, b) => a.x - b.x || a.lane - b.lane) as item (item.key)}
             {#if item.cluster}
               <button class="cluster" type="button" style:left={`${item.x}px`} style:top={`${item.top - 4}px`} style:--timeline-color={item.category.color} data-cluster={item.key} data-category={item.category.id} data-lane={item.lane}
-                aria-label={`${item.members.length} ${section.eventsLabel ?? 'events'} · ${item.category.title}, ${groupRange(item)}`} aria-haspopup="dialog" use:tooltip={`${item.members.length} ${section.eventsLabel ?? 'events'} · ${groupRange(item)}`} onclick={(e) => activate(e, item)}>{item.members.length}</button>
-            {:else}<TimelineEntry {item} {enhanced} {scroll} {viewport} {eventIcon} locale={section.locale} presentLabel={section.presentLabel} onactivate={activate} />{/if}
+                aria-label={`${item.members.length} ${section.eventsLabel ?? messages().timeline.events} · ${item.category.title}, ${groupRange(item)}`} aria-haspopup="dialog" use:tooltip={`${item.members.length} ${section.eventsLabel ?? messages().timeline.events} · ${groupRange(item)}`} onclick={(e) => activate(e, item)}>{item.members.length}</button>
+            {:else}<TimelineEntry {item} {enhanced} {scroll} {viewport} {eventIcon} tagsLabel={section.tagsLabel} locale={section.locale} presentLabel={presentLabel} onactivate={activate} />{/if}
           {/each}
         </div>
       </div>
@@ -224,17 +227,17 @@
       {#each domain.categories as category (category.id)}
         <div role="group" aria-label={category.title}><h3>{category.title}</h3>
           {#each chronological(domain.events.filter(item => item.category.id === category.id), descending) as entry (entry.key)}
-            <TimelineEntry item={{ ...entry, members: [entry], x: 0, width: 0, top: 0, lane: 0, compact: false, cluster: false }} {enhanced} {eventIcon} locale={section.locale} presentLabel={section.presentLabel} onactivate={activate} />
+            <TimelineEntry item={{ ...entry, members: [entry], x: 0, width: 0, top: 0, lane: 0, compact: false, cluster: false }} {enhanced} {eventIcon} tagsLabel={section.tagsLabel} locale={section.locale} presentLabel={presentLabel} onactivate={activate} />
           {/each}
         </div>
       {/each}
-      {#if !domain.events.length}<p>{section.emptyLabel ?? 'No events to display. Choose a category or a different date range.'}</p>{/if}
+      {#if !domain.events.length}<p>{section.emptyLabel ?? messages().timeline.empty}</p>{/if}
     {/if}
     {#if enhanced && active}
-      <Popup title={selected?.event.title ?? `${active.members.length} ${section.eventsLabel ?? 'events'} · ${active.category.title}`} role="dialog" closable closeLabel={section.closeLabel ?? 'Close details'} {anchor} {anchorPoint} placement="side" onrequestclose={close} bind:element={popup} class="timeline-popup" style={`--timeline-color: ${active.category.color}`}>
+      <Popup title={selected?.event.title ?? `${active.members.length} ${section.eventsLabel ?? messages().timeline.events} · ${active.category.title}`} role="dialog" closable closeLabel={section.closeLabel ?? messages().timeline.close} {anchor} {anchorPoint} placement="side" onrequestclose={close} bind:element={popup} class="timeline-popup" style={`--timeline-color: ${active.category.color}`}>
         {#if selected}
           {#key selected.key}
-            <TimelineDetails event={selected.event} locale={section.locale} presentLabel={section.presentLabel} />
+            <TimelineDetails tagsLabel={section.tagsLabel} event={selected.event} locale={section.locale} presentLabel={presentLabel} />
           {/key}
         {/if}
         {#if active.cluster}
@@ -242,8 +245,8 @@
             <div class="cluster-list" bind:this={list}>
               {#each chronological(active.members, descending) as member (member.key)}
                 <button type="button" class="cluster-row" data-key={member.key} onclick={() => choose(member)}>
-                  <span class="row-icon" aria-hidden="true">{#if eventIcon}{@render eventIcon(member.event)}{:else}<LucideIcon name={timelineIcon(member.event, member.category)} size={20} />{/if}</span>
-                  <span><strong>{eventLabel(member.event)}</strong><span class="row-date">{eventDateLabel(member.event, section.locale, section.presentLabel)}</span></span>
+                  <span class="row-icon" aria-hidden="true">{#if eventIcon}{@render eventIcon(member.event, member.category)}{:else}<LucideIcon name={timelineIcon(member.event, member.category)} size={20} />{/if}</span>
+                  <span><strong>{eventLabel(member.event)}</strong><span class="row-date">{eventDateLabel(member.event, section.locale, presentLabel)}</span></span>
                 </button>
               {/each}
             </div>

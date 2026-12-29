@@ -160,6 +160,11 @@
           </li>
           <li><a href={base + '/docs/reference/types/#page-data'}>PageData</a></li>
           <li><a href={base + '/docs/reference/types/#page-kind'}>PageKind</a></li>
+          <li>
+            <a href={base + '/docs/reference/types/#page-sections-messages'}>
+              PageSectionsMessages
+            </a>
+          </li>
           <li><a href={base + '/docs/reference/types/#page-theme'}>PageTheme</a></li>
           <li><a href={base + '/docs/reference/types/#panel-section-data'}>PanelSectionData</a></li>
           <li>
@@ -207,6 +212,9 @@
               SectionNavigationItem
             </a>
           </li>
+          <li>
+            <a href={base + '/docs/reference/types/#section-text-options'}>SectionTextOptions</a>
+          </li>
           <li><a href={base + '/docs/reference/types/#section-type-map'}>SectionTypeMap</a></li>
           <li><a href={base + '/docs/reference/types/#surface-tone'}>SurfaceTone</a></li>
           <li><a href={base + '/docs/reference/types/#timeline-category'}>TimelineCategory</a></li>
@@ -223,6 +231,10 @@
           </li>
           <li>
             <a href={base + '/docs/reference/types/#timeline-section-data'}>TimelineSectionData</a>
+          </li>
+          <li><a href={base + '/docs/reference/types/#validation-issue'}>ValidationIssue</a></li>
+          <li>
+            <a href={base + '/docs/reference/types/#validation-options'}>ValidationOptions</a>
           </li>
           <li><a href={base + '/docs/reference/types/#video-chapter'}>VideoChapter</a></li>
           <li>
@@ -1594,6 +1606,8 @@
   label: string;
   href?: string;
   /** Follow scroll entry by default, open once on entry or remain open. */
+  /** Native download on a linked preview. A string suggests the file name. */
+  download?: boolean | string;
   mode?: 'scroll' | 'enter' | 'none';
   /** Auto selects up to three, five or seven sheets from the available width. */
   variant?: 'auto' | 'compact' | 'standard' | 'wide';
@@ -1628,9 +1642,14 @@
               </td>
             </tr>
             <tr>
+              <td><code>download</code></td><td><code>boolean | string</code></td><td>
+                Optional
+              </td><td>Native download on a linked preview. A string suggests the file name.</td>
+            </tr>
+            <tr>
               <td><code>mode</code></td><td><code>'scroll' | 'enter' | 'none'</code></td><td>
                 Optional
-              </td><td>Follow scroll entry by default, open once on entry or remain open.</td>
+              </td><td>See the declared value shape and the linked types.</td>
             </tr>
             <tr>
               <td><code>variant</code></td><td>
@@ -2240,6 +2259,22 @@
             <tr>
               <td><code>introduction</code></td><td><code>string</code></td><td>Optional</td><td>
                 Supporting text beneath the heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>introductionContent</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#rich-text-content-data'}>
+                    RichTextContentData
+                  </a>
+                </code>
+              </td><td>Optional</td><td>
+                Rich alternative to introduction. Takes precedence when both are supplied.
+              </td>
+            </tr>
+            <tr>
+              <td><code>reading</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                Align headings, prose and media copy on a shared reading column.
               </td>
             </tr>
             <tr>
@@ -3022,6 +3057,10 @@
   eyebrow?: string;
   headline?: string;
   introduction?: string;
+  /** Rich alternative to introduction. Takes precedence when both are supplied. */
+  introductionContent?: <a href={base + '/docs/reference/types/#rich-text-content-data'}
+              >RichTextContentData</a
+            >;
   content?: <a href={base + '/docs/reference/types/#rich-text-content-data'}>RichTextContentData</a
             >;
   actions?: <a href={base + '/docs/reference/types/#content-action'}>ContentAction</a>[];
@@ -3059,6 +3098,17 @@
             <tr>
               <td><code>introduction</code></td><td><code>string</code></td><td>Optional</td><td>
                 Supporting text beneath the heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>introductionContent</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#rich-text-content-data'}>
+                    RichTextContentData
+                  </a>
+                </code>
+              </td><td>Optional</td><td>
+                Rich alternative to introduction. Takes precedence when both are supplied.
               </td>
             </tr>
             <tr>
@@ -3443,6 +3493,34 @@
       <details>
         <summary>Type declaration</summary>
         <pre><code>'content' | 'detail'</code></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody> </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'page-sections-messages',
+      title: 'PageSectionsMessages',
+      headline: 'PageSectionsMessages',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Partial translations for a PageSectionsProvider subtree. Explicit component labels take
+        precedence, followed by enclosing providers and English.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code>&#123; [K in keyof Labels]?: Partial&lt;Labels[K]&gt; &#125;</code></pre>
       </details>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
       <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
@@ -4126,6 +4204,22 @@
               </td>
             </tr>
             <tr>
+              <td><code>introductionContent</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#rich-text-content-data'}>
+                    RichTextContentData
+                  </a>
+                </code>
+              </td><td>Optional</td><td>
+                Rich alternative to introduction. Takes precedence when both are supplied.
+              </td>
+            </tr>
+            <tr>
+              <td><code>reading</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                Align headings, prose and media copy on a shared reading column.
+              </td>
+            </tr>
+            <tr>
               <td><code>headingLevel</code></td><td>
                 <code>
                   <a href={base + '/docs/reference/types/#heading-level'}>HeadingLevel</a>
@@ -4467,6 +4561,12 @@
   headline?: string;
   eyebrow?: string;
   introduction?: string;
+  /** Rich alternative to introduction. Takes precedence when both are supplied. */
+  introductionContent?: <a href={base + '/docs/reference/types/#rich-text-content-data'}
+              >RichTextContentData</a
+            >;
+  /** Align headings, prose and media copy on a shared reading column. */
+  reading?: boolean;
   headingLevel?: <a href={base + '/docs/reference/types/#heading-level'}>HeadingLevel</a>;
   headingSize?: <a href={base + '/docs/reference/types/#heading-size'}>HeadingSize</a>;
   /** Align the headline, eyebrow and introduction. Default left; HeroSection ignores this option. */
@@ -4510,6 +4610,22 @@
             <tr>
               <td><code>introduction</code></td><td><code>string</code></td><td>Optional</td><td>
                 Supporting text beneath the heading.
+              </td>
+            </tr>
+            <tr>
+              <td><code>introductionContent</code></td><td>
+                <code>
+                  <a href={base + '/docs/reference/types/#rich-text-content-data'}>
+                    RichTextContentData
+                  </a>
+                </code>
+              </td><td>Optional</td><td>
+                Rich alternative to introduction. Takes precedence when both are supplied.
+              </td>
+            </tr>
+            <tr>
+              <td><code>reading</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                Align headings, prose and media copy on a shared reading column.
               </td>
             </tr>
             <tr>
@@ -4717,6 +4833,97 @@
                 </code>
               </td><td>Optional</td><td>
                 HTML heading level; inherits the surrounding context when omitted.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'section-text-options',
+      title: 'SectionTextOptions',
+      headline: 'SectionTextOptions',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Select which fields contribute to extracted text. Optional Markdown and custom section
+        callbacks belong to the consumer.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#section-text-options'}
+              >SectionTextOptions</a
+            >&lt;T extends Extension = <a href={base + '/docs/reference/types/#section-data'}
+              >SectionData</a
+            >&gt; &#123;
+  headings?: boolean;
+  descriptions?: boolean;
+  captions?: boolean;
+  actions?: boolean;
+  metadata?: boolean;
+  code?: boolean;
+  /** Supply a Markdown parser when the source itself should not be indexed. */
+  markdown?: (body: string) =&gt; string;
+  /** A custom renderer can replace the entire contribution of its section. */
+  extractors?: &#123; [K in T['type']]?: (section: Extract&lt;T, &#123; type: K &#125;&gt;) =&gt; string &#125;;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>headings</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>descriptions</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>captions</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>actions</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                Link actions in display order.
+              </td>
+            </tr>
+            <tr>
+              <td><code>metadata</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>code</code></td><td><code>boolean</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
+              <td><code>markdown</code></td><td><code>(body: string) =&gt; string</code></td><td>
+                Optional
+              </td><td>Supply a Markdown parser when the source itself should not be indexed.</td>
+            </tr>
+            <tr>
+              <td><code>extractors</code></td><td>
+                <code>
+                  &#123; [K in T['type']]?: (section: Extract&lt;T, &#123; type: K &#125;&gt;) =&gt;
+                  string &#125;
+                </code>
+              </td><td>Optional</td><td>
+                A custom renderer can replace the entire contribution of its section.
               </td>
             </tr>
           </tbody>
@@ -5499,6 +5706,7 @@
   categoriesLabel?: string;
   eventsLabel?: string;
   closeLabel?: string;
+  tagsLabel?: string;
   start?: <a href={base + '/docs/reference/types/#timeline-date'}>TimelineDate</a>;
   end?: <a href={base + '/docs/reference/types/#timeline-date'}>TimelineDate</a>;
   /** End of ongoing events, unless end is supplied. Default: the SSR render's UTC date. */
@@ -5581,6 +5789,11 @@
               </td>
             </tr>
             <tr>
+              <td><code>tagsLabel</code></td><td><code>string</code></td><td>Optional</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+            <tr>
               <td><code>start</code></td><td>
                 <code>
                   <a href={base + '/docs/reference/types/#timeline-date'}>TimelineDate</a>
@@ -5616,6 +5829,102 @@
             <tr>
               <td><code>emptyLabel</code></td><td><code>string</code></td><td>Optional</td><td>
                 See the declared value shape and the linked types.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'validation-issue',
+      title: 'ValidationIssue',
+      headline: 'ValidationIssue',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>A field path and stable issue code returned by the optional validation entry point.</p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#validation-issue'}>ValidationIssue</a
+            > &#123;
+  path: (string | number)[];
+  code: string;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>path</code></td><td><code>(string | number)[]</code></td><td>
+                Required
+              </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>code</code></td><td><code>string</code></td><td>Required</td><td>
+                See the declared value shape and the linked types.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'validation-options',
+      title: 'ValidationOptions',
+      headline: 'ValidationOptions',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Additional section validators keyed by type. Return field paths relative to that section.
+      </p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code
+            >interface <a href={base + '/docs/reference/types/#validation-options'}
+              >ValidationOptions</a
+            > &#123;
+  /** Custom section types still require the shared heading, ID and layout contract.
+   * Return issues relative to the custom section. */
+  extensions?: Record&lt;
+    string,
+    (section: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; readonly <a
+              href={base + '/docs/reference/types/#validation-issue'}>ValidationIssue</a
+            >[]
+  &gt;;
+&#125;</code
+          ></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody>
+            <tr>
+              <td><code>extensions</code></td><td>
+                <code>
+                  Record&lt; string, (section: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt;
+                  readonly <a href={base + '/docs/reference/types/#validation-issue'}>
+                    ValidationIssue
+                  </a>[] &gt;
+                </code>
+              </td><td>Optional</td><td>
+                Custom section types still require the shared heading, ID and layout contract.
+                Return issues relative to the custom section.
               </td>
             </tr>
           </tbody>

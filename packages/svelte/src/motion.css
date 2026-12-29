@@ -1,0 +1,11 @@
+/* Shared interaction timings. Override on a subtree to keep native controls in sync. */
+:root {
+  --ps-motion-fast: 180ms;
+  --ps-motion-content: 280ms;
+  --ps-motion-control: 300ms;
+  --ps-ease-fast: ease;
+  --ps-ease-standard: cubic-bezier(.2,.4,.3,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ps-motion-fast: 0ms; --ps-motion-content: 0ms; --ps-motion-control: 0ms; }
+}

@@ -84,6 +84,24 @@
   mediaSide: 'right', media: { kind: 'document', document: issue },
   actions: [{label: 'Read the magazine', href: issue.href}]
 }]}/>`
+    },
+    {
+      language: 'svelte',
+      code: `<script lang="ts">
+  import { Sections, type SectionData } from '@page-sections/svelte';
+  const sections: SectionData[] = [
+    { type:'richText', id:'start', title:'Start', headline:'Tools', reading:true,
+      introductionContent: {blocks:[{type:'paragraph',text:[{type:'text',text:'See the '},{type:'link',text:'detail',href:'#detail'}]}]},
+      body:'Choose a size before cutting.' },
+    { type:'mediaText', id:'detail', title:'Detail', headline:'Cutting', reading:true,
+      align:'top', content:{body:'Mark the grain first.'},
+      media:{kind:'image',image:{src:'/grain.webp',alt:'Cut parallel to the grain'}} }
+  ];
+<\/script>
+
+<div style="--ps-reading-width: 38rem; --ps-reading-gap: 2rem">
+  <Sections {sections} />
+</div>`
     }
   ];
 </script>
@@ -237,6 +255,32 @@
       </p>
       <CodeBlock {...examples[3]} highlighted={data.highlights[3]} />
       <a href={base + '/examples/media/'}>Explore the combined page</a>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'reading-columns',
+      title: 'Aligning article text',
+      headline: 'Aligning article text',
+      variant: 'content',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Use <code>reading: true</code> on adjoining rich text and media rows. Headings and prose use
+        the same measure. Media defaults to the right, and <code>mediaSide: 'left'</code> mirrors the
+        layout. Below an 840px container width the text comes first. The reading grid replaces the usual
+        media width ratios. Use an ordinary row for an independent split.
+      </p>
+      <p>
+        Set <code>introductionContent</code> to a
+        <a href={base + '/docs/reference/types/#rich-text-content-data'}>RichTextContentData</a>
+        value to replace the plain introduction. The same link and emphasis runs work in a hero and a
+        media grid. See
+        <a href={base + '/docs/reference/tokens/#reading-and-motion'}>reading and motion tokens</a>.
+      </p>
+      <CodeBlock {...examples[5]} highlighted={data.highlights[5]} />
     </div>
   </Section>
 </ContentPage>

@@ -1,5 +1,11 @@
 # @page-sections/core
 
+## 0.14.0
+
+### Minor Changes
+
+- Add a scoped PageSectionsProvider for accessible labels, linked introductions, reading columns, native document downloads, timeline category context and shared motion tokens. Extract text from section trees and check serialized content with the optional @page-sections/core/validation entry point.
+
 ## 0.13.0
 
 ### Minor Changes

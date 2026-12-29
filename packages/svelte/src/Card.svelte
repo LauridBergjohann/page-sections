@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends CardItem">
+  import './motion.css';
   import { getContext, untrack, type Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { safeHref, type CardItem, type CardSize, type SurfaceTone, type CardMediaAspect, type CardMediaFit, type CardContentPlacement, type CardTextTone, type HeadingLevel } from '@page-sections/core';
@@ -61,9 +62,9 @@
 </article>
 <style>
   .ps-card { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr; width: 100%; min-width: 0; height: 100%; color: var(--ps-ink); border-radius: var(--ps-radius); }
-  .surface { position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 1px solid var(--ps-border); border-radius: inherit; background: var(--ps-section-standard); transition: box-shadow 280ms cubic-bezier(.2,.4,.3,1), border-color 280ms cubic-bezier(.2,.4,.3,1); }
+  .surface { position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 1px solid var(--ps-border); border-radius: inherit; background: var(--ps-section-standard); transition: box-shadow var(--ps-motion-content) var(--ps-ease-standard), border-color var(--ps-motion-content) var(--ps-ease-standard); }
   /* Keep the outline above clipped media without clipping link focus rings or card shadows. */
-  .ps-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; border: 1px solid var(--ps-border); border-radius: inherit; transition: border-color 280ms cubic-bezier(.2,.4,.3,1); }
+  .ps-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; border: 1px solid var(--ps-border); border-radius: inherit; transition: border-color var(--ps-motion-content) var(--ps-ease-standard); }
   [data-tone='muted'] .surface { background: var(--ps-section-muted); }
   [data-shadow='true'] .surface { box-shadow: var(--ps-surface-shadow, var(--ps-default-surface-shadow)); }
   .ps-card:has(:focus-visible) > .surface { border-color: var(--ps-accent); box-shadow: var(--ps-surface-shadow, var(--ps-default-surface-shadow)); }
@@ -82,7 +83,7 @@
   .media-frame { position: relative; width: 100%; aspect-ratio: var(--ps-card-media-aspect); align-self: start; border-radius: var(--ps-radius) var(--ps-radius) 0 0; }
   .media-viewport { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; }
   .media-frame.no-media { display: none; }
-  .media { position: absolute; inset: min(var(--ps-card-media-inset), 33%); transition: inset 280ms cubic-bezier(.2,.4,.3,1), transform 280ms cubic-bezier(.2,.4,.3,1); }
+  .media { position: absolute; inset: min(var(--ps-card-media-inset), 33%); transition: inset var(--ps-motion-content) var(--ps-ease-standard), transform var(--ps-motion-content) var(--ps-ease-standard); }
   [data-media-fit='cover'] .media { inset: 0; }
   .media :global(picture), .media :global(img) { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
   [data-media-fit='cover'] .media :global(img) { object-fit: cover; }

@@ -1,19 +1,25 @@
 <script lang="ts">
+  import './motion.css';
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import type { Snippet } from 'svelte';
   import { safeHref, type MenuItem } from '@page-sections/core';
   let {
     items,
     activeId,
-    label = 'Page navigation',
+    label: providedLabel,
     icon,
+    showPagesIn,
     disclosureIcon
   }: {
     items: MenuItem[];
     activeId?: string;
     label?: string;
     icon?: Snippet<[MenuItem]>;
+    showPagesIn?: string;
     disclosureIcon?: Snippet;
   } = $props();
+  const label = $derived(providedLabel ?? messages().navigation.pages);
   const current = (item: MenuItem): boolean => (activeId ? item.id === activeId : !!item.current);
   const active = (item: MenuItem): boolean =>
     current(item) || (item.children?.some(active) ?? false);
@@ -43,7 +49,7 @@
         {#if item.children?.length}
           <details open={active(item)}>
             <!-- svelte-ignore a11y_no_redundant_roles (Keep styled disclosures exposed as buttons in browser accessibility trees.) -->
-            <summary role="button" aria-label={`Show pages in ${item.label}`}
+            <summary role="button" aria-label={(showPagesIn ?? messages().navigation.showPagesIn).replaceAll('{title}', () => item.label)}
               ><span aria-hidden="true"
                 >{#if disclosureIcon}{@render disclosureIcon()}{:else}<svg
                     width="16"
@@ -67,7 +73,7 @@
 </nav>
 
 <style>
-  a, summary { transition: background-color 300ms cubic-bezier(.2,.4,.3,1), color 300ms cubic-bezier(.2,.4,.3,1); }
+  a, summary { transition: background-color var(--ps-motion-control) var(--ps-ease-standard), color var(--ps-motion-control) var(--ps-ease-standard); }
   @media (prefers-reduced-motion: reduce) { a, summary { transition: none; } }
   ul {
     list-style: none;

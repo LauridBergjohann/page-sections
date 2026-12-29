@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import type { TimelineEvent } from '@page-sections/core';
   import MediaContent from './MediaContent.svelte';
   import { timelineMedia } from './timelineMedia.js';
@@ -10,11 +12,13 @@
     event,
     locale,
     presentLabel,
+    tagsLabel,
     disclosure = false
   }: {
     disclosure?: boolean;
     event: TimelineEvent;
     locale?: string;
+    tagsLabel?: string;
     presentLabel?: string;
   } = $props();
   const date = $derived(eventDateLabel(event, locale, presentLabel));
@@ -44,7 +48,7 @@
       ? { body: event.description, format: 'text' }
       : event.description}
   />{/if}
-{#if event.tags?.length}<ul class="tags" aria-label="Tags">
+{#if event.tags?.length}<ul class="tags" aria-label={tagsLabel ?? messages().timeline.tags}>
     {#each event.tags as tag}<li>{tag}</li>{/each}
   </ul>{/if}
 {#if event.action}<Actions actions={[event.action]} />{/if}

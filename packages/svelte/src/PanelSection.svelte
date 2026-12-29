@@ -13,9 +13,9 @@
 <Section {section} renderHeader={false}>
   <!-- Section already supplies the next heading level for the panel's body. -->
   <ContentPanel tone={section.tone} actions={section.actions}>
-    {#if section.headline || section.eyebrow || section.introduction}
+    {#if section.headline || section.eyebrow || section.introductionContent || section.introduction}
       <div class="panel-heading">
-        <Heading text={section.headline} id={`${section.id}-title`} level={level} size={section.headingSize ?? 'm'} align={section.headingAlign} eyebrow={section.eyebrow} introduction={section.introduction} />
+        <Heading text={section.headline} id={`${section.id}-title`} level={level} size={section.headingSize ?? 'm'} align={section.headingAlign} eyebrow={section.eyebrow} introduction={section.introduction} introductionContent={section.introductionContent} />
       </div>
     {/if}
     <RichTextContent content={{ blocks: section.blocks }} />

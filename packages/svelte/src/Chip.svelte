@@ -1,4 +1,5 @@
 <script lang="ts">
+  import './motion.css';
   import type { Snippet } from 'svelte';
   import type { HTMLButtonAttributes } from 'svelte/elements';
   import { tooltip } from './tooltip.js';
@@ -19,7 +20,7 @@
 </button>
 
 <style>
-  .ps-chip { display: inline-flex; align-items: center; gap: .5rem; box-sizing: border-box; height: 44px; min-width: 0; max-width: 100%; padding: .5rem .75rem; overflow: hidden; border: 1px solid var(--ps-border); border-radius: 999px; background: var(--ps-section-standard); color: var(--ps-ink); font: inherit; font-weight: 400; line-height: 1.25; cursor: pointer; transition: background-color 300ms cubic-bezier(.2,.4,.3,1), border-color 300ms cubic-bezier(.2,.4,.3,1); }
+  .ps-chip { display: inline-flex; align-items: center; gap: .5rem; box-sizing: border-box; height: 44px; min-width: 0; max-width: 100%; padding: .5rem .75rem; overflow: hidden; border: 1px solid var(--ps-border); border-radius: 999px; background: var(--ps-section-standard); color: var(--ps-ink); font: inherit; font-weight: 400; line-height: 1.25; cursor: pointer; transition: background-color var(--ps-motion-control) var(--ps-ease-standard), border-color var(--ps-motion-control) var(--ps-ease-standard); }
   .ps-chip[aria-pressed='true'] { border-color: transparent; background: color-mix(in srgb, var(--ps-chip-color, var(--ps-accent)) 17%, var(--ps-section-standard)); font-weight: 650; }
   .ps-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ps-chip-icon, .ps-chip-trailing-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px; height: 20px; }

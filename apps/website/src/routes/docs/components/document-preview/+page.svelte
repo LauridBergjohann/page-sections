@@ -21,9 +21,9 @@
 <\/script>
 
 <div style="max-width:320px">
-  <DocumentPreview {pages} mode="enter" href="/documents/montage.pdf"
-    label="Open assembly instructions (PDF, 3 pages)">
-    <strong>Open assembly instructions</strong>
+  <DocumentPreview {pages} mode="enter" href="/documents/montage.pdf" download="manual.pdf"
+    label="Download assembly instructions (PDF, 3 pages)">
+    <strong>Download assembly instructions</strong>
     <small>PDF · 3 pages</small>
   </DocumentPreview>
 </div>`
@@ -182,9 +182,11 @@
           Empty lists render nothing.
         </li>
         <li>
-          <code>label</code> names the whole preview. A safe <code>href</code> makes it one link. Omit
-          it for a static illustration without a tab stop. Pass optional non-interactive caption markup
-          as children.
+          <code>label</code> names the whole preview. A safe <code>href</code> makes it one link.
+          Add <code>download</code> or <code>download="manual.pdf"</code> to suggest a download. The browser
+          decides how to handle links to other origins. Keep any caption inside the same link. Omit it
+          for a static illustration without a tab stop. Pass optional non-interactive caption markup as
+          children.
         </li>
         <li>
           <code>variant</code> defaults to auto. Below 370 px it shows up to three sheets, from 370 px

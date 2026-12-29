@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { safeHref, type FooterLink, type FooterMenuGroup } from '@page-sections/core';
@@ -18,9 +20,12 @@
   };
   let {
     brand, social = [], menu = [], footnote, links,
-    socialLabel = 'Social media', menuLabel = 'Footer navigation', linksLabel = 'Important links',
+    socialLabel: providedSocialLabel, menuLabel: providedMenuLabel, linksLabel: providedLinksLabel,
     class: className = '', ...rest
   }: Props = $props();
+  const socialLabel = $derived(providedSocialLabel ?? messages().footer.social);
+  const menuLabel = $derived(providedMenuLabel ?? messages().footer.menu);
+  const linksLabel = $derived(providedLinksLabel ?? messages().footer.links);
   const groups = $derived.by(() => {
     if (menu.length > 4) throw new Error('Footer supports at most four menu groups.');
     return menu;

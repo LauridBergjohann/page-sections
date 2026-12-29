@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { HeadingLevel, HeadingSize, HeadingAlign } from '@page-sections/core';
+  import type { RichTextContentData, HeadingLevel, HeadingSize, HeadingAlign } from '@page-sections/core';
+  import RichTextContent from './RichTextContent.svelte';
   import './styles.css';
   let {
     text,
@@ -8,7 +9,8 @@
     align = 'left',
     id,
     eyebrow,
-    introduction
+    introduction,
+    introductionContent
   }: {
     text?: string;
     level?: HeadingLevel;
@@ -17,13 +19,16 @@
     id?: string;
     eyebrow?: string;
     introduction?: string;
+    introductionContent?: RichTextContentData;
   } = $props();
 </script>
 
 <div class="ps-heading" data-size={size} data-align={align}>
   {#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
   {#if text}<svelte:element this={`h${level}`} {id} class="headline">{text}</svelte:element>{/if}
-  {#if introduction}<p class="introduction">{introduction}</p>{/if}
+  {#if introductionContent}
+    <div class="introduction"><RichTextContent content={introductionContent} /></div>
+  {:else if introduction}<p class="introduction">{introduction}</p>{/if}
 </div>
 
 <style>
@@ -58,6 +63,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
+  .introduction :global(a) { color: var(--ps-accent); text-decoration: underline; text-underline-offset: .16em; }
   .introduction {
     margin: 0.75rem 0 0;
     max-width: 64ch;

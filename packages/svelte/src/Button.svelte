@@ -1,4 +1,5 @@
 <script lang="ts">
+  import './motion.css';
   import { safeHref } from '@page-sections/core';
   import { tooltip } from './tooltip.js';
   import type { ButtonProps } from './button.js';
@@ -24,7 +25,7 @@
 {/if}
 
 <style>
-  .ps-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; box-sizing: border-box; min-height: 40px; padding: .75rem 1.25rem; border: 1px solid var(--ps-accent); border-radius: var(--ps-radius); font: inherit; font-weight: 600; line-height: 1.25; text-decoration: none; cursor: pointer; background: var(--ps-accent); color: var(--ps-on-accent); transition: background-color 300ms cubic-bezier(.2,.4,.3,1), color 300ms cubic-bezier(.2,.4,.3,1), border-color 300ms cubic-bezier(.2,.4,.3,1); }
+  .ps-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; box-sizing: border-box; min-height: 40px; padding: .75rem 1.25rem; border: 1px solid var(--ps-accent); border-radius: var(--ps-radius); font: inherit; font-weight: 600; line-height: 1.25; text-decoration: none; cursor: pointer; background: var(--ps-accent); color: var(--ps-on-accent); transition: background-color var(--ps-motion-control) var(--ps-ease-standard), color var(--ps-motion-control) var(--ps-ease-standard), border-color var(--ps-motion-control) var(--ps-ease-standard); }
   .ps-button[data-variant='secondary'] { color: var(--ps-accent); background: var(--ps-section-standard); }
   .ps-button[data-variant='icon'] { width: 40px; height: 40px; flex: none; padding: 0; color: var(--ps-ink); background: var(--ps-section-standard); border-color: var(--ps-border); border-radius: .5rem; }
   @media (hover: hover) {

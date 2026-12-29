@@ -20,7 +20,7 @@
       {:else}<p role="alert">Hero video requires loop mode.</p>{/if}
     {/if}
     <div class="copy" class:panel={section.textBackground !== false}>
-      <Heading text={section.headline ?? section.title} level={level} size={section.headingSize ?? 'xl'} id={section.id + '-title'} eyebrow={section.eyebrow} introduction={section.introduction} />
+      <Heading text={section.headline ?? section.title} level={level} size={section.headingSize ?? 'xl'} id={section.id + '-title'} eyebrow={section.eyebrow} introduction={section.introduction} introductionContent={section.introductionContent} />
       <Actions actions={section.actions} />
       {@render children?.()}
     </div>

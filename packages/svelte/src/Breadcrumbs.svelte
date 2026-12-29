@@ -1,13 +1,17 @@
 <script lang="ts">
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import { safeHref, type Breadcrumb } from '@page-sections/core';
   import LucideIcon from './LucideIcon.svelte';
   import './styles.css';
-  let { items, label = 'Breadcrumb', homeHref = '/', homeLabel = 'Home' }: {
+  let { items, label: providedLabel, homeHref = '/', homeLabel: providedHomeLabel }: {
     items: Breadcrumb[];
     label?: string;
     homeHref?: string;
     homeLabel?: string;
   } = $props();
+  const label = $derived(providedLabel ?? messages().navigation.breadcrumb);
+  const homeLabel = $derived(providedHomeLabel ?? messages().navigation.home);
   // Accept existing trails that already include Home without duplicating it.
   const trail = $derived(items[0]?.href?.replace(/\/+$/, '') === homeHref.replace(/\/+$/, '')
     ? items.slice(1) : items);

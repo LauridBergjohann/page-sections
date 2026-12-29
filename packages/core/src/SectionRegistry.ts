@@ -1,4 +1,5 @@
 import type { SectionDefinition, SectionNavigationItem } from './types.js';
+export const isSectionId = (id: string) => /^[a-z][a-z0-9-]*$/.test(id);
 export const SECTION_REGISTRY = Symbol('page-section-registry');
 /** Beta.8 lifecycle registry, with ordering for keyed moves and detached snapshots. */
 export class SectionRegistry {
@@ -8,7 +9,7 @@ export class SectionRegistry {
   register(section: SectionDefinition) {
     const token = Symbol(section.id);
     const update = (next: SectionDefinition) => {
-      if (!/^[a-z][a-z0-9-]*$/.test(next.id) || !next.title.trim()) throw new Error('Sections require a lowercase anchor and non-empty title.');
+      if (!isSectionId(next.id) || !next.title.trim()) throw new Error('Sections require a lowercase anchor and non-empty title.');
       for (const [key, item] of this.entries) if (key !== token && item.id === next.id) throw new Error(`Duplicate section id "${next.id}".`);
       const previous = this.entries.get(token);
       if (previous?.id === next.id && previous.title === next.title && previous.headingLevel === next.headingLevel) return;

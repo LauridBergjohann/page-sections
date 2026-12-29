@@ -1,4 +1,7 @@
 <script lang="ts">
+  import './motion.css';
+  import { useMessages } from './messages.js';
+  const messages = useMessages();
   import Popup from './Popup.svelte';
   import { onDestroy, type Snippet } from 'svelte';
   import { safeHref, type MenuItem } from '@page-sections/core';
@@ -9,12 +12,16 @@
     items,
     variant = 'desktop',
     icon,
+    mobilePagesLabel,
+    showPagesIn,
     closeKey,
     onOpenChange
   }: {
     items: MenuItem[];
     variant?: 'desktop' | 'mobile';
     icon?: Snippet<[MenuItem]>;
+    mobilePagesLabel?: string;
+    showPagesIn?: string;
     closeKey?: unknown;
     onOpenChange?: (open: boolean) => void;
   } = $props();
@@ -62,7 +69,7 @@
   }}
 />
 {#if variant === 'mobile'}
-  <SidebarNavigation {items} {icon} label="Mobile pages" />
+  <SidebarNavigation {items} {icon} {showPagesIn} label={mobilePagesLabel ?? messages().navigation.mobilePages} />
 {:else}
   <ul bind:this={host} class="ps-main-menu ps-selection-track"
     use:selectionIndicator={{ items: ':scope > li > a', selected: '.active' }}>
@@ -114,7 +121,7 @@
 {/if}
 
 <style>
-  a { transition: background-color 300ms cubic-bezier(.2,.4,.3,1), color 300ms cubic-bezier(.2,.4,.3,1); }
+  a { transition: background-color var(--ps-motion-control) var(--ps-ease-standard), color var(--ps-motion-control) var(--ps-ease-standard); }
   @media (prefers-reduced-motion: reduce) { a { transition: none; } }
   ul {
     display: flex;
@@ -193,7 +200,7 @@
     border-radius: 2px; background: var(--ps-accent); pointer-events: none;
     transform: translate3d(calc(var(--ps-selection-x) + (var(--ps-selection-width) - 40px) / 2), calc(var(--ps-selection-y) + var(--ps-selection-height) - 3px), 0);
   }
-  .ps-main-menu:global([data-ps-selection-animated])::after { transition: transform 180ms ease; }
+  .ps-main-menu:global([data-ps-selection-animated])::after { transition: transform var(--ps-motion-fast) var(--ps-ease-fast); }
   @media (prefers-reduced-motion: reduce) {
     .ps-main-menu:global([data-ps-selection-animated])::after { transition: none; }
   }

@@ -112,6 +112,25 @@ declare module '@page-sections/core' {
 >`,
       group: 'custom',
       filename: 'App.svelte'
+    },
+    {
+      language: 'svelte',
+      code: `<script lang="ts">
+  import { ContentPage, Sections, type PageData } from '@page-sections/svelte';
+  import Quote from './Quote.svelte';
+  import type {} from './quote.js';
+
+  let { documentId, page }: { documentId: string; page: PageData } = $props();
+<\/script>
+
+{#key documentId}
+  <ContentPage {page} showContentMenu>
+    <Sections sections={page.sections} renderers={{ quote: Quote }} />
+    {#snippet pageEnd()}<a href="/archive">All entries</a>{/snippet}
+  </ContentPage>
+{/key}`,
+      group: 'custom',
+      filename: 'Preview.svelte'
     }
   ];
 </script>
@@ -492,6 +511,33 @@ declare module '@page-sections/core' {
         Related: <a href={base + '/docs/reference/core-api/'}>Core API</a>,
         <a href={base + '/docs/advanced/ssr/'}>SSR and Progressive Enhancement</a>.
       </p>
+    </div>
+  </Section>
+  <Section
+    section={{
+      id: 'document-preview',
+      title: 'One renderer for preview and publication',
+      headline: 'One renderer for preview and publication',
+      variant: 'content',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>
+        Use the same component with a resolved document in the editor and on the published route.
+        Keep stable section IDs and media URLs in the document. In a persistent route layout, key
+        the page by document identity so the next set of headings has its own registry. Use <code>
+          pageEnd
+        </code> for related cards outside the article outline.
+      </p>
+      <p>
+        For custom models, register a function under <code>extensions.quote</code> in the validator.
+        It receives the raw section and returns issues relative to that section. The built-in ID and
+        layout checks still apply. Register <code>extractors.quote</code> with the text extractor to supply
+        the matching searchable text. The application resolves references and checks editorial rules before
+        rendering.
+      </p>
+      <CodeBlock {...examples[4]} highlighted={data.highlights[4]} />
     </div>
   </Section>
 </ContentPage>

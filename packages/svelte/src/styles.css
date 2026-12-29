@@ -1,5 +1,6 @@
 @import './layout.generated.css';
 @import './shadows.css';
+@import './motion.css';
 :root {
   --ps-background: #f6f7f9; --ps-ink: #172330; --ps-body: #465564; --ps-accent: #125cb0; --ps-on-accent: #fff;
   --ps-section-standard: #fff; --ps-section-muted: #e8edf3; --ps-radius: 18px;
