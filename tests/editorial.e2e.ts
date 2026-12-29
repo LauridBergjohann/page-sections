@@ -67,6 +67,8 @@ test('the same reading edge survives resize, hydration and a live locale change'
       .locator('summary')
       .first()
       .evaluate((el) => getComputedStyle(el).transitionDuration.split(',')[0]);
+  expect(await duration()).toBe('0.175s');
+  await root.evaluate((el) => el.style.setProperty('--ps-motion-control', 'inherit'));
   expect(await duration()).toBe('0.3s');
   await root.evaluate((el) => el.style.setProperty('--ps-motion-control', '125ms'));
   expect(await duration()).toBe('0.125s');
