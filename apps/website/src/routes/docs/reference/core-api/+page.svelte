@@ -715,6 +715,7 @@ export function indexDocument(value: unknown) {
                     MediaTextSectionData
                   </a>
                 </code>,
+                <code><a href={base + '/docs/reference/types/#stack-order'}>StackOrder</a></code>,
                 <code>
                   <a href={base + '/docs/reference/types/#comparison-section-data'}>
                     ComparisonSectionData
