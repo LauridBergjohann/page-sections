@@ -88,7 +88,8 @@ test('the same reading edge survives resize, hydration and a live locale change'
   );
   await expect(root.locator('#history [data-category-icon="ship"]')).toHaveCount(1);
   await page.setViewportSize({ width: 390, height: 800 });
-  expect((await box('#download a'))[1]).toBeGreaterThan((await box('#download .ps-prose'))[1]);
+  // The reading column keeps its width when the document moves above the copy.
+  expect((await box('#download a'))[1]).toBeLessThan((await box('#download .ps-prose'))[1]);
   expect((await box('#download .ps-prose'))[2]).toBeCloseTo(
     (await box('#reading .ps-prose'))[2],
     0

@@ -93,7 +93,7 @@
     { type:'richText', id:'start', title:'Start', headline:'Tools', reading:true,
       introductionContent: {blocks:[{type:'paragraph',text:[{type:'text',text:'See the '},{type:'link',text:'detail',href:'#detail'}]}]},
       body:'Choose a size before cutting.' },
-    { type:'mediaText', id:'detail', title:'Detail', headline:'Cutting', reading:true,
+    { type:'mediaText', id:'detail', title:'Detail', headline:'Cutting', reading:true, stackOrder:'text-first',
       align:'top', content:{body:'Mark the grain first.'},
       media:{kind:'image',image:{src:'/grain.webp',alt:'Cut parallel to the grain'}} }
   ];
@@ -161,8 +161,11 @@
       <p>
         Set mediaSide to left (default) or right. The mediaWidth values 40, 50 (default) and 60
         select the nearest grid spans. Set align to top, center (default) or bottom. Below 840px the
-        medium comes first. Set bleed to true on a full page without sidebars to extend the medium
-        to the outer edge. The text stays on the grid.
+        medium comes first. Choose <code>stackOrder: 'text-first'</code> to put the copy first instead.
+        This setting also applies to artwork heroes, images and videos. It sets the source order for screen
+        readers and keyboard navigation. The media side controls wide layouts independently. Set bleed
+        to true on a full page without sidebars to extend the medium to the outer edge. The text stays
+        on the grid.
       </p>
       <p>
         Choose image, video or document with the kind field. A media snippet can replace the data
@@ -269,9 +272,10 @@
     <div class="prose">
       <p>
         Use <code>reading: true</code> on adjoining rich text and media rows. Headings and prose use
-        the same measure. Media defaults to the right, and <code>mediaSide: 'left'</code> mirrors the
-        layout. Below an 840px container width the text comes first. The reading grid replaces the usual
-        media width ratios. Use an ordinary row for an independent split.
+        the same measure. Media defaults to the right, and <code>mediaSide: 'left'</code> mirrors
+        the layout. Below 840px the medium comes first by default. To preserve the pre-0.15 reading
+        layout, set <code>stackOrder</code> to <code>text-first</code>. The reading grid replaces
+        the usual media width ratios. Use an ordinary row for an independent split.
       </p>
       <p>
         Set <code>introductionContent</code> to a

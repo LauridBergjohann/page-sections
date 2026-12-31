@@ -112,9 +112,11 @@ export type SectionMedia =
   | { kind: 'image'; image: ImageData }
   | { kind: 'video'; video: VideoData }
   | { kind: 'document'; document: DocumentPreviewData };
+export type StackOrder = 'media-first' | 'text-first';
 export interface MediaTextSectionData extends SectionDefinition {
   type: 'mediaText';
   media: SectionMedia;
+  stackOrder?: StackOrder;
   mediaSide?: 'left' | 'right';
   mediaWidth?: 40 | 50 | 60;
   align?: 'top' | 'center' | 'bottom';
@@ -227,10 +229,10 @@ export interface TimelineSectionData extends SectionDefinition {
   emptyLabel?: string;
 }
 export interface HeadingSectionData extends SectionDefinition { type: 'heading' }
-export type HeroSectionData = SectionDefinition & { type: 'hero'; size?: CardSize; textBackground?: boolean; actions?: ContentAction[]; composition?: 'overlay' | 'artwork'; imageSide?: 'left' | 'right' } & ({ image?: ImageData; video?: never } | { image?: never; video: LoopVideoData });
+export type HeroSectionData = SectionDefinition & { type: 'hero'; size?: CardSize; textBackground?: boolean; actions?: ContentAction[]; composition?: 'overlay' | 'artwork'; stackOrder?: StackOrder; imageSide?: 'left' | 'right' } & ({ image?: ImageData; video?: never } | { image?: never; video: LoopVideoData });
 export type RichTextSectionData = SectionDefinition & RichTextContentData & { type: 'richText' };
 export interface PanelSectionData extends SectionDefinition { type: 'panel'; blocks: RichTextBlock[]; tone?: SurfaceTone; actions?: ContentAction[] }
-export interface ImageSectionData extends SectionDefinition { type: 'image'; image: ImageData; description?: string; imageSide?: 'left' | 'right' }
+export interface ImageSectionData extends SectionDefinition { type: 'image'; image: ImageData; description?: string; stackOrder?: StackOrder; imageSide?: 'left' | 'right' }
 /** Start time in seconds, measured from the beginning of the video. */
 export interface VideoChapter { label: string; start: number }
 export interface VideoChaptersSectionData extends SectionDefinition {
@@ -245,7 +247,7 @@ export interface VideoChaptersSectionData extends SectionDefinition {
   autoplay?: boolean;
   loop?: boolean;
 }
-export interface VideoSectionData extends SectionDefinition { type: 'video'; video: VideoData; description?: string; videoSide?: 'left' | 'right' }
+export interface VideoSectionData extends SectionDefinition { type: 'video'; video: VideoData; description?: string; stackOrder?: StackOrder; videoSide?: 'left' | 'right' }
 /** Circle colors reuse section surfaces or the primary-button foreground/background. */
 export type FeatureIconTone = SurfaceTone | 'primary';
 export interface FeatureItem { id: string; itemKey?: string; icon: string; title: string; description: string; href?: string }

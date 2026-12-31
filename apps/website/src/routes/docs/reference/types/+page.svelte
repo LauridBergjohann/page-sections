@@ -216,6 +216,7 @@
             <a href={base + '/docs/reference/types/#section-text-options'}>SectionTextOptions</a>
           </li>
           <li><a href={base + '/docs/reference/types/#section-type-map'}>SectionTypeMap</a></li>
+          <li><a href={base + '/docs/reference/types/#stack-order'}>StackOrder</a></li>
           <li><a href={base + '/docs/reference/types/#surface-tone'}>SurfaceTone</a></li>
           <li><a href={base + '/docs/reference/types/#timeline-category'}>TimelineCategory</a></li>
           <li><a href={base + '/docs/reference/types/#timeline-date'}>TimelineDate</a></li>
@@ -2222,7 +2223,9 @@
               >CardSize</a
             >; textBackground?: boolean; actions?: <a
               href={base + '/docs/reference/types/#content-action'}>ContentAction</a
-            >[]; composition?: 'overlay' | 'artwork'; imageSide?: 'left' | 'right' &#125; &amp; (&#123; image?: <a
+            >[]; composition?: 'overlay' | 'artwork'; stackOrder?: <a
+              href={base + '/docs/reference/types/#stack-order'}>StackOrder</a
+            >; imageSide?: 'left' | 'right' &#125; &amp; (&#123; image?: <a
               href={base + '/docs/reference/types/#image-data'}>ImageData</a
             >; video?: never &#125; | &#123; image?: never; video: <a
               href={base + '/docs/reference/types/#loop-video-data'}>LoopVideoData</a
@@ -2367,6 +2370,11 @@
               <td><code>composition</code></td><td><code>'overlay' | 'artwork'</code></td><td>
                 Optional
               </td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>stackOrder</code></td><td>
+                <code><a href={base + '/docs/reference/types/#stack-order'}>StackOrder</a></code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
             </tr>
             <tr>
               <td><code>imageSide</code></td><td><code>'left' | 'right'</code></td><td>
@@ -2577,7 +2585,9 @@
               >SectionDefinition</a
             > &#123; type: 'image'; image: <a href={base + '/docs/reference/types/#image-data'}
               >ImageData</a
-            >; description?: string; imageSide?: 'left' | 'right' &#125;</code
+            >; description?: string; stackOrder?: <a
+              href={base + '/docs/reference/types/#stack-order'}>StackOrder</a
+            >; imageSide?: 'left' | 'right' &#125;</code
           ></pre>
       </details>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
@@ -2600,6 +2610,11 @@
               <td><code>description</code></td><td><code>string</code></td><td>Optional</td><td>
                 Optional accompanying text.
               </td>
+            </tr>
+            <tr>
+              <td><code>stackOrder</code></td><td>
+                <code><a href={base + '/docs/reference/types/#stack-order'}>StackOrder</a></code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
             </tr>
             <tr>
               <td><code>imageSide</code></td><td><code>'left' | 'right'</code></td><td>
@@ -3249,6 +3264,7 @@
             > &#123;
   type: 'mediaText';
   media: <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>;
+  stackOrder?: <a href={base + '/docs/reference/types/#stack-order'}>StackOrder</a>;
   mediaSide?: 'left' | 'right';
   mediaWidth?: 40 | 50 | 60;
   align?: 'top' | 'center' | 'bottom';
@@ -3276,6 +3292,11 @@
                   <a href={base + '/docs/reference/types/#section-media'}>SectionMedia</a>
                 </code>
               </td><td>Required</td><td>See the declared value shape and the linked types.</td>
+            </tr>
+            <tr>
+              <td><code>stackOrder</code></td><td>
+                <code><a href={base + '/docs/reference/types/#stack-order'}>StackOrder</a></code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
             </tr>
             <tr>
               <td><code>mediaSide</code></td><td><code>'left' | 'right'</code></td><td>
@@ -5126,6 +5147,31 @@
   </Section>
   <Section
     section={{
+      id: 'stack-order',
+      title: 'StackOrder',
+      headline: 'StackOrder',
+      headingSize: 'm',
+      background: { color: 'standard' }
+    }}
+  >
+    <div class="prose">
+      <p>StackOrder is a public type. Follow linked field types to inspect nested values.</p>
+      <details>
+        <summary>Type declaration</summary>
+        <pre><code>'media-first' | 'text-first'</code></pre>
+      </details>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Type fields">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Presence</th><th>Meaning</th></tr>
+          </thead><tbody> </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+  <Section
+    section={{
       id: 'surface-tone',
       title: 'SurfaceTone',
       headline: 'SurfaceTone',
@@ -6259,7 +6305,9 @@
               >SectionDefinition</a
             > &#123; type: 'video'; video: <a href={base + '/docs/reference/types/#video-data'}
               >VideoData</a
-            >; description?: string; videoSide?: 'left' | 'right' &#125;</code
+            >; description?: string; stackOrder?: <a
+              href={base + '/docs/reference/types/#stack-order'}>StackOrder</a
+            >; videoSide?: 'left' | 'right' &#125;</code
           ></pre>
       </details>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (Reference tables need keyboard scrolling.) -->
@@ -6282,6 +6330,11 @@
               <td><code>description</code></td><td><code>string</code></td><td>Optional</td><td>
                 Optional accompanying text.
               </td>
+            </tr>
+            <tr>
+              <td><code>stackOrder</code></td><td>
+                <code><a href={base + '/docs/reference/types/#stack-order'}>StackOrder</a></code>
+              </td><td>Optional</td><td>See the declared value shape and the linked types.</td>
             </tr>
             <tr>
               <td><code>videoSide</code></td><td><code>'left' | 'right'</code></td><td>

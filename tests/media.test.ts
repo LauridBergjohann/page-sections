@@ -114,3 +114,23 @@ it('renders a chapter list with native time fragments and safe video controls be
   expect(html).not.toMatch(/autoplay|Duplicate|Invalid|<button/);
   expect(renderFilm('javascript:alert(1)')).not.toContain('javascript:');
 });
+
+it('keeps stacked reading order in server markup independent of the desktop side', () => {
+  for (const stackOrder of [undefined, 'media-first', 'text-first'] as const) {
+    for (const mediaSide of ['left', 'right'] as const) {
+      const row = {
+        type: 'mediaText',
+        id: 'layout',
+        title: 'Layout',
+        headline: 'Read this',
+        media: { kind: 'image', image },
+        mediaSide,
+        stackOrder
+      } as const;
+      const body = render(Sections, { props: { sections: [row] } }).body;
+      expect(body).toContain('Read this');
+      expect(body).toContain('<img');
+      expect(body.indexOf('<img') < body.indexOf('Read this')).toBe(stackOrder !== 'text-first');
+    }
+  }
+});

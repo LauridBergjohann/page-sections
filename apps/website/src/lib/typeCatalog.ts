@@ -486,6 +486,12 @@ export const typeDocuments = [
       'Maps data discriminators to section models. Extend this interface through module augmentation when registering a custom data-driven section.'
   },
   {
+    title: 'StackOrder',
+    href: '/docs/reference/types/#stack-order',
+    group: 'Data types',
+    description: 'Fields and declaration of StackOrder.'
+  },
+  {
     title: 'SurfaceTone',
     href: '/docs/reference/types/#surface-tone',
     group: 'Data types',

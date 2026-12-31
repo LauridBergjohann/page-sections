@@ -36,7 +36,7 @@
 :where(.ps-page, .ps-navigation, .ps-shell) :focus-visible { outline: 3px solid var(--ps-accent); outline-offset: 4px; }
 .ps-media-pair { display: grid; gap: var(--ps-grid-gap, 16px); align-items: center; }
 .ps-media-pair > * { min-width: 0; }
-@container ps-content (min-width: 600px) { .ps-media-pair { grid-template-columns: 1.7fr 1fr; } .ps-media-pair[data-side='right'] { grid-template-columns: 1fr 1.7fr; } .ps-media-pair[data-side='right'] > :first-child { order: 2; } }
+@container ps-content (min-width: 600px) { .ps-media-pair { grid-template-columns: 1.7fr 1fr; } .ps-media-pair[data-side='right'] { grid-template-columns: 1fr 1.7fr; } .ps-media-pair:not([data-side='right']) > .ps-media-description { order: 1; } .ps-media-pair[data-side='right'] > .ps-media-description { order: -1; } }
 /* Shared copy roles also cover Markdown and application-authored section headings. */
 :where(.ps-section, .ps-prose, .ps-panel) :where(h1, h2, h3, h4, h5, h6) { color: var(--ps-ink); }
 .ps-prose { color: var(--ps-body); overflow-wrap: anywhere; line-height: 1.7; }
