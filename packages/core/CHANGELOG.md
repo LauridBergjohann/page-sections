@@ -1,5 +1,11 @@
 # @page-sections/core
 
+## 0.15.0
+
+### Minor Changes
+
+- Choose the reading order of stacked media and copy with stackOrder on artwork heroes, media text, image and video sections. Small layouts now show media first, including reading columns. Set stackOrder to 'text-first' to keep the previous artwork or reading layout. Wide layouts keep their configured media side.
+
 ## 0.14.0
 
 ### Minor Changes

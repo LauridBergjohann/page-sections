@@ -1,4 +1,5 @@
 <script lang="ts">
+  import MediaOrder from './MediaOrder.svelte';
   import { useMessages } from './messages.js';
   const messages = useMessages();
   import { getContext, type Snippet } from 'svelte';
@@ -62,29 +63,35 @@
 <Section {section} renderHeader={false} inset>
   <div class="row" class:reading={section.reading} class:with-media={!emptyDocument}>
     <ContentGrid data-align={section.align ?? 'center'} data-right={right} class="ps-media-text">
-      {#if !emptyDocument}
-        <ContentBlock span={{ m: span, l: span + 2 }} class="medium">
-          {#if section.bleed}
-            {#key right}<div use:edge class="bleed">{@render visual()}</div>{/key}
-          {:else}{@render visual()}{/if}
-        </ContentBlock>
-      {/if}
-      <ContentBlock span={emptyDocument ? undefined : { m: 8 - span, l: 10 - span }} class="copy">
-        <div class="text">
-          <Heading
-            {level}
-            text={section.headline}
-            id={section.id + '-title'}
-            eyebrow={section.eyebrow}
-            introduction={section.introduction} introductionContent={section.introductionContent}
-            size={section.headingSize ?? 'l'}
-            align={section.headingAlign}
-          />
-          {#if section.content}<RichTextContent content={section.content} />{/if}
-          {@render children?.()}
-          <Actions actions={section.actions} />
-        </div>
-      </ContentBlock>
+      <MediaOrder stackOrder={section.stackOrder}>
+        {#snippet medium()}
+          {#if !emptyDocument}
+            <ContentBlock span={{ m: span, l: span + 2 }} class="medium">
+              {#if section.bleed}
+                {#key right}<div use:edge class="bleed">{@render visual()}</div>{/key}
+              {:else}{@render visual()}{/if}
+            </ContentBlock>
+          {/if}
+        {/snippet}
+        {#snippet copy()}
+          <ContentBlock span={emptyDocument ? undefined : { m: 8 - span, l: 10 - span }} class="copy">
+            <div class="text">
+              <Heading
+                {level}
+                text={section.headline}
+                id={section.id + '-title'}
+                eyebrow={section.eyebrow}
+                introduction={section.introduction} introductionContent={section.introductionContent}
+                size={section.headingSize ?? 'l'}
+                align={section.headingAlign}
+              />
+              {#if section.content}<RichTextContent content={section.content} />{/if}
+              {@render children?.()}
+              <Actions actions={section.actions} />
+            </div>
+          </ContentBlock>
+        {/snippet}
+      </MediaOrder>
     </ContentGrid>
   </div>
 </Section>
@@ -111,6 +118,7 @@
     :global(.ps-media-text[data-right='false']) .bleed {
       margin-right: 0;
     }
+    .row :global(.ps-media-text[data-right='false'] > .medium) { order: -1; }
     .row :global(.ps-media-text[data-right='true'] > .medium) {
       order: 2;
     }
@@ -131,7 +139,6 @@
     gap: var(--ps-reading-gap, var(--ps-grid-gap));
   }
   .reading :global(.ps-media-text > .ps-content-block) { grid-column: auto; }
-  .reading :global(.ps-media-text > .medium) { order: 2; }
   .reading .text { max-width: none; margin-inline: 0; padding-inline: 0; }
   .reading:not(.with-media) .text { max-width: var(--reading-measure); }
   @container ps-content (min-width: 840px) {
@@ -141,7 +148,6 @@
     .reading.with-media :global(.ps-media-text[data-right='false']) {
       grid-template-columns: minmax(0, 1fr) var(--reading-measure);
     }
-    .reading.with-media :global(.ps-media-text[data-right='false'] > .medium) { order: 0; }
     .reading :global(.ps-media-text > .medium) { align-self: center; }
   }
 </style>

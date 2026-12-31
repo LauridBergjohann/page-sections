@@ -7,7 +7,7 @@
   import MediaPair from './MediaPair.svelte';
 </script>
 <Section {section}>
-  <MediaPair side={section.imageSide} description={section.description} {children}>
+  <MediaPair stackOrder={section.stackOrder} side={section.imageSide} description={section.description} {children}>
     {#snippet medium()}<Image image={section.image} />{/snippet}
   </MediaPair>
 </Section>

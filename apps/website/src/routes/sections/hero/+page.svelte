@@ -242,9 +242,10 @@
         <a href={base + '/docs/page-layout/content-page/'}>ContentPage and PageShell</a>.
       </p>
       <p>
-        Artwork composition stacks text and media below an 840px container, then uses two columns.
-        The image is contained rather than used as a background. Place HeroSection directly in
-        ContentPage with headingLevel: 1 for the page title.
+        Artwork shows the medium first below 840px. Use <code>stackOrder: 'text-first'</code> to
+        show the copy first. In two columns <code>imageSide</code> still determines the placement. The
+        image is contained rather than used as a background. Place HeroSection directly in ContentPage
+        with headingLevel: 1 for the page title.
       </p>
       <p>
         Hero uses the shared Heading component: accent-colored eyebrow, a 12px gap around supporting

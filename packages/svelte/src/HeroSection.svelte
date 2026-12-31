@@ -1,4 +1,5 @@
 <script lang="ts">
+  import MediaOrder from './MediaOrder.svelte';
   import { getContext, type Snippet } from 'svelte';
   import type { HeroSectionData } from '@page-sections/core';
   import { SECTION_CONTEXT, defaultSectionContext, type ReadSectionContext } from './sectionContext.js';
@@ -13,17 +14,23 @@
 </script>
 <Section section={{ ...section, headline: section.headline ?? section.title, spacing: section.spacing ?? 'none' }} renderHeader={false} class="ps-hero-section">
   <div class="hero" class:film={!!section.video && !section.image} data-size={section.size ?? 'm'} data-composition={section.composition ?? 'overlay'} data-image-side={section.imageSide ?? 'right'}>
-    {#if section.image}<div class="image"><Image image={section.image} eager /></div>
-    {:else if section.video}
-      {#if section.video.mode === 'loop'}
-        <div class="image"><Video eager video={{...section.video, objectFit: section.composition === 'artwork' ? section.video.objectFit : 'cover'}} /></div>
-      {:else}<p role="alert">Hero video requires loop mode.</p>{/if}
-    {/if}
-    <div class="copy" class:panel={section.textBackground !== false}>
-      <Heading text={section.headline ?? section.title} level={level} size={section.headingSize ?? 'xl'} id={section.id + '-title'} eyebrow={section.eyebrow} introduction={section.introduction} introductionContent={section.introductionContent} />
-      <Actions actions={section.actions} />
-      {@render children?.()}
-    </div>
+    <MediaOrder stackOrder={section.composition === 'artwork' ? section.stackOrder : undefined}>
+      {#snippet medium()}
+        {#if section.image}<div class="image"><Image image={section.image} eager /></div>
+        {:else if section.video}
+          {#if section.video.mode === 'loop'}
+            <div class="image"><Video eager video={{...section.video, objectFit: section.composition === 'artwork' ? section.video.objectFit : 'cover'}} /></div>
+          {:else}<p role="alert">Hero video requires loop mode.</p>{/if}
+        {/if}
+      {/snippet}
+      {#snippet copy()}
+        <div class="copy" class:panel={section.textBackground !== false}>
+          <Heading text={section.headline ?? section.title} level={level} size={section.headingSize ?? 'xl'} id={section.id + '-title'} eyebrow={section.eyebrow} introduction={section.introduction} introductionContent={section.introductionContent} />
+          <Actions actions={section.actions} />
+          {@render children?.()}
+        </div>
+      {/snippet}
+    </MediaOrder>
   </div>
 </Section>
 <style>
@@ -34,12 +41,12 @@
   .copy > :global(.ps-actions) { margin-top: 2rem; }
   [data-size='s'] { min-height: 18rem; } [data-size='l'] { min-height: 36rem; }
   [data-composition='artwork'] { padding: var(--ps-grid-gap); gap: var(--ps-grid-gap); }
-  [data-composition='artwork'] .image { position: relative; grid-row: 2; min-width: 0; }
+  [data-composition='artwork'] .image { position: relative; min-width: 0; }
   [data-composition='artwork'] .image :global(img) { object-fit: contain; max-height: 28rem; }
-  [data-composition='artwork'] .copy { grid-row: 1; margin: 0; padding: var(--ps-grid-gap); }
+  [data-composition='artwork'] .copy { margin: 0; padding: var(--ps-grid-gap); }
   @container ps-content (min-width: 840px) {
     [data-composition='artwork'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    [data-composition='artwork'] .copy { grid-column: 1; } [data-composition='artwork'] .image { grid-column: 2; grid-row: 1; }
+    [data-composition='artwork'] .copy { grid-column: 1; grid-row: 1; } [data-composition='artwork'] .image { grid-column: 2; grid-row: 1; }
     [data-composition='artwork'][data-image-side='left'] .copy { grid-column: 2; } [data-composition='artwork'][data-image-side='left'] .image { grid-column: 1; }
   }
 
